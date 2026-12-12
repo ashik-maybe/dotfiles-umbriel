@@ -44,7 +44,7 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 
 | Key | Action |
 | --- | --- |
-| `Super` | Launcher (Noctalia) |
+| `Mod+Space` | Launcher (Noctalia) |
 | `Mod+O` | Overview toggle |
 | Top-left hot corner | Open overview (500 ms delay) |
 | `Alt+Tab` / `Alt+Shift+Tab` | Window switcher (hold / reverse) |
@@ -57,8 +57,10 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 | `Mod+Shift+D` | Toggle dock |
 | `Mod+H/J/K/L` | Focus window by direction |
 | `Mod+Left/Right`, `Mod+Up/Down` | Snap window half / maximize-restore |
-| `Mod+1`–`Mod+5` | Switch workspace 1–5 |
-| `Mod+Escape` | Quit session |
+| `Mod+1`–`Mod+9`, `Mod+End` | Switch workspace 1–9 / last |
+| `Ctrl+Alt+←/→`, `Ctrl+Alt+↑/↓` | Previous/next workspace (horizontal/vertical) |
+| `Mod+Shift+M` / `Mod+Shift+R` | Minimize / restore window |
+| `Ctrl+Alt+Delete` | Session menu (log out, restart, shut down) |
 | Media / brightness keys | Routed to Noctalia (volume/media/brightness) |
 
 `Mod` is `Super` (see `mod_key` in the Umbriel config).
@@ -68,21 +70,21 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - **Stacking** layout with decorated windows (title bar on, minimize/maximize/close buttons).
 - **Drop zones** enabled: dragging to edges/corners snaps/maximizes/regions (top = maximize, corners/edges = region).
 - Extent presets: 1/3, 1/2, 2/3.
-- Window rules: blur enabled globally; Noctalia app floats at a default size; picture-in-picture floats bottom-right; GNOME Text Editor uses no border/shadow/title bar.
-- Layer rules: blur for Noctalia bar/notification/dock/panel/attached-panel/osd/desktop-widget layers (with tuned alpha/optimization).
+- Window rules: Noctalia app floats at a default size; picture-in-picture floats bottom-right; Firefox uses windowed fullscreen; dialogs float with a close button; GNOME Text Editor uses no border/shadow/title bar.
+- Layer rules: blur only on the Noctalia dock layer; all other Noctalia layers have blur off.
 
 ## Bar, launcher, dock (Noctalia)
 
-- Top bar, solid, capsule off, Inter font, clock centered, launcher left, system widgets + control center + session right.
+- Top bar, solid, capsule off, Inter font, clock centered, search + workspace pills left, system widgets + control center (owl) right.
 - Launcher: floating, centered, full layout with app grid.
-- Dock: left, auto-hide, 48px icons, pinned `firefox`, `luciole`, `alacritty`.
-- Responsive per-monitor overrides (examples in config): `Virtual-1` (smaller bar/margins/font, dock bottom 36px, trimmed bar end widgets) and `eDP-1` (laptop-tuned bar).
+- Dock: left, smart auto-hide (visible when the workspace is empty), 48px icons, pinned `firefox`, `luciole`, `alacritty`.
+- Responsive per-monitor overrides (examples in config): `Virtual-1` (smaller bar/margins/font, dock bottom 40px, trimmed bar end widgets) and `eDP-1` (laptop-tuned bar).
 
 ## Templates / theming
 
 - Theme mode `dark`, `sync_color_scheme = true`.
-- Built-in templates enabled: `alacritty`, `btop`, `umbriel`, `luciole`.
-- Community templates enabled: `pywalfox`, `fastfetch`, `starship`.
+- Built-in templates enabled: `alacritty`, `btop`, `umbriel`, `luciole`, `qt`.
+- Community templates enabled: `pywalfox`, `starship`.
 - Wallpaper directory: `/usr/share/backgrounds`. Backdrop disabled.
 - Palette is Noctalia's built-in default (no palette file shipped).
 
@@ -98,8 +100,8 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 
 ## Cohesion tokens, hot corners and resize mode
 
-- **Tokens**: corner radius `12` (surfaces) / `8` (inset) / `0` (bar); spacing base `8` (`gap = 8`, bar padding/spacing aligned). Motion: `250ms` / `easeout` default with spring curves for windows/workspaces/overview/border (`spring:1,900` / `1,800` / `1,1000`); window drag physics off. Elevation is flat (no shadow); palette is Noctalia's built-in default.
-- **Hot corners**: top-left → overview (`overview-open`, 400 ms). Top-right → control center (`noctalia msg panel-toggle control-center`, 400 ms). Bottom corners disabled. Note: corners are inactive over fullscreen (`bubble`).
+- **Tokens**: corner radius `12` (surfaces) / `8` (inset) / `0` (bar); spacing base `8` (`gap = 8`, bar padding/spacing aligned). Motion: `250ms` / `easeout` default with spring curves for windows/workspaces/overview/border (`spring:1,900` / `1,800` / `1,1000`); window drag physics off. Elevation: windows shadowed (softness 4), shell panels/bar flat; palette is Noctalia's built-in default.
+- **Hot corners**: top-left → overview (`overview-open`, 500 ms). Top-right → control center (`noctalia msg panel-toggle control-center`, 500 ms). Bottom corners disabled. Note: corners are inactive over fullscreen (`bubble`).
 - **Resize submap**: `Mod+R` enters resize mode. `H/J/K/L` or arrows resize by `±0.02` (fine); `Shift+H/J/K/L` by `±0.1` (coarse). `Escape` or `Return` exits (resets submap).
 - **Resources / reduced motion**: blur is enabled only on the dock layer (`^noctalia-dock$`); other Noctalia layers have blur off. Window switcher uses compact style. Wallpaper and lockscreen use fade transitions. For reduced motion, set `[animation].enabled = false` (Umbriel) and `[shell.animation].enabled = false` (Noctalia).
 - **Validation**: `umbriel config validate` · `noctalia config validate`
@@ -107,10 +109,10 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 ## QoL bindings
 
 - `XF86AudioMicMute` mic mute; `Mod+WheelUp/Down` (150 ms cooldown) switch workspaces.
-- `Mod+Page_Up/Down` switch workspaces; `Mod+Shift+Page_Up/Down` and `Mod+Shift+1..5` move the window between workspaces.
+- `Mod+Page_Up/Down` switch workspaces; `Mod+Shift+Page_Up/Down` and `Mod+Shift+1..8` move the window between workspaces; `Ctrl+Alt+←/→/↑/↓` switch workspaces horizontally/vertically.
 - `Mod+End` and `Mod+Shift+End` last workspace / move window there.
 - `Mod+Shift+V` clipboard panel, `Mod+V` notifications panel.
-- `Mod+MouseMiddle` maximize-to-edges, `Mod+MouseBack/Forward` previous/next window.
+- `Mod+MouseMiddle` fullscreen, `Mod+MouseBack/Forward` previous/next window.
 
 ## Help surfaces (one source: the Umbriel config)
 

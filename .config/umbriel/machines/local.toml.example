@@ -8,3 +8,14 @@
 #
 # [output."HDMI-A-1"]
 # enabled = false
+#
+# Lean low-end profile (optional, pure-Wayland machines only):
+# Disabling Xwayland saves ~65 MB resident on the test VM, but X11-only
+# apps (legacy Wine/Steam) stop working. NOTE: scalar keys in the tracked
+# base config win over included files, so set this in the base config
+# (or at runtime: umbriel config set general.xwayland false) — this local
+# file cannot override it. Also mask the Mozc autostart that pulls
+# Xwayland in at login:
+#   mkdir -p ~/.config/autostart
+#   cp /etc/xdg/autostart/ibus-mozc-launch-xwayland.desktop ~/.config/autostart/
+#   echo "Hidden=true" >> ~/.config/autostart/ibus-mozc-launch-xwayland.desktop
