@@ -24,6 +24,7 @@ setup_wizard_enabled = false
 telemetry_enabled = false
 avatar_path = ""
 clipboard_history_max_entries = 20
+popup_shadows = false
 
 [shell.panel]
 transparency_mode = "solid"
@@ -50,6 +51,7 @@ category_icons_only = false
 track_usage = false
 sort_by_usage = false
 fetch_exchange_rates = false
+show_session_button = false
 
 [shell.launcher.dmenu.entry.help]
 command = "python3 ~/.config/noctalia/scripts/keybinds.py"
@@ -80,6 +82,8 @@ annotate = false
 
 [notification]
 position = "top_center"
+layer = "top"
+follow_focused_output = true
 width = 380
 max_visible = 3
 offset_y = 42
@@ -170,6 +174,19 @@ change_color_on_hover = true
 [widget.workspaces.actions]
 middle = "overview-toggle"
 
+[widget.volume]
+show_label = false
+
+[widget.network]
+show_label = false
+
+[widget.bluetooth]
+show_label = false
+
+[widget.battery]
+display_mode = "glyph"
+show_label = false
+
 [widget.launcher]
 glyph = "search"
 
@@ -189,6 +206,7 @@ show_instance_count = false
 background_opacity = 0.9
 radius = 12
 concave_edge_corners = false
+shadow = false
 pinned = ["firefox", "luciole", "alacritty"]
 main_axis_padding = 16
 cross_axis_padding = 8
@@ -226,14 +244,17 @@ sync_color_scheme = true
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["alacritty", "btop", "umbriel", "luciole", "qt"]
+builtin_ids = ["alacritty", "btop", "umbriel", "luciole"]
 enable_community_templates = true
-community_ids = ["pywalfox", "starship"]
+community_ids = ["pywalfox"]
 
 [wallpaper]
 directory = "/usr/share/backgrounds"
 transition = ["fade"]
 transition_duration = 400
+
+[wallpaper.default]
+path = "/usr/share/backgrounds/default-dark.png"
 
 [backdrop]
 enabled = false
