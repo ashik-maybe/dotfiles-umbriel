@@ -51,11 +51,12 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 | `Mod+Return` | Terminal (Alacritty) |
 | `Mod+E` | File manager (Luciole) |
 | `Mod+B` | Browser (Firefox) |
-| `Mod+Q` | Close window |
+| `Alt+F4` | Close window |
 | `Mod+F` | Toggle fullscreen |
 | `Mod+M` | Toggle maximize-to-edges |
 | `Mod+Shift+D` | Toggle dock |
-| `Mod+Left/Right/Up/Down` | Focus window by direction |
+| `Mod+H/J/K/L` | Focus window by direction |
+| `Mod+Left/Right`, `Mod+Up/Down` | Snap window half / maximize-restore |
 | `Mod+1`–`Mod+5` | Switch workspace 1–5 |
 | `Mod+Escape` | Quit session |
 | Media / brightness keys | Routed to Noctalia (volume/media/brightness) |
@@ -105,16 +106,15 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 
 ## QoL bindings
 
-- `Mod+Ctrl+Equal/Minus` volume, `XF86AudioMicMute` mic mute.
-- `Mod+Page_Up/Down`, `Mod+U/I`, `Mod+Ctrl+Page_Up/Down`, `Mod+Ctrl+U/I`, `Mod+WheelUp/Down` (150 ms cooldown) switch/move workspaces.
-- `Mod+Home/End` first/last workspace; `Mod+Shift+Home/End` and `Mod+Shift+1..5` move the window.
-- `Mod+Shift+V` clipboard panel, `Mod+V` notifications panel, `Mod+Shift+Slash` keybind cheatsheet, `Mod+Shift+Tab` reverse switcher.
+- `XF86AudioMicMute` mic mute; `Mod+WheelUp/Down` (150 ms cooldown) switch workspaces.
+- `Mod+Page_Up/Down` switch workspaces; `Mod+Shift+Page_Up/Down` and `Mod+Shift+1..5` move the window between workspaces.
+- `Mod+End` and `Mod+Shift+End` last workspace / move window there.
+- `Mod+Shift+V` clipboard panel, `Mod+V` notifications panel.
 - `Mod+MouseMiddle` maximize-to-edges, `Mod+MouseBack/Forward` previous/next window.
-- `Mod+Shift+Return` terminal fallback, `Mod+Colon` launcher.
 
 ## Help surfaces (one source: the Umbriel config)
 
-- `Super+Shift+/` — native Umbriel cheatsheet: raw live dump of every bind (accurate, palette-matched, but ungrouped and keyboard-only; any key closes it and still runs).
-- Bar keyboard button (right side, before the owl) — mouse entry point to the same native cheatsheet.
-- Launcher search → type `help` (or `/help`) — searchable, friendly descriptions generated live from `~/.config/umbriel/config.toml` by `~/.config/noctalia/scripts/keybinds.py`; click a row to copy it.
+- `Super+Shift+/` — searchable help: opens the launcher prefilled with `/help` (friendly descriptions generated live from `~/.config/umbriel/config.toml` by `~/.config/noctalia/scripts/keybinds.py`; fits and scrolls at any screen size). Click a row to copy it.
+- Bar keyboard button (right side, before the owl) — mouse entry point to the same searchable help.
+- `Super+Ctrl+/` — native Umbriel cheatsheet: raw live dump fallback (accurate and palette-matched, but ungrouped and keyboard-only and can overflow small screens; any key closes it and still runs).
 - The old Ultramarine `kenn/keybind-cheatsheet` plugin is intentionally NOT used: it only parses Niri configs and would show stale binds under Umbriel. `[plugins] enabled = []` pins this.
