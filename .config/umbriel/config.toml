@@ -90,8 +90,8 @@ right = "workspaces"
 [input.touchpad.gestures.four_finger]
 up = "overview"
 down = "overview"
-left = "none"
-right = "none"
+left = "overview_spread"
+right = "overview_spread"
 
 [input.mouse]
 accel_profile = "adaptive"

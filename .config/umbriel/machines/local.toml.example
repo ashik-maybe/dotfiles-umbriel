@@ -9,6 +9,14 @@
 # [output."HDMI-A-1"]
 # enabled = false
 #
+# Touchpad gesture axis (GNOME-style vertical workspaces):
+# Vertical 3-finger swipes switch workspaces; horizontal swipes pan the
+# filmstrip inside the overview (and the strip in scrolling layouts).
+# Set "horizontal" instead if you want side-to-side workspace switching.
+#
+# [output."Virtual-1"]
+# workspace_axis = "vertical"
+#
 # Lean low-end profile (optional, pure-Wayland machines only):
 # Disabling Xwayland saves ~65 MB resident on the test VM, but X11-only
 # apps (legacy Wine/Steam) stop working. NOTE: scalar keys in the tracked
