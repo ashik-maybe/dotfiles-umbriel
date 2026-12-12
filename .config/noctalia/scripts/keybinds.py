@@ -14,6 +14,7 @@ CONFIG = pathlib.Path.home() / ".config" / "umbriel" / "config.toml"
 # Exact action -> friendly description (checked before patterns).
 EXACT = {
     "spawn noctalia msg panel-toggle launcher": "Open app launcher",
+    "spawn noctalia msg panel-toggle launcher /help": "Keybind help (searchable)",
     "spawn noctalia msg window-switcher hold": "Switch windows",
     "spawn noctalia msg window-switcher hold reverse": "Switch windows (reverse)",
     "spawn noctalia msg panel-toggle clipboard": "Clipboard history",

@@ -170,7 +170,6 @@ empty_above = false
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
-"Mod+Q" = { action = "window-close", repeat = false }
 "Mod+Shift+D" = "spawn noctalia msg dock-toggle"
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
@@ -203,8 +202,6 @@ empty_above = false
 "Mod+3" = "workspace-switch --index 3"
 "Mod+4" = "workspace-switch --index 4"
 "Mod+5" = "workspace-switch --index 5"
-"Mod+Tab" = "spawn noctalia msg window-switcher hold"
-"Mod+A" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Shift+Space" = "keyboard-layout-next"
 "Mod+V" = "spawn noctalia msg panel-toggle control-center notifications"
 "Mod+Page_Up" = "workspace-previous"
@@ -214,10 +211,8 @@ empty_above = false
 "Mod+Shift+Left" = "window-move-to-output-left"
 "Mod+Shift+Right" = "window-move-to-output-right"
 "Alt+F4" = "window-close"
-"Alt+F2" = "spawn noctalia msg panel-toggle launcher"
 "Alt+Escape" = "window-focus-next"
 "Ctrl+Alt+L" = "spawn noctalia msg session lock"
-"Mod+Shift+L" = "spawn noctalia msg session lock"
 "Ctrl+Alt+Delete" = "spawn noctalia msg panel-toggle session"
 "Print" = "spawn noctalia msg screenshot-region"
 "Alt+Print" = "spawn noctalia msg screenshot-window"
@@ -236,23 +231,11 @@ empty_above = false
 "submap[resize],Shift+J" = { action = "window-modify-height-down +0.1", repeat = false }
 "submap[resize],Escape" = "submap reset"
 "submap[resize],Return" = "submap reset"
-"Mod+Shift+Return" = { action = "spawn alacritty", repeat = false }
-"Mod+Colon" = "spawn noctalia msg panel-toggle launcher"
 "Mod+Shift+V" = "spawn noctalia msg panel-toggle clipboard"
-"Mod+Shift+Slash" = "cheatsheet-toggle"
-"Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
-"Mod+Home" = "workspace-switch --index 1"
+"Mod+Shift+Slash" = "spawn noctalia msg panel-toggle launcher /help"
+"Mod+Ctrl+Slash" = "cheatsheet-toggle"
 "Mod+End" = "workspace-switch --index 9"
-"Mod+Shift+Home" = "window-move-to-workspace --index 1"
 "Mod+Shift+End" = "window-move-to-workspace --index 9"
-"Mod+Ctrl+Page_Up" = "window-move-to-workspace-previous"
-"Mod+Ctrl+Page_Down" = "window-move-to-workspace-next"
-"Mod+Ctrl+U" = "window-move-to-workspace-previous"
-"Mod+Ctrl+I" = "window-move-to-workspace-next"
-"Mod+U" = "workspace-previous"
-"Mod+I" = "workspace-next"
-"Mod+Ctrl+Equal" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
-"Mod+Ctrl+Minus" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "Mod+Shift+1" = "window-move-to-workspace --index 1"
 "Mod+Shift+2" = "window-move-to-workspace --index 2"
 "Mod+Shift+3" = "window-move-to-workspace --index 3"

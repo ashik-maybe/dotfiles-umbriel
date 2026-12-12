@@ -166,7 +166,7 @@ glyph = "keyboard"
 tooltip = "Keyboard shortcuts"
 
 [widget.help.actions]
-left = "exec umbriel msg cheatsheet-toggle"
+left = "panel-toggle launcher /help"
 
 [widget.launcher]
 glyph = "search"
