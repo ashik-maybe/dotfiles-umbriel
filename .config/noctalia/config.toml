@@ -115,21 +115,21 @@ font_family = "Inter"
 font_scale = 1.0
 start = ["launcher", "workspaces"]
 center = ["clock"]
-end = ["tray", "network", "bluetooth", "volume", "battery", "help", "control-center"]
+end = ["tray", "network", "bluetooth", "volume", "battery", "control-center"]
 
 [bar.default.monitor.small-vm]
 match = "Virtual-1"
 thickness = 30
 margin_ends = 0
 font_scale = 0.9
-end = ["tray", "network", "volume", "battery", "help", "control-center"]
+end = ["tray", "network", "volume", "battery", "control-center"]
 
 [bar.default.monitor.laptop]
 match = "eDP-1"
 thickness = 30
 margin_ends = 0
 font_scale = 0.9
-end = ["tray", "network", "volume", "battery", "help", "control-center"]
+end = ["tray", "network", "volume", "battery", "control-center"]
 
 [bar.default.dead_zone.actions]
 left = "panel-toggle launcher"
@@ -159,14 +159,6 @@ change_color_on_hover = false
 
 [widget.workspaces.actions]
 middle = "overview-toggle"
-
-[widget.help]
-type = "custom_button"
-glyph = "keyboard"
-tooltip = "Keyboard shortcuts"
-
-[widget.help.actions]
-left = "panel-toggle launcher /help"
 
 [widget.launcher]
 glyph = "search"
