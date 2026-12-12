@@ -119,3 +119,17 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - `Super+Shift+/` — searchable help: opens the launcher prefilled with `/help` (friendly descriptions generated live from `~/.config/umbriel/config.toml` by `~/.config/noctalia/scripts/keybinds.py`; fits and scrolls at any screen size). Click a row to copy it.
 - `Super+Ctrl+/` — native Umbriel cheatsheet: raw live dump fallback (accurate and palette-matched, but ungrouped and keyboard-only and can overflow small screens; any key closes it and still runs).
 - The old Ultramarine `kenn/keybind-cheatsheet` plugin is intentionally NOT used: it only parses Niri configs and would show stale binds under Umbriel. `[plugins] enabled = []` pins this.
+
+## Gestures (touchpad)
+
+GNOME-style map (Umbriel `workspaces` swipes follow your fingers and the workspace axis, which defaults to vertical — see `machines/local.toml.example` to flip it per output):
+
+| Gesture | Action |
+| --- | --- |
+| 3-finger swipe up/down | Previous/next workspace |
+| 3-finger swipe left/right | Pan the workspace strip (scrolling layout) / filmstrip inside the overview; on the stacking desktop use vertical swipes, `Ctrl+Alt+←/→`, or the workspace pills |
+| 4-finger swipe up | Open overview |
+| 4-finger swipe down | Close overview (opposite swipe) |
+| 4-finger swipe left/right | Window spread (all windows on all workspaces) |
+
+Limitations (compositor has no such tokens): there is no pinch gesture and no touchscreen edge-swipe. Nearest equivalents are the top-left hot corner (overview) and top-right hot corner (control center). Mouse wheel over the bar's empty areas also switches workspaces (dead-zone scroll).
