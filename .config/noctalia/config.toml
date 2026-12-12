@@ -48,6 +48,7 @@ show_navigation_labels = true
 category_icons_only = false
 track_usage = false
 sort_by_usage = false
+fetch_exchange_rates = false
 
 [shell.launcher.dmenu.entry.help]
 command = "python3 ~/.config/noctalia/scripts/keybinds.py"
@@ -80,11 +81,12 @@ annotate = false
 position = "top_center"
 width = 380
 max_visible = 3
-offset_y = 12
+offset_y = 42
 
 [osd]
 position = "top_center"
 hide_delay_ms = 1600
+offset_y = 42
 
 [control_center]
 sidebar = "compact"
@@ -94,6 +96,7 @@ hidden_tabs = ["screen-time"]
 
 [calendar]
 enabled = true
+refresh_minutes = 60
 
 [bar]
 order = ["default"]
@@ -106,7 +109,7 @@ radius = 0
 concave_edge_corners = false
 margin_ends = 0
 margin_edge = 0
-padding = 10
+padding = 8
 widget_spacing = 8
 background_opacity = 1.0
 compositor_blur = false
@@ -131,11 +134,14 @@ margin_ends = 0
 font_scale = 0.9
 end = ["tray", "network", "volume", "battery", "control-center"]
 
+[bar.default.actions]
+middle = "none"
+
 [bar.default.dead_zone.actions]
 left = "panel-toggle launcher"
 right = "panel-toggle control-center"
-scroll_up = "workspace-next"
-scroll_down = "workspace-previous"
+scroll_up = "workspace-previous"
+scroll_down = "workspace-next"
 
 [widget.clock]
 format = "{:%b %-d  %-I:%M %p}"
@@ -146,7 +152,7 @@ left = "panel-toggle control-center calendar"
 
 [widget.workspaces]
 style = "regular"
-show_labels = false
+show_labels = true
 label_source = "id"
 hide_when_empty = false
 monitors = []
@@ -155,7 +161,7 @@ focused_color = "primary"
 occupied_color = "on_surface_variant"
 empty_color = "outline_variant"
 urgent_color = "error"
-change_color_on_hover = false
+change_color_on_hover = true
 
 [widget.workspaces.actions]
 middle = "overview-toggle"
@@ -180,6 +186,8 @@ background_opacity = 0.9
 radius = 12
 concave_edge_corners = false
 pinned = ["firefox", "luciole", "alacritty"]
+main_axis_padding = 16
+cross_axis_padding = 8
 item_spacing = 8
 inactive_scale = 1.0
 inactive_opacity = 1.0
@@ -190,7 +198,7 @@ enabled = true
 position = "bottom"
 icon_size = 40
 item_spacing = 8
-main_axis_padding = 14
+main_axis_padding = 16
 cross_axis_padding = 8
 launcher_position = "end"
 launcher_icon = "grid-dots"
@@ -198,7 +206,7 @@ magnification = false
 show_dots = true
 show_instance_count = false
 background_opacity = 0.9
-radius = 16
+radius = 12
 concave_edge_corners = false
 margin_edge = 8
 margin_ends = 0
@@ -206,6 +214,7 @@ show_running = true
 
 [plugins]
 enabled = []
+auto_update = "off"
 
 [theme]
 mode = "dark"
@@ -231,3 +240,23 @@ transition_duration = 400
 blurred_desktop = true
 blur_intensity = 0.5
 tint_intensity = 0.3
+
+[system.monitor]
+cpu_poll_seconds = 5.0
+memory_poll_seconds = 5.0
+network_poll_seconds = 5.0
+gpu_poll_seconds = 0.0
+disk_poll_seconds = 30.0
+
+[idle]
+behavior_order = ["lock", "screen-off", "lock-and-suspend"]
+
+[idle.behavior.lock]
+timeout = 600
+action = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 660
+action = "screen_off"
+enabled = true
