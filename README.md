@@ -1,12 +1,15 @@
-# dotfiles-niri
+# Ultramarine Niri → Noctalia Setup
 
-Ultramarine-based Noctalia desktop stack for Fedora: **Umbriel** (compositor) + **Noctalia** (shell) + **Luciole** (file manager). GNOME-inspired UX (stacking, decorated windows, familiar keybind shape) with the Noctalia palette. This repo is managed with GNU Stow.
+An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora: **Umbriel** (compositor) + **Noctalia** (shell) + **Luciole** (file manager). GNOME-inspired UX (stacking, decorated windows, familiar shortcuts) with the Noctalia palette. This repo (`dotfiles-niri`) is managed with GNU Stow.
 
-## What's included
+> New here? Install below, then read the [Guide](GUIDE.md) for keybinds, gestures, customization, and troubleshooting.
+
+## What's Included
 
 - `.config/umbriel/config.toml` — Umbriel compositor config (stacking layout, title bars, blur/shadow, Posy cursor, keybinds, window/layer rules).
 - `.config/umbriel/machines/local.toml.example` — per-machine output template (copy to `local.toml`, gitignored).
 - `.config/noctalia/config.toml` — Noctalia shell config (bar, launcher, dock, window switcher, templates/theming). GUI-managed overrides live in `~/.local/state/noctalia/settings.toml` and win over this file.
+- `.config/noctalia/scripts/keybinds.py` — generates the launcher `/help` rows live from the Umbriel config.
 - `.config/luciole/config.toml` — Luciole preferences (colors come from Noctalia's generated template).
 - `.config/fontconfig/conf.d/10-nerd-font-symbols.conf` — trimmed alias preferring Symbols Nerd Font for `monospace`/`Inter`.
 - `.fonts/Inter/` — Inter font files (vendored).
@@ -54,10 +57,16 @@ noctalia config validate
 luciole config validate ~/.config/luciole/config.toml
 ```
 
-## Notes
+## Updating and Rolling Back
+
+```sh
+cd ~/dotfiles-niri
+git pull && stow -R .   # update
+stow -D .               # rollback: removes only the symlinks
+```
+
+## Notes and Decisions
 
 - Greeter config is untouched / not managed by this repo.
 - No caffeine toggle is configured (no bar widget, control-center shortcut, OSD override, or keybind).
 - The Noctalia palette remains its built-in default (no palette file is shipped).
-- Nerd Font symbols-only fonts are vendored with a trimmed fontconfig alias (monospace/Inter → Symbols Nerd Font).
-- Update: `cd ~/dotfiles-niri && git pull && stow -R .` — Rollback: `stow -D .` (removes only the symlinks).
