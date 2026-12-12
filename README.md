@@ -1,6 +1,6 @@
 # Ultramarine Niri → Noctalia Setup
 
-An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora: **Umbriel** (compositor) + **Noctalia** (shell) + **Luciole** (file manager). GNOME-inspired UX (stacking, decorated windows, familiar shortcuts) with the Noctalia palette. This repo (`dotfiles-niri`) is managed with GNU Stow.
+An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora: **Umbriel** (compositor) + **Noctalia** (shell) + **Luciole** (file manager). GNOME-inspired UX (stacking, decorated windows, familiar shortcuts) with the Noctalia palette. This repo (`dotfiles-umbriel`) is managed with GNU Stow.
 
 > New here? Install below, then read the [Guide](GUIDE.md) for keybinds, gestures, customization, and troubleshooting.
 
@@ -21,7 +21,7 @@ An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora
 1. Install packages:
 
    ```sh
-   sudo dnf install -y umbriel luciole xdg-desktop-portal-umbriel
+   sudo dnf install -y umbriel luciole xdg-desktop-portal-umbriel git stow
    ```
 
    On the Ultramarine Niri image Noctalia, greetd, Alacritty, Firefox and Nautilus are already installed and the Terra repo is preconfigured. On stock Fedora, first add Terra (`sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release`) and install Noctalia per its upstream instructions.
@@ -29,8 +29,8 @@ An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora
 2. Clone and stow:
 
    ```sh
-   git clone git@github.com:ashik-maybe/dotfiles-niri.git ~/dotfiles-niri
-   cd ~/dotfiles-niri
+   git clone https://github.com/ashik-maybe/dotfiles-umbriel.git ~/dotfiles-umbriel
+   cd ~/dotfiles-umbriel
    mkdir -p ~/Pictures/Screenshots
    stow -n -v .
    stow .
@@ -60,7 +60,7 @@ luciole config validate ~/.config/luciole/config.toml
 ## Updating and Rolling Back
 
 ```sh
-cd ~/dotfiles-niri
+cd ~/dotfiles-umbriel
 git pull && stow -R .   # update
 stow -D .               # rollback: removes only the symlinks
 ```
