@@ -49,6 +49,9 @@ EXACT = {
     "window-toggle-maximize": "Maximize / restore window",
     "window-toggle-maximize-to-edges": "Maximize to edges",
     "window-toggle-fullscreen": "Toggle fullscreen",
+    "window-minimize": "Minimize window",
+    "window-restore-minimized": "Restore minimized window",
+    "workspace-toggle-show-desktop": "Show desktop / restore windows",
     "window-clear-region": "Restore window size/position",
     "window-focus-left": "Focus window left",
     "window-focus-right": "Focus window right",
@@ -99,7 +102,10 @@ def friendly(action: str) -> str:
     if action.startswith("window-move-to-workspace --index "):
         return f"Move window to workspace {action.rsplit(' ', 1)[-1]}"
     if action.startswith("window-modify-"):
-        return "Resize window (in resize mode)"
+        parts = action.split()
+        direction = parts[0].removeprefix("window-modify-").replace("-", " ")
+        amount = "coarse" if parts[-1] in ("-0.1", "+0.1", "0.1") else "fine"
+        return f"Resize window {direction} ({amount})"
     if action.startswith("spawn "):
         return "Open " + action.removeprefix("spawn ").strip()
     return action
@@ -110,7 +116,11 @@ def human_chord(chord: str) -> str:
         return "Resize mode: " + chord.removeprefix("submap[resize],")
     if chord in XF86:
         return XF86[chord]
-    return chord.replace("Mod", "Super")
+    human = chord.replace("Mod", "Super")
+    human = human.replace("MouseMiddle", "Middle click")
+    human = human.replace("MouseBack", "Back button")
+    human = human.replace("MouseForward", "Forward button")
+    return human
 
 
 def main() -> None:

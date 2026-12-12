@@ -43,7 +43,7 @@ height = 30
 font = "Inter 10"
 title_align = "center"
 button_position = "right"
-buttons = ["close"]
+buttons = ["minimize", "maximize", "close"]
 button_glyph = "hover"
 button_background = true
 button_corner_radius = -1
@@ -89,7 +89,7 @@ right = "workspaces"
 
 [input.touchpad.gestures.four_finger]
 up = "overview"
-down = "overview_spread"
+down = "overview"
 left = "none"
 right = "none"
 
@@ -121,7 +121,7 @@ middle_click_paste = true
 [input.cursor]
 theme = "Posy_Cursor"
 size = 32
-follows_focus = false
+follows_focus = true
 warp_on_open = false
 hardware_cursor = true
 hide_when_typing = false
@@ -141,12 +141,12 @@ titles = true
 
 [hot_corners.top_left]
 enabled = true
-delay_ms = 400
+delay_ms = 500
 action = "overview-open"
 
 [hot_corners.top_right]
 enabled = true
-delay_ms = 400
+delay_ms = 500
 action = "spawn noctalia msg panel-toggle control-center"
 
 [hot_corners.bottom_left]
@@ -161,16 +161,15 @@ empty_above = false
 
 # Ultramarine keybind shape, Umbriel syntax.
 [keybinds]
-"Mod" = "spawn noctalia msg panel-toggle launcher"
-"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+R" = { action = "submap resize", repeat = false }
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
-"Mod+Shift+D" = "spawn noctalia msg dock-toggle"
-"Alt+Tab" = "spawn noctalia msg window-switcher hold"
-"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+"Mod+Shift+D" = { action = "spawn noctalia msg dock-toggle", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
 "Mod+K" = "window-focus-up"
@@ -182,10 +181,16 @@ empty_above = false
 "Mod+Down"  = { action = "window-toggle-maximize", repeat = false }
 "Mod+Ctrl+Up" = "window-set-region top"
 "Mod+Ctrl+Down" = "window-set-region bottom"
-"Mod+Ctrl+Escape" = "window-clear-region"
+"Mod+Ctrl+Home" = { action = "window-set-region top_left", repeat = false }
+"Mod+Ctrl+Page_Up" = { action = "window-set-region top_right", repeat = false }
+"Mod+Ctrl+End" = { action = "window-set-region bottom_left", repeat = false }
+"Mod+Ctrl+Page_Down" = { action = "window-set-region bottom_right", repeat = false }
+"Mod+Ctrl+R" = { action = "window-clear-region", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+Escape" = "session-quit"
+"Mod+Shift+M" = "window-minimize"
+"Mod+Shift+R" = "window-restore-minimized"
+"Mod+D" = "workspace-toggle-show-desktop"
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
@@ -195,54 +200,61 @@ empty_above = false
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
-"Mod+1" = "workspace-switch --index 1"
-"Mod+2" = "workspace-switch --index 2"
-"Mod+3" = "workspace-switch --index 3"
-"Mod+4" = "workspace-switch --index 4"
-"Mod+5" = "workspace-switch --index 5"
-"Mod+Shift+Space" = "keyboard-layout-next"
-"Mod+V" = "spawn noctalia msg panel-toggle control-center notifications"
-"Mod+Page_Up" = "workspace-previous"
-"Mod+Page_Down" = "workspace-next"
-"Mod+Shift+Page_Up" = "window-move-to-workspace-previous"
-"Mod+Shift+Page_Down" = "window-move-to-workspace-next"
-"Mod+Shift+Left" = "window-move-to-output-left"
-"Mod+Shift+Right" = "window-move-to-output-right"
-"Alt+F4" = "window-close"
-"Alt+Escape" = "window-focus-next"
-"Ctrl+Alt+L" = "spawn noctalia msg session lock"
-"Ctrl+Alt+Delete" = "spawn noctalia msg panel-toggle session"
-"Print" = "spawn noctalia msg screenshot-region"
-"Alt+Print" = "spawn noctalia msg screenshot-window"
-"Shift+Print" = "spawn noctalia msg screenshot-fullscreen"
-"submap[resize],H" = { action = "window-modify-width-left -0.02", repeat = false }
-"submap[resize],L" = { action = "window-modify-width-right +0.02", repeat = false }
-"submap[resize],K" = { action = "window-modify-height-up -0.02", repeat = false }
-"submap[resize],J" = { action = "window-modify-height-down +0.02", repeat = false }
-"submap[resize],Left" = { action = "window-modify-width-left -0.02", repeat = false }
-"submap[resize],Right" = { action = "window-modify-width-right +0.02", repeat = false }
-"submap[resize],Up" = { action = "window-modify-height-up -0.02", repeat = false }
-"submap[resize],Down" = { action = "window-modify-height-down +0.02", repeat = false }
-"submap[resize],Shift+H" = { action = "window-modify-width-left -0.1", repeat = false }
-"submap[resize],Shift+L" = { action = "window-modify-width-right +0.1", repeat = false }
-"submap[resize],Shift+K" = { action = "window-modify-height-up -0.1", repeat = false }
-"submap[resize],Shift+J" = { action = "window-modify-height-down +0.1", repeat = false }
+"Mod+1" = { action = "workspace-switch --index 1", repeat = false }
+"Mod+2" = { action = "workspace-switch --index 2", repeat = false }
+"Mod+3" = { action = "workspace-switch --index 3", repeat = false }
+"Mod+4" = { action = "workspace-switch --index 4", repeat = false }
+"Mod+5" = { action = "workspace-switch --index 5", repeat = false }
+"Mod+6" = { action = "workspace-switch --index 6", repeat = false }
+"Mod+7" = { action = "workspace-switch --index 7", repeat = false }
+"Mod+8" = { action = "workspace-switch --index 8", repeat = false }
+"Mod+Shift+Space" = { action = "keyboard-layout-next", repeat = false }
+"Mod+V" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+"Mod+Page_Up" = { action = "workspace-previous", repeat = false }
+"Mod+Page_Down" = { action = "workspace-next", repeat = false }
+"Mod+Shift+Page_Up" = { action = "window-move-to-workspace-previous", repeat = false }
+"Mod+Shift+Page_Down" = { action = "window-move-to-workspace-next", repeat = false }
+"Mod+Shift+Left" = { action = "window-move-to-output-left", repeat = false }
+"Mod+Shift+Right" = { action = "window-move-to-output-right", repeat = false }
+"Alt+F4" = { action = "window-close", repeat = false }
+"Alt+Escape" = { action = "window-focus-next", repeat = false }
+"Alt+Shift+Escape" = { action = "window-focus-previous", repeat = false }
+"Ctrl+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Ctrl+Alt+Delete" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
+"Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+"submap[resize],H" = { action = "window-modify-width-left -0.02" }
+"submap[resize],L" = { action = "window-modify-width-right +0.02" }
+"submap[resize],K" = { action = "window-modify-height-up -0.02" }
+"submap[resize],J" = { action = "window-modify-height-down +0.02" }
+"submap[resize],Left" = { action = "window-modify-width-left -0.02" }
+"submap[resize],Right" = { action = "window-modify-width-right +0.02" }
+"submap[resize],Up" = { action = "window-modify-height-up -0.02" }
+"submap[resize],Down" = { action = "window-modify-height-down +0.02" }
+"submap[resize],Shift+H" = { action = "window-modify-width-left -0.1" }
+"submap[resize],Shift+L" = { action = "window-modify-width-right +0.1" }
+"submap[resize],Shift+K" = { action = "window-modify-height-up -0.1" }
+"submap[resize],Shift+J" = { action = "window-modify-height-down +0.1" }
 "submap[resize],Escape" = "submap reset"
 "submap[resize],Return" = "submap reset"
-"Mod+Shift+V" = "spawn noctalia msg panel-toggle clipboard"
-"Mod+Shift+Slash" = "spawn noctalia msg panel-toggle launcher /help"
-"Mod+Ctrl+Slash" = "cheatsheet-toggle"
-"Mod+End" = "workspace-switch --index 9"
-"Mod+Shift+End" = "window-move-to-workspace --index 9"
-"Mod+Shift+1" = "window-move-to-workspace --index 1"
-"Mod+Shift+2" = "window-move-to-workspace --index 2"
-"Mod+Shift+3" = "window-move-to-workspace --index 3"
-"Mod+Shift+4" = "window-move-to-workspace --index 4"
-"Mod+Shift+5" = "window-move-to-workspace --index 5"
+"Mod+Shift+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Shift+Slash" = { action = "spawn noctalia msg panel-toggle launcher /help", repeat = false }
+"Mod+Ctrl+Slash" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+End" = { action = "workspace-switch --index 9", repeat = false }
+"Mod+Shift+End" = { action = "window-move-to-workspace --index 9", repeat = false }
+"Mod+Shift+1" = { action = "window-move-to-workspace --index 1", repeat = false }
+"Mod+Shift+2" = { action = "window-move-to-workspace --index 2", repeat = false }
+"Mod+Shift+3" = { action = "window-move-to-workspace --index 3", repeat = false }
+"Mod+Shift+4" = { action = "window-move-to-workspace --index 4", repeat = false }
+"Mod+Shift+5" = { action = "window-move-to-workspace --index 5", repeat = false }
+"Mod+Shift+6" = { action = "window-move-to-workspace --index 6", repeat = false }
+"Mod+Shift+7" = { action = "window-move-to-workspace --index 7", repeat = false }
+"Mod+Shift+8" = { action = "window-move-to-workspace --index 8", repeat = false }
 "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
-"Mod+MouseMiddle" = "window-toggle-maximize-to-edges"
-"Mod+MouseBack" = "window-focus-previous"
-"Mod+MouseForward" = "window-focus-next"
+"Mod+MouseMiddle" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+MouseBack" = { action = "window-focus-previous", repeat = false }
+"Mod+MouseForward" = { action = "window-focus-next", repeat = false }
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
 
