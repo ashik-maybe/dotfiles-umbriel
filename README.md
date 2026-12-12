@@ -8,8 +8,9 @@ Ultramarine-based Noctalia desktop stack for Fedora: **Umbriel** (compositor) + 
 - `.config/umbriel/machines/local.toml.example` — per-machine output template (copy to `local.toml`, gitignored).
 - `.config/noctalia/config.toml` — Noctalia shell config (bar, launcher, dock, window switcher, templates/theming). GUI-managed overrides live in `~/.local/state/noctalia/settings.toml` and win over this file.
 - `.config/luciole/config.toml` — Luciole preferences (colors come from Noctalia's generated template).
+- `.config/fontconfig/conf.d/10-nerd-font-symbols.conf` — trimmed alias preferring Symbols Nerd Font for `monospace`/`Inter`.
 - `.fonts/Inter/` — Inter font files (vendored).
-- `.fonts/NerdFontsSymbolsOnly/` — Nerd Font symbols-only TTFs (vendored; no fontconfig alias is configured).
+- `.fonts/NerdFontsSymbolsOnly/` — Nerd Font symbols-only TTFs (vendored).
 - `.icons/Posy_Cursor/` — Posy cursor theme (vendored; directory name is case-sensitive: `Posy_Cursor`).
 
 ## Install
@@ -20,22 +21,27 @@ Ultramarine-based Noctalia desktop stack for Fedora: **Umbriel** (compositor) + 
    sudo dnf install -y umbriel luciole xdg-desktop-portal-umbriel
    ```
 
-   (Install Noctalia per its upstream instructions for your system.)
+   On the Ultramarine Niri image Noctalia, greetd, Alacritty, Firefox and Nautilus are already installed and the Terra repo is preconfigured. On stock Fedora, first add Terra (`sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release`) and install Noctalia per its upstream instructions.
 
 2. Clone and stow:
 
    ```sh
    git clone git@github.com:ashik-maybe/dotfiles-niri.git ~/dotfiles-niri
    cd ~/dotfiles-niri
+   mkdir -p ~/Pictures/Screenshots
    stow -n -v .
    stow .
    ```
+
+   If stow reports a conflict (Ultramarine ships a real `~/.config/noctalia/config.toml`), back the stock file up first, e.g. `mv ~/.config/noctalia/config.toml ~/.config/noctalia/config.toml.bak`, then stow. Afterwards log out and select the **Umbriel** session at the greeter.
 
 3. Fonts and cursor:
 
    ```sh
    fc-cache -f ~/.fonts
    gsettings set org.gnome.desktop.interface font-name 'Inter 11'
+   gsettings set org.gnome.desktop.interface cursor-theme 'Posy_Cursor'
+   gsettings set org.gnome.desktop.interface cursor-size 32
    ```
 
    The Posy cursor is vendored in `.icons/Posy_Cursor/` and selected by the Umbriel config (`Posy_Cursor`, size 32).
@@ -53,4 +59,5 @@ luciole config validate ~/.config/luciole/config.toml
 - Greeter config is untouched / not managed by this repo.
 - No caffeine toggle is configured (no bar widget, control-center shortcut, OSD override, or keybind).
 - The Noctalia palette remains its built-in default (no palette file is shipped).
-- Nerd Font symbols-only fonts are vendored, but no fontconfig alias/conf is configured for them.
+- Nerd Font symbols-only fonts are vendored with a trimmed fontconfig alias (monospace/Inter → Symbols Nerd Font).
+- Update: `cd ~/dotfiles-niri && git pull && stow -R .` — Rollback: `stow -D .` (removes only the symlinks).

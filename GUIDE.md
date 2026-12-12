@@ -97,6 +97,7 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - **Cursor case**: the theme directory must be named exactly `Posy_Cursor` (case-sensitive). A `Posy's-improved-cursors` folder will not match the `Posy_Cursor` setting.
 - **Recent-files warning**: a `gvfsd-recent` "recently-used.xbel" missing-file warning is expected while Luciole's `remember_recent = false` is set; it is harmless.
 - **Per-machine display issues**: put output mode/scale/position in `~/.config/umbriel/machines/local.toml` (not the tracked base config).
+- **Lean system tweaks (optional, low-end machines)**: `systemctl --user mask gvfsd-wsdd.service gvfsd-dnssd.service` stops Windows-network discovery sidecars (~37 MB PSS) if you never browse network places; truncate `~/.cache/noctalia/noctalia.log` occasionally (it grows unbounded); set `QT_QPA_PLATFORMTHEME=qt6ct` in the Umbriel `[environment]` only on machines with qt6ct installed.
 
 ## Cohesion tokens, hot corners and resize mode
 
@@ -113,6 +114,7 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - `Mod+End` and `Mod+Shift+End` last workspace / move window there.
 - `Mod+Shift+V` clipboard panel, `Mod+V` notifications panel.
 - `Mod+MouseMiddle` fullscreen, `Mod+MouseBack/Forward` previous/next window.
+- `Mod+grave` dropdown terminal scratchpad (Alacritty), `Mod+P` pin window above others.
 
 ## Help surfaces (one source: the Umbriel config)
 
