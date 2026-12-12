@@ -107,7 +107,9 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 | `Print` / `Alt+Print` / `Shift+Print` | Screenshot region / window / screen |
 | `Ctrl+Alt+L` | Lock screen |
 | `Ctrl+Alt+Delete` | Session menu (log out, restart, shut down) |
-| Media / brightness / mic keys | Routed to Noctalia (volume/media/brightness, mic mute) |
+| `Mod+Shift+Escape` | Toggle shortcut passthrough (VMs/games) |
+| `XF86AudioRaiseVolume` / `XF86AudioLowerVolume` / `XF86AudioMute` / `XF86AudioMicMute` | Volume up / down / mute / mic mute |
+| `XF86AudioPlay` / `Next` / `Prev`, `XF86MonBrightnessUp` / `Down` | Media play-pause/next/previous, brightness |
 
 ## Gestures
 
