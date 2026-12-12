@@ -177,12 +177,12 @@ empty_above = false
 "Mod+K" = "window-focus-up"
 "Mod+L" = "window-focus-right"
 
-"Mod+Left"  = "window-set-region left"
-"Mod+Right" = "window-set-region right"
+"Mod+Left" = { action = "window-set-region left", repeat = false }
+"Mod+Right" = { action = "window-set-region right", repeat = false }
 "Mod+Up"    = { action = "window-toggle-maximize", repeat = false }
 "Mod+Down"  = { action = "window-toggle-maximize", repeat = false }
-"Mod+Ctrl+Up" = "window-set-region top"
-"Mod+Ctrl+Down" = "window-set-region bottom"
+"Mod+Ctrl+Up" = { action = "window-set-region top", repeat = false }
+"Mod+Ctrl+Down" = { action = "window-set-region bottom", repeat = false }
 "Mod+Ctrl+Home" = { action = "window-set-region top_left", repeat = false }
 "Mod+Ctrl+Page_Up" = { action = "window-set-region top_right", repeat = false }
 "Mod+Ctrl+End" = { action = "window-set-region bottom_left", repeat = false }
@@ -190,9 +190,9 @@ empty_above = false
 "Mod+Ctrl+R" = { action = "window-clear-region", repeat = false }
 "Mod+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
-"Mod+Shift+M" = "window-minimize"
-"Mod+Shift+R" = "window-restore-minimized"
-"Mod+D" = "workspace-toggle-show-desktop"
+"Mod+Shift+M" = { action = "window-minimize", repeat = false }
+"Mod+Shift+R" = { action = "window-restore-minimized", repeat = false }
+"Mod+D" = { action = "workspace-toggle-show-desktop", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
