@@ -167,6 +167,8 @@ empty_above = false
 "Mod+Return" = { action = "spawn alacritty", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+grave" = { action = "scratchpad-toggle terminal", repeat = false }
+"Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+Shift+D" = { action = "spawn noctalia msg dock-toggle", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
@@ -293,6 +295,11 @@ dim = 0.0
 
 [animation.windows_drag]
 physics = false
+
+[[scratchpad]]
+name = "terminal"
+spawn_when_empty = "alacritty"
+hide_when_empty = true
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
