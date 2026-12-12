@@ -115,6 +115,5 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 ## Help surfaces (one source: the Umbriel config)
 
 - `Super+Shift+/` — searchable help: opens the launcher prefilled with `/help` (friendly descriptions generated live from `~/.config/umbriel/config.toml` by `~/.config/noctalia/scripts/keybinds.py`; fits and scrolls at any screen size). Click a row to copy it.
-- Bar keyboard button (right side, before the owl) — mouse entry point to the same searchable help.
 - `Super+Ctrl+/` — native Umbriel cheatsheet: raw live dump fallback (accurate and palette-matched, but ungrouped and keyboard-only and can overflow small screens; any key closes it and still runs).
 - The old Ultramarine `kenn/keybind-cheatsheet` plugin is intentionally NOT used: it only parses Niri configs and would show stale binds under Umbriel. `[plugins] enabled = []` pins this.
