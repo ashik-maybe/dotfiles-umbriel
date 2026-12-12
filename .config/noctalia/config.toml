@@ -214,7 +214,7 @@ show_running = true
 
 [plugins]
 enabled = []
-auto_update = "off"
+auto_update = "none"
 
 [theme]
 mode = "dark"
