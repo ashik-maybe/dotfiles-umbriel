@@ -212,6 +212,10 @@ empty_above = false
 "Mod+V" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
 "Mod+Page_Up" = { action = "workspace-previous", repeat = false }
 "Mod+Page_Down" = { action = "workspace-next", repeat = false }
+"Ctrl+Alt+Left" = { action = "workspace-previous", repeat = false }
+"Ctrl+Alt+Right" = { action = "workspace-next", repeat = false }
+"Ctrl+Alt+Up" = { action = "workspace-previous", repeat = false }
+"Ctrl+Alt+Down" = { action = "workspace-next", repeat = false }
 "Mod+Shift+Page_Up" = { action = "window-move-to-workspace-previous", repeat = false }
 "Mod+Shift+Page_Down" = { action = "window-move-to-workspace-next", repeat = false }
 "Mod+Shift+Left" = { action = "window-move-to-output-left", repeat = false }
