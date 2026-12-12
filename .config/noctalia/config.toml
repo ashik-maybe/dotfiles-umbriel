@@ -164,7 +164,9 @@ middle = "overview-toggle"
 type = "custom_button"
 glyph = "keyboard"
 tooltip = "Keyboard shortcuts"
-command = "umbriel msg cheatsheet-toggle"
+
+[widget.help.actions]
+left = "exec umbriel msg cheatsheet-toggle"
 
 [widget.launcher]
 glyph = "search"
