@@ -111,3 +111,10 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 - `Mod+Shift+V` clipboard panel, `Mod+V` notifications panel, `Mod+Shift+Slash` keybind cheatsheet, `Mod+Shift+Tab` reverse switcher.
 - `Mod+MouseMiddle` maximize-to-edges, `Mod+MouseBack/Forward` previous/next window.
 - `Mod+Shift+Return` terminal fallback, `Mod+Colon` launcher.
+
+## Help surfaces (one source: the Umbriel config)
+
+- `Super+Shift+/` — native Umbriel cheatsheet: raw live dump of every bind (accurate, palette-matched, but ungrouped and keyboard-only; any key closes it and still runs).
+- Bar keyboard button (right side, before the owl) — mouse entry point to the same native cheatsheet.
+- Launcher search → type `help` (or `/help`) — searchable, friendly descriptions generated live from `~/.config/umbriel/config.toml` by `~/.config/noctalia/scripts/keybinds.py`; click a row to copy it.
+- The old Ultramarine `kenn/keybind-cheatsheet` plugin is intentionally NOT used: it only parses Niri configs and would show stale binds under Umbriel. `[plugins] enabled = []` pins this.
