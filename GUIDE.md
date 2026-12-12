@@ -143,8 +143,8 @@ Limitations (compositor has no such tokens): there is no pinch gesture and no to
 ## Theming
 
 - Theme mode `dark`, `sync_color_scheme = true`.
-- Built-in templates enabled: `alacritty`, `btop`, `umbriel`, `luciole`, `qt`.
-- Community templates enabled: `pywalfox`, `starship`.
+- Built-in templates enabled: `alacritty`, `btop`, `umbriel`, `luciole`.
+- Community templates enabled: `pywalfox` (install the Pywalfox Firefox extension once, then restart Firefox).
 - Wallpaper directory: `/usr/share/backgrounds`. Backdrop disabled.
 - Palette is Noctalia's built-in default (no palette file shipped).
 
@@ -158,7 +158,7 @@ One source of truth: the Umbriel config.
 
 ## Design Tokens and Resources
 
-- **Tokens**: corner radius `12` (surfaces) / `8` (inset) / `0` (bar); spacing base `8` (`gap = 8`, bar padding/spacing aligned). Motion: `250 ms` / `easeout` default with spring curves for windows/workspaces/overview/border (`spring:1,900` / `1,800` / `1,1000`); window drag physics off. Elevation: windows shadowed (softness 4), shell panels/bar flat; palette is Noctalia's built-in default.
+- **Tokens**: corner radius `12` (surfaces) / `8` (inset) / `0` (bar); spacing base `8` (`gap = 8`, bar padding/spacing aligned). Motion: `250 ms` / `easeout` default with spring curves for windows/workspaces/overview/border (`spring:1,900` / `1,800` / `1,1000`); window drag physics off. Elevation: windows shadowed (softness 4), shell bar/panels/dock flat (popup shadows off); type scale Inter 10 (title bars) / Inter 11 (UI); palette is Noctalia's built-in default.
 - **Hot corners**: top-left → overview (`overview-open`, 500 ms). Top-right → control center (`noctalia msg panel-toggle control-center`, 500 ms). Bottom corners disabled. Note: corners are inactive over fullscreen (`bubble`).
 - **Resize submap**: `Mod+R` enters resize mode. `H`/`J`/`K`/`L` or arrows resize by `±0.02` (fine, hold to repeat); `Shift+H`/`J`/`K`/`L` by `±0.1` (coarse). `Escape` or `Return` exits (resets submap).
 - **Idle timers**: lock after 600 s, screen off after 660 s (pinned in `[idle]`; lock-and-suspend is defined at 900 s but disabled).
