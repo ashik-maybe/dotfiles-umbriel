@@ -1,8 +1,8 @@
-# Ultramarine Noctalia stack - GNOME-inspired UX, Noctalia palette.
-# GUI-managed overrides live in ~/.local/state/noctalia/settings.toml and win.
-# Validate: noctalia config validate
-# Local choices: top-bar taskbar is the only app strip (dock commented
-# out below), portable wallpaper (empty directory), system font.
+# Noctalia shell config — bar, panels, theme, widgets.
+# GUI state (~/.local/state/noctalia/settings.toml) wins over this file.
+# Validate: noctalia config validate ~/.config/noctalia/config.toml
+
+# === Shell core ===
 
 [accessibility]
 ui_scale = 1.0
@@ -90,6 +90,8 @@ format = "png"
 copy_to_clipboard = true
 annotate = false
 
+# === Panels & on-screen surfaces ===
+
 [notification]
 position = "top_center"
 layer = "top"
@@ -116,12 +118,14 @@ refresh_minutes = 60
 [weather]
 enabled = false
 
+# === Bar & widgets ===
+
 [bar]
 order = ["default"]
 
 [bar.default]
 position = "top"
-thickness = 32 # local: GNOME panel height (2.2em)
+thickness = 32 # local: 32px panel height
 capsule = false
 radius = 0
 concave_edge_corners = false
@@ -134,10 +138,10 @@ compositor_blur = false
 shadow = false
 font_family = ""
 font_scale = 1.0
-font_weight = 700 # local: GNOME panel text is bold
+font_weight = 700 # local: bold panel text
 start = ["launcher", "workspaces"]
 center = ["taskbar"] # local: open apps dead-center, clock on the right
-end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "caffeine", "notifications", "clock", "control-center"] # caffeine: one-click idle inhibit; privacy first: capture indicators stay visible
+end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "caffeine", "notifications", "clock", "control-center"] # local: caffeine = one-click idle inhibit; privacy first: capture indicators stay visible
 
 # Per-monitor overrides are machine-local: add them via Noctalia GUI settings
 # (stored in state settings.toml) or uncomment an example below with your
@@ -152,6 +156,8 @@ left = "panel-toggle launcher"
 right = "panel-toggle control-center"
 scroll_up = "workspace-previous"
 scroll_down = "workspace-next"
+
+# Widgets:
 
 [widget.clock]
 format = "{:%-I:%M %p}"
@@ -200,8 +206,7 @@ show_running = true
 group_by_workspace = false
 show_all_outputs = false
 
-# Dock disabled — the top-bar taskbar above is the only app strip.
-# Uncomment this block to re-enable the dock.
+# --- Dock (disabled) — uncomment the block below to re-enable it ---
 # [dock]
 # enabled = true
 # position = "bottom"
@@ -230,6 +235,8 @@ show_all_outputs = false
 # # Per-monitor dock overrides are machine-local (GUI settings / state);
 # # example: [dock.monitor.small] match = "<connector>", position = "bottom", icon_size = 40
 
+# === Plugins, theme & wallpaper ===
+
 [plugins]
 enabled = []
 auto_update = "none"
@@ -253,6 +260,8 @@ transition_duration = 400
 
 [backdrop]
 enabled = false
+
+# === Lock, idle & hooks ===
 
 [lockscreen]
 transition = ["fade"]
