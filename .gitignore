@@ -17,9 +17,3 @@ Thumbs.db
 .config/luciole/settings.toml
 .config/luciole/colors.toml
 
-# Firefox profile state (seeded profile: only profiles.ini + user.js tracked)
-.mozilla/firefox/*
-!.mozilla/firefox/profiles.ini
-!.mozilla/firefox/umbriel.default-release/
-.mozilla/firefox/umbriel.default-release/*
-!.mozilla/firefox/umbriel.default-release/user.js
