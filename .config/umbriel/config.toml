@@ -273,6 +273,11 @@ empty_above = false
 "Mod+MouseForward" = { action = "window-focus-next", repeat = false }
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Shift+T" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
+"Mod+Alt+1" = "workspace-set-layout stacking"
+"Mod+Alt+2" = "workspace-set-layout scrolling"
+"Mod+Alt+3" = "workspace-set-layout dwindle"
+"Mod+Alt+4" = "workspace-set-layout master"
 
 [animation]
 enabled = true
