@@ -210,7 +210,7 @@ empty_above = false
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+R" = { action = "submap resize", repeat = false }
-"Mod+Return" = { action = "spawn ${TERMINAL:-gnome-terminal}", repeat = false }
+"Mod+Return" = { action = "spawn for t in \"${TERMINAL:-}\" foot alacritty kitty gnome-terminal ghostty; do [ -n \"$t\" ] && command -v \"$t\" >/dev/null 2>&1 && exec \"$t\"; done", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 
@@ -400,12 +400,12 @@ effect = "squash"
 
 [[scratchpad]]
 name = "terminal"
-spawn_when_empty = "${TERMINAL:-gnome-terminal}" # agnostic: $TERMINAL wins (set in machines/local.toml), distro terminal fallback
+spawn_when_empty = "for t in \"${TERMINAL:-}\" foot alacritty kitty gnome-terminal ghostty; do [ -n \"$t\" ] && command -v \"$t\" >/dev/null 2>&1 && exec \"$t\"; done" # agnostic: $TERMINAL first, then fastest-available cascade
 hide_when_empty = true
 
 [[scratchpad]]
 name = "monitor"
-spawn_when_empty = "case ${TERMINAL:-gnome-terminal} in *gnome-terminal*) ${TERMINAL:-gnome-terminal} -- btop;; *) ${TERMINAL:-gnome-terminal} -e btop;; esac" # agnostic exec flag
+spawn_when_empty = "for t in \"${TERMINAL:-}\" foot alacritty kitty gnome-terminal ghostty; do [ -n \"$t\" ] && command -v \"$t\" >/dev/null 2>&1 || continue; case \"$t\" in *gnome-terminal*) exec \"$t\" -- btop;; *kitty*|*foot*) exec \"$t\" btop;; *) exec \"$t\" -e btop;; esac; done" # agnostic: fastest-first cascade, per-terminal exec flag
 hide_when_empty = true
 proportional_size = true
 
