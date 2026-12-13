@@ -291,3 +291,15 @@ enabled = false
 battery_percentage_changed = "NOCTALIA_BATTERY_THRESHOLD=20 ~/.config/noctalia/hooks/battery-threshold.sh"
 session_locked = ["playerctl pause", "noctalia msg bar-hide"]
 session_unlocked = ["noctalia msg bar-show"]
+
+# Desktop widgets (output-less = first available monitor; reposition
+# with the desktop-widget editor — GUI state then wins over this)
+[desktop_widgets]
+enabled = true
+widget_order = ["clock_main"]
+
+[desktop_widgets.widget.clock_main]
+type = "clock"
+
+[desktop_widgets.widget.clock_main.settings]
+format = "{:%-I:%M %p}"
