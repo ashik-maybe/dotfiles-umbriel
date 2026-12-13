@@ -198,10 +198,10 @@ show_label = true # local: percentage next to glyph
 [widget.launcher]
 glyph = "search"
 
-# Running apps + pinned launchers (left-click focus/launch/cycle,
-# middle-click closes the window). The only app strip — no dock.
+# Running apps (left-click focus/launch/cycle, middle-click closes
+# the window). The only app strip — no dock. Nothing pinned by
+# default: fresh installs start clean; pin from the taskbar instead.
 [widget.taskbar]
-pinned = ["firefox"]
 show_running = true
 group_by_workspace = false
 show_all_outputs = false
