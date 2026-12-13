@@ -1,154 +1,137 @@
-# Ultramarine Niri → Noctalia Setup
+# Umbriel + Noctalia Workstation
 
-An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora: **Umbriel** (compositor) + **Noctalia** (shell) + **Luciole** (file manager). GNOME-inspired UX (stacking, decorated windows, familiar shortcuts) with the Noctalia palette. This repo (`dotfiles-umbriel`) is managed with GNU Stow.
+[![Fedora](https://img.shields.io/badge/Fedora-Workstation-blue)](https://fedoraproject.org/)
+[![Umbriel](https://img.shields.io/badge/Umbriel-1.0.0-informational)](https://docs.noctalia.dev/umbriel/)
+[![Noctalia](https://img.shields.io/badge/Noctalia-v5.7.0-informational)](https://docs.noctalia.dev/noctalia/)
+[![Luciole](https://img.shields.io/badge/Luciole-1.1.0-informational)](https://docs.noctalia.dev/luciole/)
 
-> New here? Install below, then open the Guide section further down for keybinds, gestures, customization, and troubleshooting.
-
-## What's Included
-
-- `.config/umbriel/config.toml` — Umbriel compositor config (stacking layout, title bars, blur/shadow, keybinds, window/layer rules).
-- `.config/umbriel/machines/local.toml.example` — per-machine output template (copy to `local.toml`, gitignored).
-- `.config/noctalia/config.toml` — Noctalia shell config (bar, launcher, taskbar, window switcher, templates/theming). GUI-managed overrides live in `~/.local/state/noctalia/settings.toml` and win over this file.
-- `.config/noctalia/scripts/keybinds.py` — generates the launcher `/help` rows live from the Umbriel config.
-- `.config/luciole/config.toml` — Luciole preferences (colors come from Noctalia's generated template).
+Dotfiles for an Umbriel + Noctalia desktop on Fedora Workstation,
+deployed with GNU Stow.
 
 ## Install
 
-1. Install packages:
+Enable Terra, then install Umbriel, Noctalia, and Luciole:
 
-   ```sh
-   sudo dnf install -y umbriel luciole xdg-desktop-portal-umbriel git stow
-   ```
+```sh
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
+sudo dnf install luciole noctalia umbriel
+sudo dnf install -y xdg-desktop-portal-umbriel git stow
+```
 
-   On the Ultramarine Niri image Noctalia, greetd, Alacritty, Firefox and Nautilus are already installed and the Terra repo is preconfigured. On stock Fedora, first add Terra (`sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release`) and install Noctalia per its upstream instructions.
+Clone and stow:
 
-2. Clone and stow:
+```sh
+git clone https://github.com/ashik-maybe/dotfiles-umbriel.git ~/dotfiles-umbriel
+cd ~/dotfiles-umbriel
+stow -n -v .   # dry run
+stow .
+```
 
-   ```sh
-   git clone https://github.com/ashik-maybe/dotfiles-umbriel.git ~/dotfiles-umbriel
-   cd ~/dotfiles-umbriel
-   mkdir -p ~/Pictures/Screenshots
-   stow -n -v .
-   stow .
-   ```
+If stow reports conflicts, move the reported stock files aside first
+(e.g. to `*.stock-bak`), then stow again. Log out and select the
+**Umbriel** session at your existing display manager. (No greeter
+configuration is included; `noctalia-greeter` is optional.)
 
-   If stow reports a conflict (Ultramarine ships a real `~/.config/noctalia/config.toml`), back the stock file up first, e.g. `mv ~/.config/noctalia/config.toml ~/.config/noctalia/config.toml.bak`, then stow. Afterwards log out and select the **Umbriel** session at the greeter.
+On Ultramarine, Terra is preconfigured and Noctalia is preinstalled;
+skip the first command and install the remaining packages as above.
 
-3. Fonts and cursor come from your system settings — no assets are
-   vendored. For the Inter look, install it from your distro
-   (e.g. `sudo dnf install rsms-inter-fonts` on Fedora) and pick it
-   in your system settings; the configs here follow the system font
-   (`font_family = ""`, cursor theme `""`, size 32).
+## Configuration
 
-## GNOME-ish, not GNOME
+| File | Purpose |
+|---|---|
+| `.config/umbriel/config.toml` | Compositor: layouts, keybinds, input, appearance |
+| `.config/noctalia/config.toml` | Shell: bar, launcher, taskbar, theme, wallpaper |
+| `.config/luciole/config.toml` | File manager preferences |
 
-Familiar by design: stacking windows with click-to-focus, decorated
-title bars, a flat top bar (32px, bold), Super-key overview and
-search, and an activities-style overview. Deliberately beyond
-GNOME: instant per-workspace layout switching (stacking ↔ scrolling
-↔ dwindle ↔ master), named scratchpads that spawn apps on demand,
-quarter-dropzones, a window spread overview, and Noctalia's panels,
-dock and widgets. Colours always come from Noctalia's palette —
-no GNOME hex values are hardcoded.
+Notes:
 
-If you clone outside `$HOME`, stow with an explicit target:
-`stow -t ~ .`
+- Colours come from Noctalia's palette templates, which render into
+  Umbriel and Luciole. No colour values are hardcoded in this repo.
+- GUI settings override these files (`settings.toml` in state dirs
+  for Noctalia, beside the config for Luciole). Put durable settings
+  in the tracked files.
+- Layouts: every workspace uses scrolling by default. `Mod+Shift+T`
+  toggles stacking/scrolling on the current workspace;
+  `Mod+Alt+1..4` selects stacking, scrolling, dwindle, or master.
+- Scratchpads: terminal (`Mod+grave`), monitor (`Mod+Shift+grave`),
+  files (`Mod+Ctrl+grave`).
 
 <details>
-<summary><strong>Guide for new users</strong> — stack, keybinds, gestures, layout, tweaking, troubleshooting</summary>
+<summary><strong>Guide for new users</strong></summary>
 
-### Stack and config layering
+### First login
 
-- **Umbriel** compositor: `~/.config/umbriel/config.toml`, plus optional
-  includes `noctalia.toml` (generated by Noctalia's template) and
-  `machines/local.toml` (gitignored per-machine outputs — copy the
-  tracked `.example` there). Live-reloads on save; validate with
-  `umbriel config validate`.
-- **Noctalia** shell: `~/.config/noctalia/config.toml`. GUI changes go to
-  `~/.local/state/noctalia/settings.toml` and **win over** this file —
-  durable tweaks belong here.
-- **Luciole** file manager: `~/.config/luciole/config.toml`; GUI overrides
-  in `settings.toml` beside it win; palette comes from Noctalia's
-  generated `colors.toml` template.
+Select **Umbriel** at your display manager. You should see a top bar,
+a wallpaper, and any already-open windows. Nothing else is required.
 
-### Keybinds (essentials — full list in the config file)
+### Opening and finding things
 
-`Mod` is Super. Apps: `Mod+Return` terminal, `Mod+B` browser,
-`Mod+E` file manager, `Mod+Q` close window, `Mod+Space` launcher.
-Windows: `Mod+F` maximize, `Mod+Shift+F` fullscreen, `Mod+V` floating,
-`Mod+R` cycle width, `Super+arrows`/`HJKL` focus, `Ctrl` variants move/snap.
-Workspaces: `Mod+1..9`, `PageUp/PageDown` (or `U`/`I`), mouse wheel with
-`Mod`. Overview: `Mod+O`, top-left hot corner (500 ms), `Alt+Tab` windows.
-Beyond GNOME: `Mod+Shift+T` toggles stacking/scrolling on the current
-workspace, `Mod+Alt+1..4` sets a layout directly, `Mod+Shift+O` spread
-overview, `Mod+W` column tabs.
+- **Launcher:** click the search icon at the top-left, or press
+  `Mod+Space`. Type to search applications. Type `/help` for a
+  searchable list of keybinds generated from the live config.
+- **Overview:** `Mod+O`, four-finger swipe up, or rest the pointer
+  in the top-left corner for half a second. Click a window or
+  workspace to jump to it. `Mod+Shift+O` opens the window spread.
+- **Running apps:** in the center of the top bar. Left-click focuses
+  or launches, middle-click closes, scroll cycles windows.
+- **Workspaces:** `Mod+1`–`9`, `Mod+wheel`, or three-finger swipe
+  up/down. Click a workspace pill in the top bar to switch.
 
-### Gestures
+### Windows
 
-- Three-finger swipe up/down: previous/next workspace; left/right pans
-  the strip (scrolling layout) or overview filmstrip.
-- Four-finger swipe up/left: overview; down/right: spread overview.
-- Mouse wheel over the bar's empty areas (dead zones) switches workspaces.
-- Hot corners: top-left overview, top-right control center, bottom-right
-  spread (all 500 ms); inactive over fullscreen windows.
+- Click to focus. Drag a title bar (or `Mod`+left-drag) to move a window.
+- Drag window edges or corners to resize; `Mod`+right-drag also resizes.
+- Double-click a title bar to maximize/restore.
+- `Mod+Q` closes the focused window. The close button is on the right
+  end of every title bar.
+- `Mod+V` toggles floating; `Mod+Shift+T` switches this workspace
+  between scrolling columns and free stacking windows.
 
-### Layout and windows
+### Touchpad gestures
 
-- Every workspace uses the **scrolling** layout — readable-width
-  columns in a strip, stacked windows and tabs per column.
-  `Mod+Shift+wheel` pans the strip; drag windows between columns.
-  (`Mod+Shift+T` can still flip a workspace to stacking/dwindle/master
-  on demand — see the config comments.)
-- Scratchpads: `Mod+grave` terminal, `Mod+Shift+grave` monitor (btop),
-  `Mod+Ctrl+grave` files (sticky, non-modal).
-- Decorations: apps keep their own titlebars where they draw them;
-  Umbriel's bar (with buttons) covers apps with no preference.
+- Three-finger swipe up/down: previous/next workspace
+- Three-finger swipe left/right: pan the column strip
+- Four-finger swipe up/left: overview; down/right: window spread
 
-### Bar, launcher, taskbar
+### Changing settings
 
-- Top bar: search + workspace pills left, taskbar (pinned + running
-  apps) center, status indicators and clock right. The taskbar widget
-  left-click focuses/launches/cycles, middle-click closes.
-- The search button opens the app launcher; type `/help` for a
-  searchable list of live keybinds generated from this config.
-- There is deliberately **no bottom dock** (the `[dock]` block is
-  commented out in the Noctalia config; uncomment to re-enable).
+Edit the tracked files in `~/.config/...` — they are symlinks into
+this clone, so edits here are the repo edits. Save (changes apply
+live), then run the matching validate command below. Settings made
+in the Noctalia GUI are stored separately and override these files;
+move durable settings into the tracked files.
 
-### Theming
+### If something looks wrong
 
-- Palette is Noctalia's built-in default — no colour hexes are
-  hardcoded in this repo. Templates render it into niri-independent
-  targets: alacritty, btop, gtk3/gtk4, Umbriel and Luciole, plus the
-  community `pywalfox` template for Firefox.
-- `noctalia msg templates-apply` re-renders after theme changes.
-
-### Troubleshooting
-
-- **Config error:** an on-screen panel + `umbriel.log` show file/line;
-  the Validate commands below print the same diagnostics.
-- **Setting ignored:** check the GUI `settings.toml` precedence above.
+- **Config error:** a panel shows the file and line; the validate
+  commands below print the same diagnostics.
+- **Setting ignored:** check the GUI settings file mentioned above.
 - **Black screen in a VM:** enable 3D acceleration in the VM display settings.
 
 </details>
 
-## Validate
+## Verification
 
 ```sh
 umbriel config validate
-noctalia config validate
+noctalia config validate ~/.config/noctalia/config.toml
 luciole config validate ~/.config/luciole/config.toml
 ```
 
-## Updating and Rolling Back
+## Updating and uninstalling
 
 ```sh
-cd ~/dotfiles-umbriel
-git pull && stow -R .   # update
-stow -D .               # rollback: removes only the symlinks
+cd ~/dotfiles-umbriel && git pull   # update; stowed files follow the clone
+stow -D .                           # remove the symlinks from $HOME
 ```
 
-## Notes and Decisions
+## Documentation
 
-- Greeter config is untouched / not managed by this repo.
-- No caffeine toggle is configured (no bar widget, control-center shortcut, OSD override, or keybind).
-- The Noctalia palette remains its built-in default (no palette file is shipped).
+- [Umbriel](https://docs.noctalia.dev/umbriel/) — compositor configuration
+- [Noctalia](https://docs.noctalia.dev/noctalia/) — shell configuration and theming
+- [Luciole](https://docs.noctalia.dev/luciole/) — file manager configuration
+
+## License
+
+No license is granted. These are personal configurations shared for
+reference.
