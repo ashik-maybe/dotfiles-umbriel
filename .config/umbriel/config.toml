@@ -50,7 +50,7 @@ offset_x = 0
 offset_y = 3
 
 [appearance.title_bar]
-mode = "negotiated" # follow app decoration preference (no duplicates)
+mode = "off" # global: no Umbriel title pill; apps draw own decorations (prefer_no_csd=false)
 height = 40
 font = "sans 10"
 title_align = "center"
