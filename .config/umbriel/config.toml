@@ -15,7 +15,7 @@ files = [
 files = ["machines/local.toml", "noctalia.toml"]
 
 [general]
-autostart = ["noctalia"]
+autostart = ["noctalia", "python3 -B ~/.config/umbriel/scripts/adaptive-scale.py"] # feat/adaptive-scale: login-time DPI scaling
 mod_key = "Super"
 show_cheatsheet = false
 xwayland = true
