@@ -3,7 +3,11 @@
 # Validate on the target with: umbriel config validate
 
 [include]
-files = []
+files = [
+  "/usr/share/umbriel/effects/animation/reveal/effect.toml",
+  "/usr/share/umbriel/effects/animation/squash/effect.toml",
+  "/usr/share/umbriel/effects/border/pulse/effect.toml",
+]
 
 [include.optional]
 files = ["noctalia.toml", "machines/local.toml"]
@@ -290,6 +294,7 @@ curve = "easeout"
 style = "popin"
 scale = 0.96
 curve = "spring:1,900"
+effect = "reveal"
 
 [animation.windows_out]
 style = "popin"
@@ -312,6 +317,12 @@ dim = 0.0
 
 [animation.windows_drag]
 physics = false
+
+[animation.windows_move]
+effect = "squash"
+
+[effects]
+border = "pulse"
 
 [[scratchpad]]
 name = "terminal"
