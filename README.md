@@ -103,8 +103,8 @@ overview, `Mod+W` column tabs.
 
 ### Bar, launcher, taskbar
 
-- Top bar: search + workspace pills left, clock center, status right.
-  The taskbar widget (after workspaces) shows pinned + running apps:
+- Top bar: search + workspace pills left, taskbar (pinned + running
+  apps) center, status indicators and clock right. The taskbar widget
   left-click focuses/launches/cycles, middle-click closes.
 - The search button opens the app launcher; type `/help` for a
   searchable list of live keybinds generated from this config.
