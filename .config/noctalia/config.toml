@@ -127,9 +127,9 @@ shadow = false
 font_family = ""
 font_scale = 1.0
 font_weight = 700
-start = ["launcher", "workspaces", "taskbar"]
-center = ["clock"]
-end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "control-center"]
+start = ["launcher", "workspaces"]
+center = ["taskbar"]
+end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "clock", "control-center"]
 
 # Per-monitor overrides are machine-local: add them via Noctalia GUI settings
 # (stored in state settings.toml) or uncomment an example below with your
