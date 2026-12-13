@@ -95,7 +95,11 @@ overview, `Mod+W` column tabs.
 ### Layout and windows
 
 - Workspace 1 is the stacking desktop (free windows, drag by title bar);
-  workspace 2+ scrolls. Drop windows on edges/corners to snap halves/quarters.
+  everywhere else the default layout is **scrolling** — readable-width
+  columns in a strip, stacked windows and tabs per column. Drop windows
+  on edges/corners to snap halves/quarters (stacking). Flip any
+  workspace's layout with `Mod+Shift+T`, or set dwindle/master directly
+  with `Mod+Alt+3`/`Mod+Alt+4`. `Mod+Shift+wheel` pans the strip.
 - Scratchpads: `Mod+grave` terminal, `Mod+Shift+grave` monitor (btop),
   `Mod+Ctrl+grave` files (sticky, non-modal).
 - Decorations: apps keep their own titlebars where they draw them;
