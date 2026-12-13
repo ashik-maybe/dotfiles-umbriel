@@ -178,6 +178,8 @@ empty_above = false
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+grave" = { action = "scratchpad-toggle terminal", repeat = false }
+"Mod+Shift+grave" = { action = "scratchpad-toggle monitor", repeat = false }
+"Mod+Ctrl+grave" = { action = "scratchpad-toggle files", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+Shift+D" = { action = "spawn noctalia msg dock-toggle", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
@@ -315,6 +317,18 @@ physics = false
 name = "terminal"
 spawn_when_empty = "alacritty"
 hide_when_empty = true
+
+[[scratchpad]]
+name = "monitor"
+spawn_when_empty = "gnome-terminal -- btop"
+hide_when_empty = true
+
+[[scratchpad]]
+name = "files"
+spawn_when_empty = "luciole"
+hide_when_empty = true
+sticky = true
+modal = false
 
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
