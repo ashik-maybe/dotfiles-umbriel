@@ -68,9 +68,15 @@ index = 2
 layout.mode = "scrolling"
 
 [layout]
-mode = "stacking" # local: desktop-like stacking (GNOME model)
+mode = "scrolling" # default tiling layout; workspace 1 stays stacking by index rule
 extent_presets = [0.333, 0.5, 0.667]
 gap = 8
+
+[layout.scrolling]
+# Center a column only when it cannot fit beside the previous one;
+# picking a column in the overview centers it on close.
+center_focused = "on_overflow"
+center_on_overview_select = true
 
 [layout.stacking]
 drop_zones = true
