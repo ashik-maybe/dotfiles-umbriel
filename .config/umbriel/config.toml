@@ -60,6 +60,11 @@ button_glyph = "hover"
 button_background = true
 button_corner_radius = -1
 
+# Tab bar only when a column actually holds multiple tabs — no lone
+# tab pill ("Alacritty"/"Firefox") above single windows.
+[appearance.tab_bar]
+hide_when_single = true
+
 [layout]
 mode = "scrolling" # the layout: scrolling everywhere
 extent_presets = [0.333, 0.5, 0.667]
