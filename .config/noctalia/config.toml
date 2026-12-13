@@ -146,7 +146,7 @@ scroll_up = "workspace-previous"
 scroll_down = "workspace-next"
 
 [widget.clock]
-format = "{:%b %-d  %-I:%M %p}"
+format = "{:%-I:%M %p}"
 tooltip_format = "{:%A, %B %d, %Y}"
 
 [widget.clock.actions]
