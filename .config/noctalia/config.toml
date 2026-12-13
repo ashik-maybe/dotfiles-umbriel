@@ -55,6 +55,14 @@ sort_by_usage = false
 fetch_exchange_rates = false
 show_session_button = false
 
+[shell.launcher.dmenu.entry.ssh]
+command = "awk '/^Host /{print $2}' ~/.ssh/config"
+exec = "gnome-terminal -- ssh {selection}"
+prefix = "ssh"
+glyph = "terminal"
+label = "SSH host"
+global = false
+
 [shell.launcher.dmenu.entry.help]
 command = "python3 -B ~/.config/noctalia/scripts/keybinds.py"
 prefix = "help"
@@ -129,7 +137,7 @@ font_scale = 1.0
 font_weight = 700 # local: GNOME panel text is bold
 start = ["launcher", "workspaces"]
 center = ["taskbar"] # local: open apps dead-center, clock on the right
-end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "clock", "control-center"]
+end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "notifications", "clock", "control-center"] # privacy first: capture indicators stay visible
 
 # Per-monitor overrides are machine-local: add them via Noctalia GUI settings
 # (stored in state settings.toml) or uncomment an example below with your
