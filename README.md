@@ -51,6 +51,7 @@ the `slides-to-pdf` Luciole script needs `libreoffice-core`.
 | `.config/noctalia/hooks/battery-threshold.sh` | Battery-low warning hook (`[hooks]`) |
 | `.config/luciole/config.toml` | File manager preferences |
 | `.local/share/luciole/scripts/` | Right-click context scripts for Luciole |
+| `.mozilla/firefox/profiles.ini` + `umbriel.default-release/user.js` | Seeded Firefox profile pointer + declarative prefs (all other profile state untracked) |
 
 Notes:
 
@@ -62,6 +63,12 @@ Notes:
 - GUI settings override these files (`settings.toml` in state dirs
   for Noctalia, beside the config for Luciole). Put durable settings
   in the tracked files.
+- Firefox preferences are declarative via the seeded profile's
+  `user.js` (adapted from Betterfox, MIT); Umbriel sets
+  `MOZ_LEGACY_PROFILES=1` so Firefox adopts it via `profiles.ini`
+  instead of creating a new dedicated profile. If a future Firefox
+  drops legacy-profile support, it will create a fresh profile and
+  the prefs stop applying — re-check after major Firefox upgrades.
 
 <details>
 <summary><strong>Guide for new users</strong></summary>

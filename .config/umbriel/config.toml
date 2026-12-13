@@ -172,6 +172,7 @@ hide_on_touch = true
 [environment]
 XCURSOR_SIZE = "32"
 ELECTRON_OZONE_PLATFORM_HINT = "auto"
+MOZ_LEGACY_PROFILES = "1" # local: Firefox uses profiles.ini (seeded profile in dotfiles), not dedicated-profile creation
 
 [overview]
 background_blur = false
