@@ -41,7 +41,9 @@ skip the first command and install the remaining packages as above.
 |---|---|
 | `.config/umbriel/config.toml` | Compositor: layouts, keybinds, input, appearance |
 | `.config/noctalia/config.toml` | Shell: bar, launcher, taskbar, theme, wallpaper |
+| `.config/noctalia/hooks/battery-threshold.sh` | Battery-low warning hook (`[hooks]`) |
 | `.config/luciole/config.toml` | File manager preferences |
+| `.local/share/luciole/scripts/` | Right-click context scripts (see Scripts) |
 
 Notes:
 
@@ -55,6 +57,23 @@ Notes:
   `Mod+Alt+1..4` selects stacking, scrolling, dwindle, or master.
 - Scratchpads: terminal (`Mod+grave`), monitor (`Mod+Shift+grave`),
   files (`Mod+Ctrl+grave`).
+- No Umbriel title bar (`title_bar mode = "off"`, the upstream
+  default): apps draw their own decorations. The tab bar shows only
+  on columns holding multiple tabs (`hide_when_single`).
+- `Ctrl+Alt+Left/Right` move focus between windows (columns);
+  `Ctrl+Alt+Up/Down` move within a column, then fall through to the
+  previous/next workspace at the edge.
+- Effects: reveal (window-in), squash (move), and pulse border
+  presets are enabled.
+
+### Scripts
+
+Right-click files in Luciole for context scripts (18 universal ones
+shared with the sister repo, plus 3 personal ones here): rename
+helpers, copy-paths, checksums + verify, archive/extract, image
+compress/resize, contact sheet, PDF merge/text/extract/compress,
+folder-size report, open-in-editor/terminal apps — and, personal to
+this repo, `slides-to-pdf` (needs `libreoffice-core`), `video-compress`, and `audio-extract` (ffmpeg).
 
 <details>
 <summary><strong>Guide for new users</strong></summary>
@@ -79,11 +98,14 @@ a wallpaper, and any already-open windows. Nothing else is required.
 
 ### Windows
 
-- Click to focus. Drag a title bar (or `Mod`+left-drag) to move a window.
+- Click to focus. Drag a window by its app-drawn headerbar (or
+  `Mod`+left-drag) to move it; Umbriel draws no title bar of its own.
 - Drag window edges or corners to resize; `Mod`+right-drag also resizes.
-- Double-click a title bar to maximize/restore.
-- `Mod+Q` closes the focused window. The close button is on the right
-  end of every title bar.
+- Double-click an app headerbar to maximize/restore (where supported).
+- `Mod+Q` closes the focused window; also middle-click its taskbar
+  icon or use the app's own close button.
+- `Ctrl+Alt+Left/Right` move focus between windows; `Up/Down` move
+  within a column, then to the previous/next workspace at the edge.
 - `Mod+V` toggles floating; `Mod+Shift+T` switches this workspace
   between scrolling columns and free stacking windows.
 
