@@ -141,7 +141,7 @@ font_scale = 1.0
 font_weight = 700 # local: bold panel text
 start = ["launcher", "workspaces"]
 center = ["taskbar"] # local: open apps dead-center, clock on the right
-end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "media", "caffeine", "notifications", "clock", "control-center"] # local: media = click transport; caffeine = idle inhibit; privacy first: capture indicators stay visible
+end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "caffeine", "notifications", "clock", "control-center"] # local: caffeine = idle inhibit; privacy first: capture indicators stay visible
 
 # Per-monitor overrides are machine-local: add them via Noctalia GUI settings
 # (stored in state settings.toml) or uncomment an example below with your
