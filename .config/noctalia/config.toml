@@ -130,7 +130,7 @@ capsule = true # feat/places: floating pill bar (stays visible: clock at a glanc
 radius = 18 # feat/places: half of 36px thickness = full pill ends (was 0 = boxy)
 concave_edge_corners = false
 margin_ends = 12
-margin_edge = 8
+margin_edge = 4 # feat/places: tighter top gap (more room for apps; was 8)
 padding = 8
 widget_spacing = 8
 background_opacity = 1.0 # feat/places: single solid pill bar (island groups abandoned)
