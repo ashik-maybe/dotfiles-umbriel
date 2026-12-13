@@ -70,6 +70,47 @@ glyph = "keyboard"
 label = "Keyboard shortcuts"
 global = false
 
+# Command palette (feat/places): every-day actions by prefix search.
+[shell.launcher.dmenu.entry.go]
+command = "printf 'BROWSER\\nTERMINAL\\nFILES\\nAUX\\n'"
+exec = "umbriel msg workspace-switch {selection}"
+prefix = "go"
+glyph = "map-pin"
+label = "Go to place"
+global = false
+
+[shell.launcher.dmenu.entry.term]
+command = "printf 'Terminal\\n'"
+exec = "umbriel msg scratchpad-toggle terminal"
+prefix = "term"
+glyph = "terminal"
+label = "Terminal scratchpad"
+global = false
+
+[shell.launcher.dmenu.entry.files]
+command = "printf 'Files\\n'"
+exec = "umbriel msg scratchpad-toggle files"
+prefix = "files"
+glyph = "folder"
+label = "Files scratchpad"
+global = false
+
+[shell.launcher.dmenu.entry.shot]
+command = "printf 'Screenshot region\\n'"
+exec = "noctalia msg screenshot-region"
+prefix = "shot"
+glyph = "camera"
+label = "Screenshot region"
+global = false
+
+[shell.launcher.dmenu.entry.lock]
+command = "printf 'Lock\\n'"
+exec = "noctalia msg session lock"
+prefix = "lock"
+glyph = "lock"
+label = "Lock screen"
+global = false
+
 [shell.window_switcher]
 style = "icons" # stationary tiles, highlight moves (compact centered/rotated the selection around the middle)
 mru = false # stable workspace-layout order (was MRU shuffle: active window kept jumping)
@@ -125,8 +166,8 @@ order = ["default"]
 
 [bar.default]
 position = "top"
-thickness = 36 # local: 36px panel height (touchpad target comfort; was 32) (bar stays visible: clock at a glance)
-capsule = false
+thickness = 36 # local: 36px panel height (touchpad target comfort; was 32)
+capsule = false # feat/places: GNOME-style attached top bar (full-width, edge-flush)
 radius = 0
 concave_edge_corners = false
 margin_ends = 0
@@ -169,7 +210,7 @@ left = "panel-toggle control-center calendar"
 [widget.workspaces]
 style = "regular"
 show_labels = true
-label_source = "id"
+label_source = "name" # feat/places: pill labels show place names
 hide_when_empty = false
 monitors = []
 capsule_radius = 8.0

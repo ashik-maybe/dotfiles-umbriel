@@ -70,6 +70,7 @@ EXACT = {
     "window-focus-up": "Focus window up",
     "zoom-in": "Zoom in (magnify at pointer)",
     "zoom-out": "Zoom out (magnify at pointer)",
+    "zoom-reset": "Reset zoom (magnify at pointer)",
     # Windows: state, sizing & snap regions
     "window-clear-region": "Restore window size/position",
     "window-close": "Close window",
