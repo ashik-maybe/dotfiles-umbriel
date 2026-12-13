@@ -182,7 +182,19 @@ font_scale = 1.0
 font_weight = 700 # local: bold panel text
 start = ["pad-terminal", "pad-files", "pad-monitor", "shot", "launcher", "workspaces"] # radical-ux: scratchpad affordances first; shot = screenshot by pointer
 center = ["taskbar"] # local: open apps dead-center, clock on the right
-end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "caffeine", "notifications", "clock", "control-center"] # local: caffeine = idle inhibit; privacy first: capture indicators stay visible
+end = ["privacy", "tray", "group:sys", "caffeine", "notifications", "clock", "control-center"] # feat/places: sys accordion (network/bluetooth/volume/battery collapse to one icon); privacy first
+
+[[bar.default.capsule_group]]
+id = "sys"
+members = ["network", "bluetooth", "volume", "battery"]
+enabled = true
+accordion = true
+accordion_direction = "end"
+fill = "surface_container"
+padding = 6.0
+widget_spacing = 6
+border_width = 1.0
+opacity = 1.0
 
 # Per-monitor overrides are machine-local: add them via Noctalia GUI settings
 # (stored in state settings.toml) or uncomment an example below with your
