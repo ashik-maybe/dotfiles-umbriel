@@ -111,7 +111,7 @@ order = ["default"]
 
 [bar.default]
 position = "top"
-thickness = 34
+thickness = 32
 capsule = false
 radius = 0
 concave_edge_corners = false
@@ -124,6 +124,7 @@ compositor_blur = false
 shadow = false
 font_family = ""
 font_scale = 1.0
+font_weight = 700
 start = ["launcher", "workspaces"]
 center = ["clock"]
 end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "control-center"]
