@@ -1,0 +1,25 @@
+#!/bin/sh
+# Compress selected videos to H.264 MP4 (CRF 28) in ./compressed/.
+# Originals are left untouched.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select videos first"; exit 0; }
+command -v ffmpeg >/dev/null 2>&1 || { notify-send "Luciole" "ffmpeg is not installed"; exit 0; }
+mkdir -p ./compressed
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.mp4|*.mkv|*.webm|*.mov|*.avi|*.m4v) ;;
+    *) continue ;;
+  esac
+  base=$(basename -- "$f")
+  base=${base%.*}
+  out="./compressed/$base.mp4"
+  if ffmpeg -v error -i "$f" -c:v libx264 -crf 28 -preset medium \
+       -c:a aac -movflags +faststart -- "$out"; then
+    count=$((count + 1))
+  else
+    rm -f -- "$out"
+  fi
+done
+notify-send "Luciole" "Compressed $count video(s) into compressed/"
