@@ -285,3 +285,9 @@ enabled = true
 timeout = 900
 action = "lock_and_suspend"
 enabled = false
+
+# Automation hooks (Noctalia docs: Automation > Hooks)
+[hooks]
+battery_percentage_changed = "NOCTALIA_BATTERY_THRESHOLD=20 ~/.config/noctalia/hooks/battery-threshold.sh"
+session_locked = ["playerctl pause", "noctalia msg bar-hide"]
+session_unlocked = ["noctalia msg bar-show"]
