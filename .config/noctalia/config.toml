@@ -50,7 +50,7 @@ width = 760
 show_settings_button = false
 show_navigation_labels = true
 category_icons_only = false
-track_usage = false
+track_usage = false # local: no launcher usage history
 sort_by_usage = false
 fetch_exchange_rates = false
 show_session_button = false
@@ -113,7 +113,7 @@ order = ["default"]
 
 [bar.default]
 position = "top"
-thickness = 32
+thickness = 32 # local: GNOME panel height (2.2em)
 capsule = false
 radius = 0
 concave_edge_corners = false
@@ -126,7 +126,7 @@ compositor_blur = false
 shadow = false
 font_family = ""
 font_scale = 1.0
-font_weight = 700
+font_weight = 700 # local: GNOME panel text is bold
 start = ["launcher", "workspaces"]
 center = ["taskbar"]
 end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "clock", "control-center"]
