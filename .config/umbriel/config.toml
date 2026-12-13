@@ -368,6 +368,17 @@ match.app_id = "^firefox$"
 default_workspace = 1
 windowed_fullscreen = true
 
+# Capture protection: secret managers never appear in screenshots/shares
+# (mirrors Ultramarine niri block-out-from for the same apps).
+[[window_rule]]
+match.app_id = [
+  "^org\\.keepassxc\\.KeePassXC$",
+  "^org\\.gnome\\.World\\.Secrets$",
+  "^(com\\.onepassword\\.OnePassword|1Password)$",
+  "^(com\\.bitwarden\\.desktop|Bitwarden)$",
+]
+block_capture = true
+
 [[window_rule]]
 match.is_dialog = true
 default_floating = true
