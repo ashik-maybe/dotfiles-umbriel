@@ -32,7 +32,7 @@ popup_shadows = false
 transparency_mode = "solid"
 borders = true
 shadow = false
-launcher_placement = "floating"
+launcher_placement = "attached" # radical-ux: opens at the bar, not screen-center
 launcher_position = "center"
 control_center_placement = "attached"
 control_center_position = "auto"
@@ -126,6 +126,7 @@ order = ["default"]
 [bar.default]
 position = "top"
 thickness = 32 # local: 32px panel height
+auto_hide = true # radical-ux: bar summons on top-edge hover instead of a permanent fixture
 capsule = false
 radius = 0
 concave_edge_corners = false
@@ -139,7 +140,7 @@ shadow = false
 font_family = ""
 font_scale = 1.0
 font_weight = 700 # local: bold panel text
-start = ["launcher", "workspaces"]
+start = ["pad-terminal", "pad-files", "pad-monitor", "launcher", "workspaces"] # radical-ux: scratchpad affordances first
 center = ["taskbar"] # local: open apps dead-center, clock on the right
 end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "caffeine", "notifications", "clock", "control-center"] # local: caffeine = idle inhibit; privacy first: capture indicators stay visible
 
@@ -194,6 +195,24 @@ show_label = false
 [widget.battery]
 display_mode = "glyph"
 show_label = true # local: percentage next to glyph
+
+[widget.pad-terminal]
+type = "custom_button"
+glyph = "terminal"
+tooltip = "Terminal scratchpad"
+command = "umbriel msg scratchpad-toggle terminal"
+
+[widget.pad-files]
+type = "custom_button"
+glyph = "folder"
+tooltip = "Files scratchpad"
+command = "umbriel msg scratchpad-toggle files"
+
+[widget.pad-monitor]
+type = "custom_button"
+glyph = "activity"
+tooltip = "Monitor scratchpad"
+command = "umbriel msg scratchpad-toggle monitor"
 
 [widget.launcher]
 glyph = "search"
