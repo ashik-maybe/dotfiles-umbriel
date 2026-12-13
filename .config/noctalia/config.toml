@@ -127,7 +127,7 @@ order = ["default"]
 position = "top"
 thickness = 36 # local: 36px panel height (touchpad target comfort; was 32)
 capsule = true # feat/places: floating pill bar (stays visible: clock at a glance)
-radius = 0
+radius = 18 # feat/places: half of 36px thickness = full pill ends (was 0 = boxy)
 concave_edge_corners = false
 margin_ends = 12
 margin_edge = 8
