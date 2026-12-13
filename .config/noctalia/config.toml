@@ -125,7 +125,7 @@ shadow = false
 font_family = ""
 font_scale = 1.0
 font_weight = 700
-start = ["launcher", "workspaces"]
+start = ["launcher", "workspaces", "taskbar"]
 center = ["clock"]
 end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "control-center"]
 
@@ -182,7 +182,15 @@ show_label = false
 [widget.launcher]
 glyph = "search"
 
-# Dock disabled — the top-bar taskbar (below) is the only app strip.
+# Running apps + pinned launchers (left-click focus/launch/cycle,
+# middle-click closes the window). The only app strip — no dock.
+[widget.taskbar]
+pinned = ["firefox"]
+show_running = true
+group_by_workspace = false
+show_all_outputs = false
+
+# Dock disabled — the top-bar taskbar above is the only app strip.
 # Uncomment this block to re-enable the dock.
 # [dock]
 # enabled = true
