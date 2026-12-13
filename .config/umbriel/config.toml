@@ -334,6 +334,9 @@ empty_above = false
 
 # Mouse buttons & wheels
 "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
+# Zoom (magnify under pointer; parity with dotfiles-niri copy)
+"Mod+Alt+WheelUp" = "zoom-in"
+"Mod+Alt+WheelDown" = "zoom-out"
 "Mod+MouseMiddle" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+MouseBack" = { action = "window-focus-previous", repeat = false }
 "Mod+MouseForward" = { action = "window-focus-next", repeat = false }

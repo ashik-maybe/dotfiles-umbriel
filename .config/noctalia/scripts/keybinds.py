@@ -68,6 +68,8 @@ EXACT = {
     "window-focus-previous": "Focus previous window",
     "window-focus-right": "Focus window right",
     "window-focus-up": "Focus window up",
+    "zoom-in": "Zoom in (magnify at pointer)",
+    "zoom-out": "Zoom out (magnify at pointer)",
     # Windows: state, sizing & snap regions
     "window-clear-region": "Restore window size/position",
     "window-close": "Close window",
