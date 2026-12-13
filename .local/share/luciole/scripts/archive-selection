@@ -1,0 +1,9 @@
+#!/bin/sh
+# Zip the selection into ./archive-<timestamp>.zip in the pane folder.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
+out="archive-$(date +%F-%H%M%S).zip"
+if zip -qr "$out" "$@"; then
+  notify-send "Luciole" "Created $out"
+else
+  notify-send -u critical "Luciole" "Failed to create $out"
+fi

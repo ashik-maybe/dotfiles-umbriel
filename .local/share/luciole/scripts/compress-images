@@ -1,0 +1,16 @@
+#!/bin/sh
+# Copy selected images to ./compressed/ at quality 82, metadata stripped.
+# Originals are left untouched.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select images first"; exit 0; }
+mkdir -p ./compressed
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.jpg|*.jpeg|*.png|*.webp|*.gif|*.tif|*.tiff|*.bmp) ;;
+    *) continue ;;
+  esac
+  convert -- "$f" -quality 82 -strip "./compressed/$(basename -- "$f")" && count=$((count + 1))
+done
+notify-send "Luciole" "Compressed $count image(s) into compressed/"

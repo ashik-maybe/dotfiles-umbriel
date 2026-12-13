@@ -1,0 +1,14 @@
+#!/bin/sh
+# Rename selected files to lowercase (skips name collisions).
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
+count=0; skipped=0
+for f in "$@"; do
+  dir=$(dirname -- "$f"); base=$(basename -- "$f")
+  lower=$(printf '%s' "$base" | tr '[:upper:]' '[:lower:]')
+  [ "$lower" = "$base" ] && continue
+  if [ -e "$dir/$lower" ]; then skipped=$((skipped + 1)); continue; fi
+  mv -- "$f" "$dir/$lower" && count=$((count + 1))
+done
+msg="Renamed $count file(s) to lowercase"
+[ "$skipped" -gt 0 ] && msg="$msg, skipped $skipped (name exists)"
+notify-send "Luciole" "$msg"

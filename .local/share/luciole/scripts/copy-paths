@@ -1,0 +1,6 @@
+#!/bin/sh
+# Copy selected paths (one per line) to the clipboard.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
+command -v wl-copy >/dev/null 2>&1 || { notify-send "Luciole" "wl-clipboard is not installed"; exit 0; }
+printf '%s\n' "$@" | wl-copy
+notify-send "Luciole" "Copied $# path(s)"

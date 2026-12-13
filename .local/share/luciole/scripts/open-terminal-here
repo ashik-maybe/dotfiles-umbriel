@@ -1,0 +1,4 @@
+#!/bin/sh
+# Open a terminal in the pane's folder (Luciole runs scripts with
+# that folder as the working directory).
+exec gnome-terminal --working-directory="$PWD"

@@ -1,0 +1,14 @@
+#!/bin/sh
+# Replace spaces with dashes in selected file names (skips collisions).
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
+count=0; skipped=0
+for f in "$@"; do
+  dir=$(dirname -- "$f"); base=$(basename -- "$f")
+  new=$(printf '%s' "$base" | tr ' ' '-')
+  [ "$new" = "$base" ] && continue
+  if [ -e "$dir/$new" ]; then skipped=$((skipped + 1)); continue; fi
+  mv -- "$f" "$dir/$new" && count=$((count + 1))
+done
+msg="Renamed $count file(s), spaces to dashes"
+[ "$skipped" -gt 0 ] && msg="$msg, skipped $skipped (name exists)"
+notify-send "Luciole" "$msg"

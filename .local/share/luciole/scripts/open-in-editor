@@ -1,0 +1,3 @@
+#!/bin/sh
+# Open selected files in $EDITOR (falls back to gnome-text-editor).
+exec "${EDITOR:-gnome-text-editor}" "$@"

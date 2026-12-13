@@ -1,0 +1,26 @@
+#!/bin/sh
+# Extract selected archives into same-named subfolders of the pane folder.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select an archive first"; exit 0; }
+count=0; skipped=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  base=$(basename -- "$f")
+  case "$base" in
+    *.tar.gz|*.tgz) dest="./${base%.tar.gz}"; dest="./${dest%.tgz}"; cmd="tar -xzf" ;;
+    *.tar.xz)       dest="./${base%.tar.xz}"; cmd="tar -xf" ;;
+    *.tar)          dest="./${base%.tar}"; cmd="tar -xf" ;;
+    *.zip)          dest="./${base%.zip}"; cmd="unzip -q -d" ;;
+    *.7z)           dest="./${base%.7z}"; cmd="7z x -y -o" ;;
+    *) continue ;;
+  esac
+  if [ -e "$dest" ]; then skipped=$((skipped + 1)); continue; fi
+  mkdir -p -- "$dest"
+  case "$cmd" in
+    unzip*) unzip -q -- "$f" -d "$dest" ;;
+    7z*)    7z x -y -o"$dest" -- "$f" >/dev/null ;;
+    *)      $cmd -- "$f" -C "$dest" ;;
+  esac && count=$((count + 1))
+done
+msg="Extracted $count archive(s)"
+[ "$skipped" -gt 0 ] && msg="$msg, skipped $skipped (folder exists)"
+notify-send "Luciole" "$msg"

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Append sha256 checksums of selected regular files to ./SHA256SUMS.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  sha256sum -- "$f" >> ./SHA256SUMS && count=$((count + 1))
+done
+notify-send "Luciole" "Wrote $count checksum(s) to SHA256SUMS"

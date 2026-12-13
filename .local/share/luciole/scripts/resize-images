@@ -1,0 +1,16 @@
+#!/bin/sh
+# Copy selected images to ./resized/, capped at 1920px wide.
+# Originals are left untouched.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select images first"; exit 0; }
+mkdir -p ./resized
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.jpg|*.jpeg|*.png|*.webp|*.gif|*.tif|*.tiff|*.bmp) ;;
+    *) continue ;;
+  esac
+  magick -- "$f" -resize '1920x>' "./resized/$(basename -- "$f")" && count=$((count + 1))
+done
+notify-send "Luciole" "Resized $count image(s) into resized/"
