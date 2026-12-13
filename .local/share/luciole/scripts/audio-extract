@@ -1,0 +1,24 @@
+#!/bin/sh
+# Extract audio (MP3) from selected videos into ./audio/.
+# Originals are left untouched.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select videos first"; exit 0; }
+command -v ffmpeg >/dev/null 2>&1 || { notify-send "Luciole" "ffmpeg is not installed"; exit 0; }
+mkdir -p ./audio
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.mp4|*.mkv|*.webm|*.mov|*.avi|*.m4v) ;;
+    *) continue ;;
+  esac
+  base=$(basename -- "$f")
+  base=${base%.*}
+  out="./audio/$base.mp3"
+  if ffmpeg -v error -i "$f" -vn -c:a libmp3lame -q:a 2 -- "$out"; then
+    count=$((count + 1))
+  else
+    rm -f -- "$out"
+  fi
+done
+notify-send "Luciole" "Extracted audio from $count video(s) into audio/"
