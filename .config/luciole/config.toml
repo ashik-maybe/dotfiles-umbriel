@@ -22,6 +22,7 @@ use_ssd = true
 background_opacity = 1.0
 corner_radius_scale = 1.0
 remember_folder_views = true # per-folder view/sort memory
+chooser_show_preview = true # preview in Open/Save dialogs
 always_show_status_bar = true
 calculate_folder_sizes = false # local: no background tree walks (lean)
 thumbnail_policy = "local"
