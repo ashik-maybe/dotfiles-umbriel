@@ -125,7 +125,7 @@ order = ["default"]
 
 [bar.default]
 position = "top"
-thickness = 32 # local: 32px panel height (bar stays visible: clock at a glance)
+thickness = 36 # local: 36px panel height (touchpad target comfort; was 32) (bar stays visible: clock at a glance)
 capsule = false
 radius = 0
 concave_edge_corners = false
@@ -139,7 +139,7 @@ shadow = false
 font_family = ""
 font_scale = 1.0
 font_weight = 700 # local: bold panel text
-start = ["pad-terminal", "pad-files", "pad-monitor", "launcher", "workspaces"] # radical-ux: scratchpad affordances first
+start = ["pad-terminal", "pad-files", "pad-monitor", "shot", "launcher", "workspaces"] # radical-ux: scratchpad affordances first; shot = screenshot by pointer
 center = ["taskbar"] # local: open apps dead-center, clock on the right
 end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "caffeine", "notifications", "clock", "control-center"] # local: caffeine = idle inhibit; privacy first: capture indicators stay visible
 
@@ -212,6 +212,12 @@ type = "custom_button"
 glyph = "activity"
 tooltip = "Monitor scratchpad"
 command = "umbriel msg scratchpad-toggle monitor"
+
+[widget.shot]
+type = "custom_button"
+glyph = "camera"
+tooltip = "Screenshot region"
+command = "noctalia msg screenshot-region"
 
 [widget.launcher]
 glyph = "search"
