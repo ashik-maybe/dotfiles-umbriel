@@ -33,7 +33,7 @@ lid_close = "noctalia msg session lock-and-suspend"
 
 [appearance]
 prefer_no_csd = false
-border_width = 0 # local: separation by shadow, not outline
+border_width = 2 # local: static focus border (palette active color; replaces pulse shader's focus cue at zero runtime cost)
 corner_radius = 15 # local: 15px window radius
 drag_opacity = 1.0
 
