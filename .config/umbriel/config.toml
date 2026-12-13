@@ -167,7 +167,8 @@ action = "spawn noctalia msg panel-toggle control-center"
 enabled = false
 
 [hot_corners.bottom_right]
-enabled = false
+enabled = true
+action = "overview-toggle spread"
 
 [workspaces]
 back_and_forth = true
