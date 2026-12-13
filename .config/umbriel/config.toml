@@ -101,8 +101,8 @@ sensitivity = 0.0
 enabled = true
 
 [input.focus]
-follows_mouse = "sloppy"
-hover_raises = true
+follows_mouse = "off"
+hover_raises = false
 hover_raise_delay_ms = 500
 refocus_raises = false
 follows_mouse_max_scroll = 0.5
