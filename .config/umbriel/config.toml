@@ -138,6 +138,7 @@ max_speed = 1500.0
 
 [input]
 client_window_drag = true
+tiled_edge_resize = true # local: drag tiled borders/gaps to resize, no modifier
 mod_right_double_click = "maximize"
 middle_click_paste = true
 
@@ -147,7 +148,7 @@ size = 32
 follows_focus = true
 warp_on_open = false
 hardware_cursor = true
-hide_when_typing = false
+hide_when_typing = true # local: cursor hides while typing (matches niri)
 hide_timeout_ms = 0
 hide_on_touch = true
 
