@@ -30,3 +30,143 @@ thumbnail_policy = "local"
 thumbnail_max_file_mib = 16 # local: small thumbnail cap (lean)
 thumbnail_cache_mib = 256
 reduce_animations = true # local: no motion transitions (lean)
+
+# === Option catalog (inactive) ===
+# Every Luciole preference not set above, at its documented default from
+# https://docs.noctalia.dev/luciole/configuration/ (cross-checked
+# 2026-12-13), grouped under [browser]. Uncomment a key under [browser]
+# above, then validate: luciole config validate ~/.config/luciole/config.toml
+
+# [browser]
+# grid_icon_size = 96
+# list_icon_size = 0                # 0 = default (32)
+# miller_icon_size = 0              # 0 = density default (20 compact / 28 comfortable)
+# filename_truncation = "middle"    # "middle" | "end"
+# Grid captions and selection
+# show_size_caption = false
+# show_type_caption = false
+# show_modified_caption = false
+# show_emblems = true
+# selection_gutters = true
+# show_backups = true               # backup names ending in ~
+# always_show_tab_bar = true
+# center_tabs = false
+# compact_menus = true
+# context_menu_icons = true
+# show_close_buttons = true
+# show_sidebar_button = true
+# show_parent_button = true
+# show_search_field = true
+# show_new_folder_button = true
+# show_sort_button = true
+# show_view_switch = true
+# operations_button = "always"      # "always" | "busy" | "never"
+# toolbar_order = ["sidebar", "back", "forward", "parent", "location", "search", "new_folder", "empty_trash", "sort", "view", "operations", "menu"]
+# show_folder_in_title = true
+# Interaction
+# activation_mode = "double_click"  # "single_click" | "double_click"
+# typing_mode = "search"            # "search" (recursive) | "filter" | "typeahead"
+# drop_action = "menu"              # "menu" | "copy" | "move"
+# always_show_full_path = false
+# browse_archives = true
+# show_permanent_deletion = false
+# switch_to_new_tab = true
+# single_window = false
+# terminal_command = ""             # empty = $TERMINAL, then discovery
+# Sorting and grouping
+# sort_by = "name"
+# group_by = "none"                 # "none" | "type" | "modified"
+# sort_descending = false
+# directories_first = true
+# hidden_last = false
+# sidebar_width = 206
+# sidebar_tree = false
+# show_network = true
+# expandable_folders = false
+# folder_size_limit = 1000000
+# disk_usage_limit = 2000000
+# Preview pane and file-picker windows
+# show_preview = true
+# chooser_start_folder = "home"     # "home" | "last"
+# chooser_view_mode = "list"
+# chooser_sort_by = "name"
+# chooser_sort_descending = false
+# chooser_directories_first = true
+# chooser_hidden_last = false
+# chooser_show_hidden = false
+# chooser_grid_icon_size = 96
+# chooser_list_icon_size = 0
+# preview_width = 320
+# miller_column_width = 260
+# miller_show_parents = true
+# List columns: visibility and widths (Name always present;
+# Type, Size and Modified visible by default)
+# show_type_column = true
+# show_size_column = true
+# show_modified_column = true
+# show_accessed_column = false
+# show_created_column = false
+# show_owner_column = false
+# show_group_column = false
+# show_permissions_column = false
+# show_location_column = false
+# show_items_column = false
+# column_order = ["type", "size", "modified"]
+# name_column_width = 0             # 0 = automatic
+# type_column_width = 152
+# size_column_width = 118
+# modified_column_width = 156
+# accessed_column_width = 156
+# created_column_width = 156
+# owner_column_width = 128
+# group_column_width = 128
+# permissions_column_width = 112
+# location_column_width = 260
+# items_column_width = 96
+
+# --- Keyboard shortcuts (inactive examples; F1 in Luciole lists current binds) ---
+# Chords live in [browser.keybinds]; each command takes up to four chords,
+# an empty array unassigns it, omitted commands keep defaults. Super
+# combinations belong to the compositor and are rejected; two commands in
+# the same scope cannot share a chord. An unknown command id or malformed
+# chord invalidates the whole file — validate after editing.
+# [browser.keybinds]
+# search = ["Ctrl+F", "Ctrl+K"]
+# open_in_new_tab = ["Ctrl+Return"]
+# open_in_other_pane = ["Ctrl+Alt+Return"]
+# open_in_new_window = ["Shift+Return"]
+# copy_target_path = ["Ctrl+Alt+C"]
+# zoom_in = ["Ctrl+equal", "Ctrl+plus"]
+# quick_preview = []
+
+# --- Icons, fonts, scripts (behaviour notes, no keys) ---
+# Icons follow the desktop icon theme (GTK settings.ini fallback);
+# themes declaring FollowsColorScheme=true recolour folders/mono icons
+# from colors.toml. Text follows GNOME font-name or gtk-font-name in
+# ~/.config/gtk-3.0/settings.ini (then gtk-4.0), else sans-serif 14px.
+# Custom context-menu actions are scripts in ~/.local/share/luciole/scripts/.
+#
+# Full command defaults (assign via [browser.keybinds] above):
+# File Browser: back=Alt+Left, forward=Alt+Right, up=Alt+Up,
+# home_folder=Alt+Home, refresh=F5, edit_location=Ctrl+L,
+# search=Ctrl+F/Ctrl+K, view_grid=Ctrl+1, view_list=Ctrl+2,
+# view_miller=Ctrl+3, toggle_hidden=Ctrl+H, toggle_sidebar=F9,
+# toggle_preview=F8, quick_preview=space, open=Return/Alt+Down,
+# administrator_access=Alt+Shift+Return, open_in_new_tab=Ctrl+Return,
+# open_in_new_tab_background=Ctrl+Shift+Return,
+# open_in_other_pane=Ctrl+Alt+Return, open_in_new_window=Shift+Return,
+# toggle_selection=Ctrl+space, rename=F2, create_folder=Ctrl+Shift+N,
+# create_file=Ctrl+Alt+N, cut=Ctrl+X, copy=Ctrl+C, paste=Ctrl+V,
+# copy_target_path=Ctrl+Alt+C, copy_target_uri=Ctrl+Alt+U, trash=Delete,
+# delete_permanently=Shift+Delete, properties=Alt+Return, terminal=F4,
+# parent_folder=BackSpace, context_menu=Menu/Shift+F10,
+# select_all=Ctrl+A, invert_selection=Ctrl+Shift+I,
+# select_pattern=Ctrl+S, clear_selection=Escape, undo=Ctrl+Z,
+# redo=Ctrl+Shift+Z, settings=Ctrl+,, keyboard_shortcuts=F1,
+# zoom_in=Ctrl+equal/plus, zoom_out=Ctrl+minus, zoom_reset=Ctrl+0.
+# Tabs/Windows: new_tab=Ctrl+T, close_tab=Ctrl+W,
+# duplicate_tab=Ctrl+Shift+D, reopen_tab=Ctrl+Shift+T,
+# next_tab=Ctrl+Tab/Ctrl+Page_Down, previous_tab=Ctrl+Shift+Tab,
+# split_view=F3, switch_area=F6, close_pane=Ctrl+Alt+W,
+# new_window=Ctrl+N, close_window=Ctrl+Shift+W, fullscreen=F11,
+# quit=Ctrl+Q, select_tab_1..8=Alt+1..8, select_tab_9=Alt+9 (last tab).
