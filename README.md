@@ -5,35 +5,42 @@
 [![Noctalia](https://img.shields.io/badge/Noctalia-v5.7.0-informational)](https://docs.noctalia.dev/noctalia/)
 [![Luciole](https://img.shields.io/badge/Luciole-1.1.0-informational)](https://docs.noctalia.dev/luciole/)
 
-Dotfiles for an Umbriel + Noctalia desktop on Fedora Workstation,
-deployed with GNU Stow.
+Dotfiles for an Umbriel + Noctalia desktop (with the Luciole file
+manager) on Fedora Workstation, deployed with GNU Stow. Scrolling-
+first, mouse-first, and lean: the tracked files are the whole setup,
+with no hardcoded colours, outputs, or device specifics.
 
-## Install
+## Machine-readable summary
 
-Enable Terra, then install Umbriel, Noctalia, and Luciole:
+```text
+repo:      https://github.com/ashik-maybe/dotfiles-umbriel.git
+deploy:    clone to ~/dotfiles-umbriel, then `stow .` from inside it
+versions:  umbriel 1.0.0, noctalia v5.7.0, luciole 1.1.0 (Terra)
+validate:  umbriel config validate
+           noctalia config validate ~/.config/noctalia/config.toml
+           luciole config validate ~/.config/luciole/config.toml
+shell:     Noctalia (bar, launcher, notifications, lock screen)
+```
+
+## Installation
 
 ```sh
 sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
 sudo dnf install luciole noctalia umbriel
 sudo dnf install -y xdg-desktop-portal-umbriel git stow
-```
-
-Clone and stow:
-
-```sh
 git clone https://github.com/ashik-maybe/dotfiles-umbriel.git ~/dotfiles-umbriel
 cd ~/dotfiles-umbriel
 stow -n -v .   # dry run
 stow .
 ```
 
-If stow reports conflicts, move the reported stock files aside first
-(e.g. to `*.stock-bak`), then stow again. Log out and select the
-**Umbriel** session at your existing display manager. (No greeter
-configuration is included; `noctalia-greeter` is optional.)
-
 On Ultramarine, Terra is preconfigured and Noctalia is preinstalled;
-skip the first command and install the remaining packages as above.
+skip the Terra command and install the remaining packages as above.
+Log out and select the **Umbriel** session at your existing display
+manager — this repo configures no greeter (`noctalia-greeter` is
+optional). If stow reports conflicts, move the reported stock files
+aside (e.g. to `*.stock-bak`) and stow again. Optional dependency:
+the `slides-to-pdf` Luciole script needs `libreoffice-core`.
 
 ## Configuration
 
@@ -43,92 +50,48 @@ skip the first command and install the remaining packages as above.
 | `.config/noctalia/config.toml` | Shell: bar, launcher, taskbar, theme, wallpaper |
 | `.config/noctalia/hooks/battery-threshold.sh` | Battery-low warning hook (`[hooks]`) |
 | `.config/luciole/config.toml` | File manager preferences |
-| `.local/share/luciole/scripts/` | Right-click context scripts (see Scripts) |
+| `.local/share/luciole/scripts/` | Right-click context scripts for Luciole |
 
 Notes:
 
 - Colours come from Noctalia's palette templates, which render into
   Umbriel and Luciole. No colour values are hardcoded in this repo.
+- Per-machine output/input values belong in
+  `.config/umbriel/machines/local.toml` (gitignored; see the
+  `.example` beside it), never in the tracked base config.
 - GUI settings override these files (`settings.toml` in state dirs
   for Noctalia, beside the config for Luciole). Put durable settings
   in the tracked files.
-- Layouts: every workspace uses scrolling by default. `Mod+Shift+T`
-  toggles stacking/scrolling on the current workspace;
-  `Mod+Alt+1..4` selects stacking, scrolling, dwindle, or master.
-- Scratchpads: terminal (`Mod+grave`), monitor (`Mod+Shift+grave`),
-  files (`Mod+Ctrl+grave`).
-- No Umbriel title bar (`title_bar mode = "off"`, the upstream
-  default): apps draw their own decorations. The tab bar shows only
-  on columns holding multiple tabs (`hide_when_single`).
-- `Ctrl+Alt+Left/Right` move focus between windows (columns);
-  `Ctrl+Alt+Up/Down` move within a column, then fall through to the
-  previous/next workspace at the edge.
-- Effects: reveal (window-in), squash (move), and pulse border
-  presets are enabled.
-
-### Scripts
-
-Right-click files in Luciole for context scripts (18 universal ones
-shared with the sister repo, plus 3 personal ones here): rename
-helpers, copy-paths, checksums + verify, archive/extract, image
-compress/resize, contact sheet, PDF merge/text/extract/compress,
-folder-size report, open-in-editor/terminal apps — and, personal to
-this repo, `slides-to-pdf` (needs `libreoffice-core`), `video-compress`, and `audio-extract` (ffmpeg).
 
 <details>
 <summary><strong>Guide for new users</strong></summary>
 
 ### First login
 
-Select **Umbriel** at your display manager. You should see a top bar,
-a wallpaper, and any already-open windows. Nothing else is required.
+Select **Umbriel** at your display manager. You should see the top
+bar and a wallpaper — nothing else is required.
 
-### Opening and finding things
+### Finding things
 
-- **Launcher:** click the search icon at the top-left, or press
-  `Mod+Space`. Type to search applications. Type `/help` for a
-  searchable list of keybinds generated from the live config.
-- **Overview:** `Mod+O`, four-finger swipe up, or rest the pointer
-  in the top-left corner for half a second. Click a window or
-  workspace to jump to it. `Mod+Shift+O` opens the window spread.
-- **Running apps:** in the center of the top bar. Left-click focuses
-  or launches, middle-click closes, scroll cycles windows.
-- **Workspaces:** `Mod+1`–`9`, `Mod+wheel`, or three-finger swipe
-  up/down. Click a workspace pill in the top bar to switch.
+- Click the search icon at the top-left, or press `Mod+Space`, to
+  search applications. Move the pointer to the top-left corner (or
+  press `Mod+O`) for the overview, then click where you want to go.
+- Running apps live in the center of the top bar: left-click focuses
+  or launches, middle-click closes.
+- Press `F4` for files (Luciole), and `Mod+Shift+/` for a searchable
+  list of keybinds generated from your live config.
 
-### Windows
+Nothing here needs memorised shortcuts: click windows and bar icons,
+and use the overview to move around.
 
-- Click to focus. Drag a window by its app-drawn headerbar (or
-  `Mod`+left-drag) to move it; Umbriel draws no title bar of its own.
-- Drag window edges or corners to resize; `Mod`+right-drag also resizes.
-- Double-click an app headerbar to maximize/restore (where supported).
-- `Mod+Q` closes the focused window; also middle-click its taskbar
-  icon or use the app's own close button.
-- `Ctrl+Alt+Left/Right` move focus between windows; `Up/Down` move
-  within a column, then to the previous/next workspace at the edge.
-- `Mod+V` toggles floating; `Mod+Shift+T` switches this workspace
-  between scrolling columns and free stacking windows.
+### Tweaking safely
 
-### Touchpad gestures
-
-- Three-finger swipe up/down: previous/next workspace
-- Three-finger swipe left/right: pan the column strip
-- Four-finger swipe up/left: overview; down/right: window spread
-
-### Changing settings
-
-Edit the tracked files in `~/.config/...` — they are symlinks into
-this clone, so edits here are the repo edits. Save (changes apply
-live), then run the matching validate command below. Settings made
-in the Noctalia GUI are stored separately and override these files;
-move durable settings into the tracked files.
-
-### If something looks wrong
-
-- **Config error:** a panel shows the file and line; the validate
-  commands below print the same diagnostics.
-- **Setting ignored:** check the GUI settings file mentioned above.
-- **Black screen in a VM:** enable 3D acceleration in the VM display settings.
+Edit the tracked file (it is a symlink into this clone), change one
+thing at a time, save, then run the matching validate command under
+Verification (changes apply live; a bad edit keeps the last working
+config). Settings made in the Noctalia/Luciole GUIs are stored
+separately and **win over** these files — if a change here seems
+ignored, that file is why; put durable settings in the tracked files.
 
 </details>
 
@@ -139,6 +102,8 @@ umbriel config validate
 noctalia config validate ~/.config/noctalia/config.toml
 luciole config validate ~/.config/luciole/config.toml
 ```
+
+Expected: all pass. Skip any component you have not installed.
 
 ## Updating and uninstalling
 
