@@ -1,0 +1,25 @@
+#!/bin/sh
+# Render selected PDFs to PNGs (150 dpi) in ./pdf-images/<name>/page-N.png.
+# Originals are left untouched.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select PDFs first"; exit 0; }
+command -v gs >/dev/null 2>&1 || { notify-send "Luciole" "ghostscript is not installed"; exit 0; }
+mkdir -p ./pdf-images
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.pdf) ;;
+    *) continue ;;
+  esac
+  base=$(basename -- "$f")
+  base=${base%.pdf}
+  base=${base%.PDF}
+  out="./pdf-images/$base"
+  mkdir -p -- "$out"
+  if gs -sDEVICE=png16m -r150 -dNOPAUSE -dQUIET -dBATCH \
+        -sOutputFile="$out/page-%03d.png" -- "$f"; then
+    count=$((count + 1))
+  fi
+done
+notify-send "Luciole" "Rendered $count PDF(s) into pdf-images/"

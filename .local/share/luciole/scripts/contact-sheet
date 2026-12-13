@@ -1,0 +1,10 @@
+#!/bin/sh
+# Montage selected images into ./contact-sheet-<timestamp>.png (4 columns).
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select images first"; exit 0; }
+command -v montage >/dev/null 2>&1 || { notify-send "Luciole" "ImageMagick is not installed"; exit 0; }
+out="contact-sheet-$(date +%F-%H%M%S).png"
+if montage "$@" -tile 4x -geometry 320x320+4+4 "$out"; then
+  notify-send "Luciole" "Created $out"
+else
+  notify-send -u critical "Luciole" "Failed to create $out"
+fi
