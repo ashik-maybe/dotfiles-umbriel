@@ -368,6 +368,22 @@ match.title = "^(Picture-in-Picture|Picture in picture)$"
 default_floating = true
 default_maximize = false
 default_position = { x = 16, y = 16, anchor = "bottom_right" }
+default_focused = false
+focus_on_activate = false
+
+# Faster touchpad scrolling in document readers.
+[[window_rule]]
+match.app_id = "^org[.]gnome[.]Evince$"
+touchpad_scroll_factor = 2.0
+
+[[window_rule]]
+match.app_id = "^org[.]pwmt[.]zathura$"
+touchpad_scroll_factor = 2.0
+
+# OBS keeps drawing while hidden on another workspace.
+[[window_rule]]
+match.app_id = "^obs$"
+background_render = true
 
 [[window_rule]]
 match.app_id = "^firefox$"
