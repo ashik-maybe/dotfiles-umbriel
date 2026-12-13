@@ -1,5 +1,6 @@
 #!/bin/sh
 # Extract selected archives into same-named subfolders of the pane folder.
+# Output: ./<archive-name>/ subfolders; existing folders skipped.
 [ "$#" -eq 0 ] && { notify-send "Luciole" "Select an archive first"; exit 0; }
 count=0; skipped=0
 for f in "$@"; do

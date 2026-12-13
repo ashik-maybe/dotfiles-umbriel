@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Battery-low warning hook (see [hooks] in config.toml).
 # Fires once when discharging crosses below the threshold.
+# Input: NOCTALIA_BATTERY_PERCENT/STATE env vars (see [hooks]).
 set -euo pipefail
 threshold="${NOCTALIA_BATTERY_THRESHOLD:-20}"
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/noctalia"

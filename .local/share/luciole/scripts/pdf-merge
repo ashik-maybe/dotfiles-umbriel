@@ -1,5 +1,6 @@
 #!/bin/sh
 # Merge selected PDFs (in selection order) into ./merged-<timestamp>.pdf.
+# Output: ./merged-<timestamp>.pdf (non-PDFs filtered out).
 [ "$#" -lt 2 ] && { notify-send "Luciole" "Select at least two PDFs"; exit 0; }
 command -v gs >/dev/null 2>&1 || { notify-send "Luciole" "ghostscript is not installed"; exit 0; }
 list=$(mktemp)

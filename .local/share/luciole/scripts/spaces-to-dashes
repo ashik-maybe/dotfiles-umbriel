@@ -1,5 +1,6 @@
 #!/bin/sh
 # Replace spaces with dashes in selected file names (skips collisions).
+# Output: renamed in place; colliding names skipped.
 [ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
 count=0; skipped=0
 for f in "$@"; do

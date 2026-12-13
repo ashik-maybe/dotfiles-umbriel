@@ -1,5 +1,6 @@
 #!/bin/sh
 # Append sha256 checksums of selected regular files to ./SHA256SUMS.
+# Output: appended to ./SHA256SUMS in the pane folder.
 [ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
 count=0
 for f in "$@"; do

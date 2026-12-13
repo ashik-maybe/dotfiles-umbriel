@@ -1,5 +1,6 @@
 #!/bin/sh
 # Zip the selection into ./archive-<timestamp>.zip in the pane folder.
+# Output: ./archive-<timestamp>.zip in the pane folder.
 [ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
 out="archive-$(date +%F-%H%M%S).zip"
 if zip -qr "$out" "$@"; then

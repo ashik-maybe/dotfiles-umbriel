@@ -1,5 +1,6 @@
 #!/bin/sh
 # Rename each selected file via a text prompt (zenity).
+# Output: renamed in place; empty or colliding answers skipped.
 [ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
 command -v zenity >/dev/null 2>&1 || { notify-send "Luciole" "zenity is not installed"; exit 0; }
 count=0

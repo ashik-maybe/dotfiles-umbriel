@@ -1,5 +1,6 @@
 #!/bin/sh
 # Show disk usage of the selection (largest first) in a report window.
+# Output: zenity report window, largest first.
 [ "$#" -eq 0 ] && { notify-send "Luciole" "Select files or folders first"; exit 0; }
 command -v zenity >/dev/null 2>&1 || { notify-send "Luciole" "zenity is not installed"; exit 0; }
 du -sh -- "$@" 2>/dev/null | sort -rh | zenity --title="Sizes" --text-info \

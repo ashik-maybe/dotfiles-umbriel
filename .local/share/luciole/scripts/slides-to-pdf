@@ -1,5 +1,6 @@
 #!/bin/sh
 # Convert selected slides (.ppt/.pps/.pptx/.ppsx/.odp) to PDF in ./pdf/.
+# Output: ./pdf/<name>.pdf per deck.
 [ "$#" -eq 0 ] && { notify-send "Luciole" "Select slides first"; exit 0; }
 command -v soffice >/dev/null 2>&1 || { notify-send "Luciole" "Install libreoffice-core to convert slides"; exit 0; }
 mkdir -p ./pdf

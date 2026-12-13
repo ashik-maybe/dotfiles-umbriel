@@ -1,3 +1,4 @@
 #!/bin/sh
 # Open selected files (or the browser, from the background menu) in Firefox.
+# Output: Firefox opens with the selection.
 exec firefox "$@"
