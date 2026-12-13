@@ -225,12 +225,11 @@ enable_community_templates = true
 community_ids = ["pywalfox"]
 
 [wallpaper]
-directory = "/usr/share/backgrounds"
+# Empty directory = XDG Pictures (~/Pictures), falling back to
+# Noctalia's bundled wallpaper. No distro path is assumed.
+directory = ""
 transition = ["fade"]
 transition_duration = 400
-
-[wallpaper.default]
-path = "/usr/share/backgrounds/default-dark.png"
 
 [backdrop]
 enabled = false
