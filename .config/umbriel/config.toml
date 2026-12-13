@@ -202,27 +202,6 @@ action = "overview-toggle spread"
 back_and_forth = true
 empty_above = false
 
-# Named places (feat/places): persistent, per-place layouts.
-# BROWSER/TERMINAL scroll (tabbed columns / shell filmstrip);
-# FILES/AUX inherit the global stacking default.
-[[workspace]]
-name = "BROWSER"
-persistent = true
-layout.mode = "scrolling"
-
-[[workspace]]
-name = "TERMINAL"
-persistent = true
-layout.mode = "scrolling"
-
-[[workspace]]
-name = "FILES"
-persistent = true
-
-[[workspace]]
-name = "AUX"
-persistent = true
-
 # === Keybinds ===
 # Ultramarine keybind shape, Umbriel syntax.
 [keybinds]
@@ -469,23 +448,12 @@ touchpad_scroll_factor = 2.0
 match.app_id = "^obs$"
 background_render = true
 
-# Firefox: BROWSER place, maximized, fullscreen stays inside its window.
+# Firefox: workspace 1, fullscreen stays inside its window.
+
 [[window_rule]]
 match.app_id = "^firefox$"
-default_workspace = "BROWSER"
-default_maximize = true
+default_workspace = "BROWSER" # feat/places: Firefox home place
 windowed_fullscreen = true
-
-# Terminals (any emulator in the cascade): TERMINAL place.
-[[window_rule]]
-match.app_id = "^(org[.]gnome[.]Terminal|Alacritty|alacritty|kitty|foot|com[.]mitchellh[.]ghostty)$"
-default_workspace = "TERMINAL"
-
-# File managers: FILES place, maximized.
-[[window_rule]]
-match.app_id = "^(dev[.]noctalia[.]luciole|luciole|org[.]gnome[.]Nautilus)$"
-default_workspace = "FILES"
-default_maximize = true
 
 # Video fullscreen stays inside its window (parity with dotfiles-niri).
 [[window_rule]]
