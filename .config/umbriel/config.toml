@@ -68,7 +68,7 @@ hide_when_single = true
 # === Layout ===
 
 [layout]
-mode = "scrolling" # the layout: scrolling everywhere
+mode = "stacking" # radical-ux: stacking-primary (drop zones); scrolling stays one toggle away per workspace (Mod+Shift+T)
 extent_presets = [0.333, 0.5, 0.667]
 gap = 8
 
