@@ -73,16 +73,27 @@ bar and a wallpaper — nothing else is required.
 
 ### Finding things
 
-- Click the search icon at the top-left, or press `Mod+Space`, to
-  search applications. Move the pointer to the top-left corner (or
-  press `Mod+O`) for the overview, then click where you want to go.
-- Running apps live in the center of the top bar: left-click focuses
-  or launches, middle-click closes.
-- Press `F4` for files (Luciole), and `Mod+Shift+/` for a searchable
-  list of keybinds generated from your live config.
+- **Apps:** click the search icon at the top-left, or press
+  `Mod+Space`. Move the pointer to the top-left corner (or press
+  `Mod+O`) for the overview, then click where you want to go.
+- **Windows:** running apps live in the center of the top bar —
+  left-click focuses or launches, middle-click closes. The focused
+  window carries the colored outline.
+- **Workspaces:** click a numbered pill at the top-left of the bar,
+  press `Mod+1`–`9`, scroll on the bar, or swipe three fingers.
+- **Scratchpads:** the icons at the far left toggle terminal, files,
+  and monitor pockets; the camera icon takes a screenshot. Press
+  `F4` for files (Luciole), `Mod+Shift+/` for the searchable
+  keybind list generated from your live config.
 
-Nothing here needs memorised shortcuts: click windows and bar icons,
-and use the overview to move around.
+### Arranging windows
+
+- Drag a window by its header to a screen edge or corner to snap it
+  into halves or quarters; the top edge maximizes. Middle-click a
+  tab slot to close that tab.
+- The default layout is stacking (free windows + snap zones).
+  `Mod+Shift+T` toggles the current workspace to scrolling columns;
+  `Mod+Alt+1`–`4` picks stacking, scrolling, dwindle, or master.
 
 ### Tweaking safely
 
