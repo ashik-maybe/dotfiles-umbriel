@@ -53,7 +53,7 @@ category_icons_only = false
 track_usage = false # local: no launcher usage history
 sort_by_usage = false
 fetch_exchange_rates = false
-show_session_button = false
+show_session_button = true
 
 [shell.launcher.dmenu.entry.ssh]
 command = "awk '/^Host /{print $2}' ~/.ssh/config"
