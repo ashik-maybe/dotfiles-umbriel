@@ -50,10 +50,10 @@ offset_x = 0
 offset_y = 3
 
 [appearance.title_bar]
-mode = "off" # local: no Umbriel title pill; apps draw own decorations (prefer_no_csd=false)
-height = 40
+mode = "negotiated" # local: bar only where an app requests server-side decorations (drag handle/buttons for headerbar-less apps); CSD apps keep their own
+height = 28
 font = "sans 10"
-title_align = "center"
+title_align = "left"
 button_position = "right"
 buttons = ["minimize", "maximize", "close"]
 button_glyph = "hover"
@@ -190,7 +190,9 @@ delay_ms = 500
 action = "spawn noctalia msg panel-toggle control-center"
 
 [hot_corners.bottom_left]
-enabled = false
+enabled = true
+delay_ms = 500
+action = "spawn noctalia msg panel-toggle launcher"
 
 [hot_corners.bottom_right]
 enabled = true
@@ -206,9 +208,10 @@ empty_above = false
 # Launchers, overview, favoured apps
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
+"Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+R" = { action = "submap resize", repeat = false }
 "Mod+Return" = { action = "spawn gnome-terminal", repeat = false }
-"Mod+E" = { action = "spawn nautilus", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 
 # Scratchpads (pads defined under [[scratchpad]] below)
@@ -216,7 +219,6 @@ empty_above = false
 "Mod+Shift+grave" = { action = "scratchpad-toggle monitor", repeat = false }
 "Mod+Ctrl+grave" = { action = "scratchpad-toggle files", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
-"Mod+Shift+D" = { action = "spawn noctalia msg dock-toggle", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
 
@@ -284,6 +286,8 @@ empty_above = false
 "Mod+Shift+Right" = { action = "window-move-to-output-right", repeat = false }
 
 # Close & cycle focus
+"Mod+Q" = { action = "window-close", repeat = false }
+"Mod+Tab" = { action = "window-focus-last", repeat = false }
 "Alt+F4" = { action = "window-close", repeat = false }
 "Alt+Escape" = { action = "window-focus-next", repeat = false }
 "Alt+Shift+Escape" = { action = "window-focus-previous", repeat = false }
@@ -337,6 +341,9 @@ empty_above = false
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
 "Mod+Shift+WheelUp" = { action = "layout-scroll-left", cooldown_ms = 150 }
 "Mod+Shift+WheelDown" = { action = "layout-scroll-right", cooldown_ms = 150 }
+
+# Tabs: tab/untab the focused column
+"Mod+W" = { action = "column-toggle-tabbed", repeat = false }
 
 # Workspace layouts
 "Mod+Shift+T" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }

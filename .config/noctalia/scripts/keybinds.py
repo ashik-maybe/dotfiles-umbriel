@@ -42,11 +42,11 @@ EXACT = {
     "spawn firefox": "Open browser",
     "spawn gnome-terminal": "Open terminal",
     "spawn luciole": "Open files (Luciole)",
-    "spawn nautilus": "Open files",
     # Overview, cheatsheet & submaps
     "cheatsheet-toggle": "Toggle keybind cheatsheet (raw list)",
     "overview-open": "Open overview",
     "overview-toggle": "Toggle overview",
+    "overview-toggle spread": "Toggle window spread",
     "submap reset": "Exit resize mode",
     "submap resize": "Enter resize mode (HJKL/arrows, Esc exits)",
     # System
@@ -54,9 +54,11 @@ EXACT = {
     "session-quit": "Quit session",
     "shortcuts-inhibit-toggle": "Toggle shortcut passthrough (VM/games)",
     # Windows: focus & cycle
+    "column-toggle-tabbed": "Toggle tabbed column",
     "layout-scroll-left": "Scroll layout left",
     "layout-scroll-right": "Scroll layout right",
     "window-focus-down": "Focus window down",
+    "window-focus-last": "Toggle recent windows",
     "window-focus-left": "Focus window left",
     "window-focus-next": "Focus next window",
     "window-focus-or-output-left": "Focus window left (or left monitor)",
