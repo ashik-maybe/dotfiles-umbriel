@@ -128,7 +128,7 @@ font_family = ""
 font_scale = 1.0
 font_weight = 700 # local: GNOME panel text is bold
 start = ["launcher", "workspaces"]
-center = ["taskbar"]
+center = ["taskbar"] # local: open apps dead-center, clock on the right
 end = ["tray", "network", "bluetooth", "volume", "battery", "notifications", "clock", "control-center"]
 
 # Per-monitor overrides are machine-local: add them via Noctalia GUI settings
