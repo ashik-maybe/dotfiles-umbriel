@@ -1,0 +1,25 @@
+#!/bin/sh
+# Merge selected PDFs (in selection order) into ./merged-<timestamp>.pdf.
+[ "$#" -lt 2 ] && { notify-send "Luciole" "Select at least two PDFs"; exit 0; }
+command -v gs >/dev/null 2>&1 || { notify-send "Luciole" "ghostscript is not installed"; exit 0; }
+list=$(mktemp)
+trap 'rm -f "$list"' EXIT INT TERM
+printf '%s\n' "$@" > "$list"
+set --
+count=0
+while IFS= read -r f; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.pdf) set -- "$@" -f "$f"; count=$((count + 1)) ;; # -f per file: gs otherwise stops after the first PDF
+  esac
+done < "$list"
+[ "$count" -lt 2 ] && { notify-send "Luciole" "Select at least two PDFs"; exit 0; }
+out="merged-$(date +%F-%H%M%S).pdf"
+if gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.5 -dNOPAUSE -dQUIET -dBATCH \
+     -sOutputFile="$out" "$@"; then
+  notify-send "Luciole" "Created $out ($count PDFs)"
+else
+  notify-send -u critical "Luciole" "Failed to create $out"
+  rm -f -- "$out"
+fi
