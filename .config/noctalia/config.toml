@@ -71,7 +71,7 @@ label = "Keyboard shortcuts"
 global = false
 
 [shell.window_switcher]
-style = "compact"
+style = "icons" # stationary tiles, highlight moves (compact centered/rotated the selection around the middle)
 mru = false # stable workspace-layout order (was MRU shuffle: active window kept jumping)
 show_count = true # show current/total counter while cycling
 
