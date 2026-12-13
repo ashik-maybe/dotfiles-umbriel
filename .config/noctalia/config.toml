@@ -155,7 +155,7 @@ scroll_down = "workspace-next"
 
 [widget.clock]
 format = "{:%-I:%M %p}"
-tooltip_format = "{:%A, %B %d, %Y}"
+tooltip_format = "{:%A, %d %B %Y}" # day/month order, matches dotfiles-niri bar date
 
 [widget.clock.actions]
 left = "panel-toggle control-center calendar"
