@@ -1,10 +1,8 @@
-# Ultramarine Noctalia stack - Umbriel compositor.
-# GNOME-inspired UX (stacking + decorated windows), still unmistakably Noctalia.
-# Validate on the target with: umbriel config validate
-# Local choices vs packaged stock: click-to-focus, tiled edge resize,
-# touchpad tap/drag-lock timeout, 4-finger gesture remap, radius 15
-# borderless windows, Ultramarine-aligned keybinds, bottom-right
-# spread hot corner. Everything else is packaged stock.
+# Umbriel compositor config — scrolling-first, mouse-first.
+# Per-machine outputs/inputs: machines/local.toml (gitignored).
+# Validate: umbriel config validate
+
+# === Includes & session ===
 
 [include]
 files = [
@@ -31,10 +29,12 @@ xwayland_xsettings = true
 [events]
 lid_close = "noctalia msg session lock-and-suspend"
 
+# === Appearance ===
+
 [appearance]
 prefer_no_csd = false
 border_width = 0 # local: separation by shadow, not outline
-corner_radius = 15 # local: GNOME window radius
+corner_radius = 15 # local: 15px window radius
 drag_opacity = 1.0
 
 [appearance.blur]
@@ -50,7 +50,7 @@ offset_x = 0
 offset_y = 3
 
 [appearance.title_bar]
-mode = "off" # global: no Umbriel title pill; apps draw own decorations (prefer_no_csd=false)
+mode = "off" # local: no Umbriel title pill; apps draw own decorations (prefer_no_csd=false)
 height = 40
 font = "sans 10"
 title_align = "center"
@@ -64,6 +64,8 @@ button_corner_radius = -1
 # tab pill ("Alacritty"/"Firefox") above single windows.
 [appearance.tab_bar]
 hide_when_single = true
+
+# === Layout ===
 
 [layout]
 mode = "scrolling" # the layout: scrolling everywhere
@@ -96,6 +98,15 @@ top_left = "region"
 top_right = "region"
 bottom_left = "region"
 bottom_right = "region"
+
+# === Input ===
+
+[input]
+client_window_drag = true
+tiled_edge_resize = true # local: drag tiled borders/gaps to resize, no modifier
+mod_right_double_click = "maximize"
+middle_click_paste = true
+
 
 [input.keyboard]
 numlock_toggle = true
@@ -146,12 +157,6 @@ trigger_zone = 30
 delay_ms = 100
 max_speed = 1500.0
 
-[input]
-client_window_drag = true
-tiled_edge_resize = true # local: drag tiled borders/gaps to resize, no modifier
-mod_right_double_click = "maximize"
-middle_click_paste = true
-
 [input.cursor]
 theme = ""
 size = 32
@@ -161,6 +166,8 @@ hardware_cursor = true
 hide_when_typing = true # local: cursor hides while typing (matches niri)
 hide_timeout_ms = 0
 hide_on_touch = true
+
+# === Overview, hot corners, workspaces ===
 
 [environment]
 XCURSOR_SIZE = "32"
@@ -193,14 +200,18 @@ action = "overview-toggle spread"
 back_and_forth = true
 empty_above = false
 
+# === Keybinds ===
 # Ultramarine keybind shape, Umbriel syntax.
 [keybinds]
+# Launchers, overview, favoured apps
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+R" = { action = "submap resize", repeat = false }
 "Mod+Return" = { action = "spawn gnome-terminal", repeat = false }
 "Mod+E" = { action = "spawn nautilus", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
+
+# Scratchpads (pads defined under [[scratchpad]] below)
 "Mod+grave" = { action = "scratchpad-toggle terminal", repeat = false }
 "Mod+Shift+grave" = { action = "scratchpad-toggle monitor", repeat = false }
 "Mod+Ctrl+grave" = { action = "scratchpad-toggle files", repeat = false }
@@ -208,11 +219,15 @@ empty_above = false
 "Mod+Shift+D" = { action = "spawn noctalia msg dock-toggle", repeat = false }
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
 "Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+
+# Window focus (HJKL)
 "Mod+H" = "window-focus-left"
 "Mod+J" = "window-focus-down"
 "Mod+K" = "window-focus-up"
 "Mod+L" = "window-focus-right"
 
+
+# Snap / maximize / fullscreen / minimize
 "Mod+Left" = { action = "window-set-region left", repeat = false }
 "Mod+Right" = { action = "window-set-region right", repeat = false }
 "Mod+Up"    = { action = "window-toggle-maximize", repeat = false }
@@ -230,6 +245,8 @@ empty_above = false
 "Mod+Shift+R" = { action = "window-restore-minimized", repeat = false }
 "Mod+D" = { action = "workspace-toggle-show-desktop", repeat = false }
 "Mod+Shift+Escape" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
+
+# Media & brightness (work while locked)
 "XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
 "XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
 "XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
@@ -238,6 +255,8 @@ empty_above = false
 "XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
+
+# Workspaces: switch (Mod+1-8 here, Mod+End below)
 "Mod+1" = { action = "workspace-switch --index 1", repeat = false }
 "Mod+2" = { action = "workspace-switch --index 2", repeat = false }
 "Mod+3" = { action = "workspace-switch --index 3", repeat = false }
@@ -263,14 +282,20 @@ empty_above = false
 "Mod+Shift+Page_Down" = { action = "window-move-to-workspace-next", repeat = false }
 "Mod+Shift+Left" = { action = "window-move-to-output-left", repeat = false }
 "Mod+Shift+Right" = { action = "window-move-to-output-right", repeat = false }
+
+# Close & cycle focus
 "Alt+F4" = { action = "window-close", repeat = false }
 "Alt+Escape" = { action = "window-focus-next", repeat = false }
 "Alt+Shift+Escape" = { action = "window-focus-previous", repeat = false }
+
+# Session & screenshots
 "Ctrl+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
 "Ctrl+Alt+Delete" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
 "Shift+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
+
+# Resize submap (Mod+R enters, Esc/Return exits)
 "submap[resize],H" = { action = "window-modify-width-left -0.02" }
 "submap[resize],L" = { action = "window-modify-width-right +0.02" }
 "submap[resize],K" = { action = "window-modify-height-up -0.02" }
@@ -285,11 +310,15 @@ empty_above = false
 "submap[resize],Shift+J" = { action = "window-modify-height-down +0.1" }
 "submap[resize],Escape" = "submap reset"
 "submap[resize],Return" = "submap reset"
+
+# Panels & keybind help
 "Mod+Shift+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Shift+Slash" = { action = "spawn noctalia msg panel-toggle launcher /help", repeat = false }
 "Mod+Ctrl+Slash" = { action = "cheatsheet-toggle", repeat = false }
 "Mod+End" = { action = "workspace-switch --index 9", repeat = false }
 "Mod+Shift+End" = { action = "window-move-to-workspace --index 9", repeat = false }
+
+# Move window to workspace 1-9
 "Mod+Shift+1" = { action = "window-move-to-workspace --index 1", repeat = false }
 "Mod+Shift+2" = { action = "window-move-to-workspace --index 2", repeat = false }
 "Mod+Shift+3" = { action = "window-move-to-workspace --index 3", repeat = false }
@@ -298,6 +327,8 @@ empty_above = false
 "Mod+Shift+6" = { action = "window-move-to-workspace --index 6", repeat = false }
 "Mod+Shift+7" = { action = "window-move-to-workspace --index 7", repeat = false }
 "Mod+Shift+8" = { action = "window-move-to-workspace --index 8", repeat = false }
+
+# Mouse buttons & wheels
 "XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true, repeat = false }
 "Mod+MouseMiddle" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+MouseBack" = { action = "window-focus-previous", repeat = false }
@@ -306,11 +337,15 @@ empty_above = false
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
 "Mod+Shift+WheelUp" = { action = "layout-scroll-left", cooldown_ms = 150 }
 "Mod+Shift+WheelDown" = { action = "layout-scroll-right", cooldown_ms = 150 }
+
+# Workspace layouts
 "Mod+Shift+T" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
 "Mod+Alt+1" = "workspace-set-layout stacking"
 "Mod+Alt+2" = "workspace-set-layout scrolling"
 "Mod+Alt+3" = "workspace-set-layout dwindle"
 "Mod+Alt+4" = "workspace-set-layout master"
+
+# === Animation & effects ===
 
 [animation]
 enabled = true
@@ -351,6 +386,8 @@ effect = "squash"
 [effects]
 border = "pulse"
 
+# === Scratchpads ===
+
 [[scratchpad]]
 name = "terminal"
 spawn_when_empty = "gnome-terminal"
@@ -370,10 +407,14 @@ proportional_size = true
 sticky = true
 modal = false
 
+# === Window rules ===
+# Noctalia settings window: floating, large fixed size.
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
 default_floating_size_px = { width = 1020, height = 900 }
+
+# Picture-in-Picture: float small bottom-right, never steal focus.
 
 [[window_rule]]
 match.title = "^(Picture-in-Picture|Picture in picture)$"
@@ -397,6 +438,8 @@ touchpad_scroll_factor = 2.0
 match.app_id = "^obs$"
 background_render = true
 
+# Firefox: workspace 1, fullscreen stays inside its window.
+
 [[window_rule]]
 match.app_id = "^firefox$"
 default_workspace = 1
@@ -418,10 +461,14 @@ match.app_id = [
 ]
 block_capture = true
 
+# Dialogs: floating, close button only.
+
 [[window_rule]]
 match.is_dialog = true
 default_floating = true
 title_bar_buttons = ["close"]
+
+# TextEditor: frameless (own headerbar) — no border, radius, or shadow.
 
 [[window_rule]]
 match.app_id = "^org[.]gnome[.]TextEditor$"
@@ -429,6 +476,8 @@ border_width = 0
 corner_radius = 0
 shadow = false
 title_bar = "off"
+
+# === Layer rules ===
 
 [[layer_rule]]
 match.namespace = "^noctalia-dock$"
