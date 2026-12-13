@@ -29,7 +29,7 @@ Ultramarine-based Noctalia desktop stack for Fedora: **Umbriel** (compositor) + 
 
 - Base (tracked): `~/.config/umbriel/config.toml`
 - Optional includes (from the base): `noctalia.toml` and `machines/local.toml` (both optional).
-- Per-machine outputs: copy `.config/umbriel/machines/local.toml.example` to `~/.config/umbriel/machines/local.toml` (gitignored) and define outputs there. Keep resolutions/positions/scales out of the tracked base config.
+- Per-machine outputs: copy `.config/umbriel/machines/local.toml.example` to `~/.config/umbriel/machines/local.toml` (gitignored) and define outputs there. Keep resolutions/positions/scales out of the tracked base config. Noctalia per-monitor bar/dock overrides likewise live in GUI-managed state settings, not the tracked base.
 
 Example `machines/local.toml`:
 
