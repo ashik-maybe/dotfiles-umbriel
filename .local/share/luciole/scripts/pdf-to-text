@@ -1,0 +1,21 @@
+#!/bin/sh
+# Extract text from selected PDFs into ./text/<name>.txt (laid out).
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select PDFs first"; exit 0; }
+command -v pdftotext >/dev/null 2>&1 || { notify-send "Luciole" "Install poppler-utils for PDF text"; exit 0; }
+mkdir -p ./text
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.pdf) ;;
+    *) continue ;;
+  esac
+  base=$(basename -- "$f")
+  base=${base%.pdf}
+  base=${base%.PDF}
+  if pdftotext -layout -- "$f" "./text/$base.txt"; then
+    count=$((count + 1))
+  fi
+done
+notify-send "Luciole" "Extracted text from $count PDF(s) into text/"

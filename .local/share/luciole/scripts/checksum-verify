@@ -1,0 +1,13 @@
+#!/bin/sh
+# Verify ./SHA256SUMS (written by the checksums script) in this folder.
+[ -f ./SHA256SUMS ] || { notify-send "Luciole" "No SHA256SUMS in this folder"; exit 0; }
+out=$(sha256sum -c -- ./SHA256SUMS 2>&1)
+if [ "$?" -eq 0 ]; then
+  notify-send "Luciole" "All checksums verified"
+else
+  notify-send -u critical "Luciole" "Checksum verification failed"
+  if command -v zenity >/dev/null 2>&1; then
+    printf '%s\n' "$out" | zenity --title="Checksum verification" --text-info \
+      --width=560 --height=320 >/dev/null 2>&1
+  fi
+fi
