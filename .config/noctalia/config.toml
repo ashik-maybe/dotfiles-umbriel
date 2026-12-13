@@ -72,8 +72,8 @@ global = false
 
 [shell.window_switcher]
 style = "compact"
-mru = true
-show_count = false
+mru = false # stable workspace-layout order (was MRU shuffle: active window kept jumping)
+show_count = true # show current/total counter while cycling
 
 [shell.animation]
 enabled = true
