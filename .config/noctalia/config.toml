@@ -182,33 +182,35 @@ show_label = false
 [widget.launcher]
 glyph = "search"
 
-[dock]
-enabled = true
-position = "bottom"
-launcher_position = "end"
-launcher_icon = "grid-dots"
-auto_hide = false
-smart_auto_hide = true
-auto_hide_reveal_delay_ms = 250
-reserve_space = false
-icon_size = 48
-magnification = false
-show_dots = true
-show_instance_count = false
-background_opacity = 0.9
-radius = 16
-margin_edge = 8
-concave_edge_corners = false
-shadow = false
-pinned = ["firefox"]
-main_axis_padding = 16
-cross_axis_padding = 8
-item_spacing = 8
-inactive_scale = 1.0
-inactive_opacity = 1.0
+# Dock disabled — the top-bar taskbar (below) is the only app strip.
+# Uncomment this block to re-enable the dock.
+# [dock]
+# enabled = true
+# position = "bottom"
+# launcher_position = "end"
+# launcher_icon = "grid-dots"
+# auto_hide = false
+# smart_auto_hide = true
+# auto_hide_reveal_delay_ms = 250
+# reserve_space = false
+# icon_size = 48
+# magnification = false
+# show_dots = true
+# show_instance_count = false
+# background_opacity = 0.9
+# radius = 16
+# margin_edge = 8
+# concave_edge_corners = false
+# shadow = false
+# pinned = ["firefox"]
+# main_axis_padding = 16
+# cross_axis_padding = 8
+# item_spacing = 8
+# inactive_scale = 1.0
+# inactive_opacity = 1.0
 
-# Per-monitor dock overrides are machine-local (GUI settings / state);
-# example: [dock.monitor.small] match = "<connector>", position = "bottom", icon_size = 40
+# # Per-monitor dock overrides are machine-local (GUI settings / state);
+# # example: [dock.monitor.small] match = "<connector>", position = "bottom", icon_size = 40
 
 [plugins]
 enabled = []
