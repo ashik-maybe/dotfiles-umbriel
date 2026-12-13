@@ -56,19 +56,8 @@ button_glyph = "hover"
 button_background = true
 button_corner_radius = -1
 
-# Per-position layouts (no workspace names, no monitor names):
-# position 1 is the desktop-like stacking workspace, position 2+
-# tiles in Umbriel's default scrolling layout.
-[[workspace]]
-index = 1
-layout.mode = "stacking"
-
-[[workspace]]
-index = 2
-layout.mode = "scrolling"
-
 [layout]
-mode = "scrolling" # default tiling layout; workspace 1 stays stacking by index rule
+mode = "scrolling" # the layout: scrolling everywhere
 extent_presets = [0.333, 0.5, 0.667]
 gap = 8
 
