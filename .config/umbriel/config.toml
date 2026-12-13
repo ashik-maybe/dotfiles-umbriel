@@ -21,8 +21,8 @@ xwayland_xsettings = true
 
 [appearance]
 prefer_no_csd = false
-border_width = 2
-corner_radius = 12
+border_width = 0
+corner_radius = 15
 drag_opacity = 1.0
 
 [appearance.blur]
@@ -33,13 +33,13 @@ client_requests = false
 
 [appearance.shadow]
 enabled = true
-softness = 4
-offset_x = 2
-offset_y = 2
+softness = 12
+offset_x = 0
+offset_y = 3
 
 [appearance.title_bar]
 mode = "negotiated"
-height = 30
+height = 40
 font = "sans 10"
 title_align = "center"
 button_position = "right"
