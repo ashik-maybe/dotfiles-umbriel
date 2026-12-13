@@ -6,15 +6,11 @@ An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora
 
 ## What's Included
 
-- `.config/umbriel/config.toml` — Umbriel compositor config (stacking layout, title bars, blur/shadow, Posy cursor, keybinds, window/layer rules).
+- `.config/umbriel/config.toml` — Umbriel compositor config (stacking layout, title bars, blur/shadow, keybinds, window/layer rules).
 - `.config/umbriel/machines/local.toml.example` — per-machine output template (copy to `local.toml`, gitignored).
 - `.config/noctalia/config.toml` — Noctalia shell config (bar, launcher, dock, window switcher, templates/theming). GUI-managed overrides live in `~/.local/state/noctalia/settings.toml` and win over this file.
 - `.config/noctalia/scripts/keybinds.py` — generates the launcher `/help` rows live from the Umbriel config.
 - `.config/luciole/config.toml` — Luciole preferences (colors come from Noctalia's generated template).
-- `.config/fontconfig/conf.d/10-nerd-font-symbols.conf` — trimmed alias preferring Symbols Nerd Font for `monospace`/`Inter`.
-- `.fonts/Inter/` — Inter font files (vendored).
-- `.fonts/NerdFontsSymbolsOnly/` — Nerd Font symbols-only TTFs (vendored).
-- `.icons/Posy_Cursor/` — Posy cursor theme (vendored; directory name is case-sensitive: `Posy_Cursor`).
 
 ## Install
 
@@ -38,16 +34,11 @@ An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora
 
    If stow reports a conflict (Ultramarine ships a real `~/.config/noctalia/config.toml`), back the stock file up first, e.g. `mv ~/.config/noctalia/config.toml ~/.config/noctalia/config.toml.bak`, then stow. Afterwards log out and select the **Umbriel** session at the greeter.
 
-3. Fonts and cursor:
-
-   ```sh
-   fc-cache -f ~/.fonts
-   gsettings set org.gnome.desktop.interface font-name 'Inter 11'
-   gsettings set org.gnome.desktop.interface cursor-theme 'Posy_Cursor'
-   gsettings set org.gnome.desktop.interface cursor-size 32
-   ```
-
-   The Posy cursor is vendored in `.icons/Posy_Cursor/` and selected by the Umbriel config (`Posy_Cursor`, size 32).
+3. Fonts and cursor come from your system settings — no assets are
+   vendored. For the Inter look, install it from your distro
+   (e.g. `sudo dnf install rsms-inter-fonts` on Fedora) and pick it
+   in your system settings; the configs here follow the system font
+   (`font_family = ""`, cursor theme `""`, size 32).
 
 ## Validate
 

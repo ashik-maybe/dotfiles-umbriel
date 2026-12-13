@@ -58,9 +58,12 @@ If a setting seems ignored, check the GUI state file — it takes precedence.
 
 ### Fonts and Cursor
 
-- Inter (vendored in `.fonts/Inter/`, stowed to `~/.fonts/`): run `fc-cache -f ~/.fonts` after stowing.
-- Symbols Nerd Font (vendored in `.fonts/NerdFontsSymbolsOnly/`): the trimmed alias in `~/.config/fontconfig/conf.d/10-nerd-font-symbols.conf` prefers it for `monospace` and `Inter`.
-- Posy Cursor (vendored in `.icons/Posy_Cursor/`, stowed to `~/.icons/Posy_Cursor/`): directory name is case-sensitive. Umbriel selects it (size 32) for the compositor; GTK apps need the `gsettings` steps in [README.md](README.md).
+- Fonts follow the system configuration (`font_family = ""` in Noctalia,
+  `font = "sans 10"` in Umbriel title bars). For Inter specifically,
+  install it from your distro (e.g. `rsms-inter-fonts` on Fedora) and
+  select it in system settings / `fontconfig`.
+- Cursor theme also follows the system (`theme = ""`, size 32); GTK apps
+  read the same XCURSOR settings via the session environment.
 
 ## Keybinds
 

@@ -8,7 +8,7 @@ font_scale = 1.0
 high_contrast = false
 
 [shell]
-font_family = "Inter"
+font_family = ""
 time_format = "{:%b %-d  %-I:%M %p}"
 date_format = "%A, %x"
 corner_radius_scale = 1.0
@@ -54,7 +54,7 @@ fetch_exchange_rates = false
 show_session_button = false
 
 [shell.launcher.dmenu.entry.help]
-command = "python3 ~/.config/noctalia/scripts/keybinds.py"
+command = "python3 -B ~/.config/noctalia/scripts/keybinds.py"
 prefix = "help"
 glyph = "keyboard"
 label = "Keyboard shortcuts"
@@ -122,7 +122,7 @@ widget_spacing = 8
 background_opacity = 1.0
 compositor_blur = false
 shadow = false
-font_family = "Inter"
+font_family = ""
 font_scale = 1.0
 start = ["launcher", "workspaces"]
 center = ["clock"]

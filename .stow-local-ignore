@@ -14,3 +14,7 @@
 .+~
 \#.*\#
 \.#.+
+
+# Python caches (scripts run from the stowed tree)
+^\.ruff_cache$
+__pycache__
