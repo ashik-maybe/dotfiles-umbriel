@@ -86,6 +86,7 @@ new_toward_cursor = true
 # New columns/master areas start as tab groups; middle-click a tab slot closes it.
 default_display = "tabbed"
 middle_click_closes = true
+scroll_switches_tabs = true # feat/places: wheel over the tab bar flips tabs
 
 [layout.stacking]
 drop_zones = true
@@ -337,6 +338,7 @@ empty_above = false
 # Zoom (magnify under pointer; parity with dotfiles-niri copy)
 "Mod+Alt+WheelUp" = "zoom-in"
 "Mod+Alt+WheelDown" = "zoom-out"
+"Mod+Alt+0" = "zoom-reset"
 "Mod+MouseMiddle" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+MouseBack" = { action = "window-focus-previous", repeat = false }
 "Mod+MouseForward" = { action = "window-focus-next", repeat = false }
@@ -433,6 +435,7 @@ default_maximize = false
 default_position = { x = 16, y = 16, anchor = "bottom_right" }
 default_focused = false
 focus_on_activate = false
+default_pinned = true # feat/places: stays above stacking windows
 
 # Faster touchpad scrolling in document readers.
 [[window_rule]]
@@ -856,7 +859,6 @@ blur = false
 
 # [layout.tabs]
 # new_tab_position = "end"  # enum: end | after_active
-# scroll_switches_tabs = true  # bool
 # wrap_focus = true  # bool
 
 # [output."<connector>"]
