@@ -12,7 +12,7 @@ high_contrast = false
 [shell]
 font_family = ""
 time_format = "{:%b %-d  %-I:%M %p}"
-date_format = "%A, %x"
+date_format = "%A, %d/%m/%Y" # local: explicit d/m/y (was locale-dependent %x)
 corner_radius_scale = 1.0
 button_borders = true
 input_borders = true
@@ -43,7 +43,7 @@ clipboard_position = "center"
 
 [shell.launcher]
 layout = "full"
-app_grid = true
+app_grid = true # local: icon-grid app browsing for the mouse
 default_view = "all"
 search_position = "top"
 width = 760
@@ -141,7 +141,7 @@ font_scale = 1.0
 font_weight = 700 # local: bold panel text
 start = ["launcher", "workspaces"]
 center = ["taskbar"] # local: open apps dead-center, clock on the right
-end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "caffeine", "notifications", "clock", "control-center"] # local: caffeine = one-click idle inhibit; privacy first: capture indicators stay visible
+end = ["privacy", "tray", "network", "bluetooth", "volume", "battery", "media", "caffeine", "notifications", "clock", "control-center"] # local: media = click transport; caffeine = idle inhibit; privacy first: capture indicators stay visible
 
 # Per-monitor overrides are machine-local: add them via Noctalia GUI settings
 # (stored in state settings.toml) or uncomment an example below with your
@@ -193,7 +193,7 @@ show_label = false
 
 [widget.battery]
 display_mode = "glyph"
-show_label = false
+show_label = true # local: percentage next to glyph
 
 [widget.launcher]
 glyph = "search"
@@ -269,6 +269,18 @@ transition_duration = 400
 blurred_desktop = true
 blur_intensity = 0.5
 tint_intensity = 0.3
+
+# Glanceable clock on the lock screen (output-less = every/first monitor;
+# ephemeral surface, so no desktop-clutter concern).
+[lockscreen_widgets]
+enabled = true
+widget_order = ["clock_main"]
+
+[lockscreen_widgets.widget.clock_main]
+type = "clock"
+
+[lockscreen_widgets.widget.clock_main.settings]
+format = "{:%-I:%M %p}"
 
 [system.monitor]
 cpu_poll_seconds = 15.0
