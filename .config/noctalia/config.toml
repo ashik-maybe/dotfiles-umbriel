@@ -184,7 +184,7 @@ glyph = "search"
 
 [dock]
 enabled = true
-position = "left"
+position = "bottom"
 launcher_position = "end"
 launcher_icon = "grid-dots"
 auto_hide = false
@@ -196,7 +196,8 @@ magnification = false
 show_dots = true
 show_instance_count = false
 background_opacity = 0.9
-radius = 12
+radius = 16
+margin_edge = 8
 concave_edge_corners = false
 shadow = false
 pinned = ["firefox"]

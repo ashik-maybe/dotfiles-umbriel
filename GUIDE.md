@@ -140,8 +140,8 @@ Limitations (compositor has no such tokens): there is no pinch gesture and no to
 
 - Top bar, solid, capsule off, Inter font, clock centered, search + workspace pills left, tray/network/bluetooth/volume/battery/notifications/control center (owl) right.
 - Launcher: floating, centered, full layout with app grid.
-- Dock: left, smart auto-hide (visible when the workspace is empty), 48px icons, pinned `firefox`, `luciole`, `alacritty`, grid-dots launcher button at the end, running dots on.
-- Responsive per-monitor overrides (examples in config): `Virtual-1` (smaller bar/margins/font, dock bottom 40px, trimmed bar end widgets) and `eDP-1` (laptop-tuned bar).
+- Dock: bottom, floating (8px inset, 16px radius), smart auto-hide (visible when the workspace is empty), 48px icons, pinned `firefox`, grid-dots launcher button at the end, running dots on.
+- Per-monitor bar/dock overrides are machine-local (GUI settings / state), not in the tracked base config.
 
 ## Theming
 
