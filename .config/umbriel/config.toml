@@ -259,11 +259,11 @@ empty_above = false
 "XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
 "XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
-# Workspaces: named places on Mod+1-4 (overflow stays numeric: Mod+5-8, Mod+End=9)
-"Mod+1" = { action = "workspace-switch BROWSER --create", repeat = false }
-"Mod+2" = { action = "workspace-switch TERMINAL --create", repeat = false }
-"Mod+3" = { action = "workspace-switch FILES --create", repeat = false }
-"Mod+4" = { action = "workspace-switch AUX --create", repeat = false }
+# Workspaces: switch (Mod+1-8 here, Mod+End below)
+"Mod+1" = { action = "workspace-switch --index 1", repeat = false }
+"Mod+2" = { action = "workspace-switch --index 2", repeat = false }
+"Mod+3" = { action = "workspace-switch --index 3", repeat = false }
+"Mod+4" = { action = "workspace-switch --index 4", repeat = false }
 "Mod+5" = { action = "workspace-switch --index 5", repeat = false }
 "Mod+6" = { action = "workspace-switch --index 6", repeat = false }
 "Mod+7" = { action = "workspace-switch --index 7", repeat = false }
@@ -455,7 +455,7 @@ background_render = true
 
 [[window_rule]]
 match.app_id = "^firefox$"
-default_workspace = "BROWSER" # feat/places: Firefox home place
+default_workspace = 1 # Firefox home workspace
 windowed_fullscreen = true
 
 # Video fullscreen stays inside its window (parity with dotfiles-niri).
