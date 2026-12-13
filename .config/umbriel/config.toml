@@ -75,6 +75,11 @@ center_on_overview_select = true
 # New windows open on the pointer's side of the split.
 new_toward_cursor = true
 
+[layout.tabs]
+# New columns/master areas start as tab groups; middle-click a tab slot closes it.
+default_display = "tabbed"
+middle_click_closes = true
+
 [layout.stacking]
 drop_zones = true
 
