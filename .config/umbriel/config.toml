@@ -10,7 +10,7 @@ files = [
 ]
 
 [include.optional]
-files = ["noctalia.toml", "machines/local.toml"]
+files = ["machines/local.toml", "noctalia.toml"]
 
 [general]
 autostart = ["noctalia"]
