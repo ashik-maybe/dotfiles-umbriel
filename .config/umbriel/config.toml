@@ -27,6 +27,10 @@ honor_restored_maximize = true
 xwayland_native_resolution = true
 xwayland_xsettings = true
 
+# Lid close: lock and suspend (no output names hardcoded).
+[events]
+lid_close = "noctalia msg session lock-and-suspend"
+
 [appearance]
 prefer_no_csd = false
 border_width = 0 # local: separation by shadow, not outline
@@ -94,6 +98,7 @@ tap_and_drag = true
 drag_lock = "timeout" # local: drag ends shortly after lifting
 click_method = "clickfinger"
 scroll_method = "two_finger"
+disable_on_external_mouse = true # local: pad off while external mouse connected
 accel_profile = "flat" # local: 1:1 pointer, no acceleration
 sensitivity = 0.0
 scroll_factor = 1.0
