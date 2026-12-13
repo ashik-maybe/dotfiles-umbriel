@@ -210,7 +210,7 @@ empty_above = false
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Shift+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+R" = { action = "submap resize", repeat = false }
-"Mod+Return" = { action = "spawn gnome-terminal", repeat = false }
+"Mod+Return" = { action = "spawn ${TERMINAL:-gnome-terminal}", repeat = false }
 "Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 
@@ -400,12 +400,12 @@ effect = "squash"
 
 [[scratchpad]]
 name = "terminal"
-spawn_when_empty = "gnome-terminal"
+spawn_when_empty = "${TERMINAL:-gnome-terminal}" # agnostic: $TERMINAL wins (set in machines/local.toml), distro terminal fallback
 hide_when_empty = true
 
 [[scratchpad]]
 name = "monitor"
-spawn_when_empty = "gnome-terminal -- btop"
+spawn_when_empty = "case ${TERMINAL:-gnome-terminal} in *gnome-terminal*) ${TERMINAL:-gnome-terminal} -- btop;; *) ${TERMINAL:-gnome-terminal} -e btop;; esac" # agnostic exec flag
 hide_when_empty = true
 proportional_size = true
 
