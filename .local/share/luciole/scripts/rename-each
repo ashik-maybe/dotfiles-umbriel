@@ -1,0 +1,20 @@
+#!/bin/sh
+# Rename each selected file via a text prompt (zenity).
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select files first"; exit 0; }
+command -v zenity >/dev/null 2>&1 || { notify-send "Luciole" "zenity is not installed"; exit 0; }
+count=0
+for f in "$@"; do
+  dir=$(dirname -- "$f"); base=$(basename -- "$f")
+  new=$(zenity --entry --title="Rename" --text="$base" --entry-text="$base" 2>/dev/null) || continue
+  [ -z "$new" ] && continue
+  [ "$new" = "$base" ] && continue
+  case "$new" in
+    */*) notify-send -u critical "Luciole" "Skipped $base (names cannot contain /)"; continue ;;
+  esac
+  if [ -e "$dir/$new" ]; then
+    notify-send -u critical "Luciole" "Skipped $base (name exists)"
+    continue
+  fi
+  mv -- "$f" "$dir/$new" && count=$((count + 1))
+done
+notify-send "Luciole" "Renamed $count file(s)"

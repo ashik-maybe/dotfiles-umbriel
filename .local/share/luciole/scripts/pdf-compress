@@ -1,0 +1,19 @@
+#!/bin/sh
+# Compress selected PDFs into ./compressed/ with Ghostscript (/ebook).
+# Originals are left untouched.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select PDFs first"; exit 0; }
+command -v gs >/dev/null 2>&1 || { notify-send "Luciole" "ghostscript is not installed"; exit 0; }
+mkdir -p ./compressed
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.pdf) ;;
+    *) continue ;;
+  esac
+  gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.5 -dPDFSETTINGS=/ebook \
+     -dNOPAUSE -dQUIET -dBATCH -sOutputFile="./compressed/$(basename -- "$f")" -- "$f" \
+    && count=$((count + 1))
+done
+notify-send "Luciole" "Compressed $count PDF(s) into compressed/"
