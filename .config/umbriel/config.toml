@@ -29,8 +29,8 @@ xwayland_xsettings = true
 
 [appearance]
 prefer_no_csd = false
-border_width = 0
-corner_radius = 15
+border_width = 0 # local: separation by shadow, not outline
+corner_radius = 15 # local: GNOME window radius
 drag_opacity = 1.0
 
 [appearance.blur]
@@ -46,7 +46,7 @@ offset_x = 0
 offset_y = 3
 
 [appearance.title_bar]
-mode = "negotiated"
+mode = "negotiated" # follow app decoration preference (no duplicates)
 height = 40
 font = "sans 10"
 title_align = "center"
@@ -68,7 +68,7 @@ index = 2
 layout.mode = "scrolling"
 
 [layout]
-mode = "stacking"
+mode = "stacking" # local: desktop-like stacking (GNOME model)
 extent_presets = [0.333, 0.5, 0.667]
 gap = 8
 
@@ -92,10 +92,10 @@ tap = true
 natural_scroll = true
 disable_while_typing = true
 tap_and_drag = true
-drag_lock = "timeout"
+drag_lock = "timeout" # local: drag ends shortly after lifting
 click_method = "clickfinger"
 scroll_method = "two_finger"
-accel_profile = "flat"
+accel_profile = "flat" # local: 1:1 pointer, no acceleration
 sensitivity = 0.0
 scroll_factor = 1.0
 tap_button_map = "left_right_middle"
@@ -120,8 +120,8 @@ sensitivity = 0.0
 enabled = true
 
 [input.focus]
-follows_mouse = "off"
-hover_raises = false
+follows_mouse = "off" # local: click-to-focus, no hover focus steal
+hover_raises = false # local: raise on click/keyboard only
 hover_raise_delay_ms = 500
 refocus_raises = false
 follows_mouse_max_scroll = 0.5
