@@ -1,0 +1,22 @@
+#!/bin/sh
+# Convert selected slides (.ppt/.pps/.pptx/.ppsx/.odp) to PDF in ./pdf/.
+[ "$#" -eq 0 ] && { notify-send "Luciole" "Select slides first"; exit 0; }
+command -v soffice >/dev/null 2>&1 || { notify-send "Luciole" "Install libreoffice-core to convert slides"; exit 0; }
+mkdir -p ./pdf
+# Private profile so conversion works even while LibreOffice GUI is open.
+profile=$(mktemp -d)
+trap 'rm -rf "$profile"' EXIT INT TERM
+count=0
+for f in "$@"; do
+  [ -f "$f" ] || continue
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  case "$lower" in
+    *.ppt|*.pps|*.pptx|*.ppsx|*.odp) ;;
+    *) continue ;;
+  esac
+  if soffice --headless "-env:UserInstallation=file://$profile" \
+       --convert-to pdf --outdir ./pdf -- "$f" >/dev/null 2>&1; then
+    count=$((count + 1))
+  fi
+done
+notify-send "Luciole" "Converted $count slide deck(s) to pdf/"
