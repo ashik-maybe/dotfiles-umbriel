@@ -174,8 +174,8 @@ empty_above = false
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+R" = { action = "submap resize", repeat = false }
-"Mod+Return" = { action = "spawn alacritty", repeat = false }
-"Mod+E" = { action = "spawn luciole", repeat = false }
+"Mod+Return" = { action = "spawn gnome-terminal", repeat = false }
+"Mod+E" = { action = "spawn nautilus", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+grave" = { action = "scratchpad-toggle terminal", repeat = false }
 "Mod+Shift+grave" = { action = "scratchpad-toggle monitor", repeat = false }
@@ -315,7 +315,7 @@ physics = false
 
 [[scratchpad]]
 name = "terminal"
-spawn_when_empty = "alacritty"
+spawn_when_empty = "gnome-terminal"
 hide_when_empty = true
 
 [[scratchpad]]
@@ -343,6 +343,7 @@ default_position = { x = 16, y = 16, anchor = "bottom_right" }
 
 [[window_rule]]
 match.app_id = "^firefox$"
+default_workspace = 1
 windowed_fullscreen = true
 
 [[window_rule]]
