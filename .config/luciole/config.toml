@@ -1,16 +1,17 @@
 # Luciole preferences. Colors come from Noctalia's generated colors.toml.
 # Validate: luciole config validate ~/.config/luciole/config.toml
+# GUI state (settings.toml beside this file) wins over this file.
 
 schema_version = 1
 
 [browser]
 view_mode = "list"
 density = "comfortable" # local: larger touch targets
-time_format = "12h" # match shell 12-hour clocks
-date_format = "friendly" # human dates (Today, Yesterday…)
+time_format = "12h" # local: match shell 12-hour clocks
+date_format = "friendly" # local: human dates (Today, Yesterday…)
 show_sidebar = true
-show_recent = false # off: no Recent sidebar
-remember_recent = false # off: no recent-files history
+show_recent = false # local: no Recent sidebar entry
+remember_recent = false # local: no recent-files history
 show_drives = true
 show_hidden = false
 confirm_permanent_deletion = true
@@ -21,8 +22,8 @@ color_scheme = "auto"
 use_ssd = true
 background_opacity = 1.0
 corner_radius_scale = 1.0
-remember_folder_views = true # per-folder view/sort memory
-chooser_show_preview = true # preview in Open/Save dialogs
+remember_folder_views = true # local: per-folder view/sort memory
+chooser_show_preview = true # local: preview in Open/Save dialogs
 always_show_status_bar = true
 calculate_folder_sizes = false # local: no background tree walks (lean)
 thumbnail_policy = "local"
