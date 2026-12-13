@@ -1,6 +1,8 @@
 # Ultramarine Noctalia stack - GNOME-inspired UX, Noctalia palette.
 # GUI-managed overrides live in ~/.local/state/noctalia/settings.toml and win.
 # Validate: noctalia config validate
+# Local choices: top-bar taskbar is the only app strip (dock commented
+# out below), portable wallpaper (empty directory), system font.
 
 [accessibility]
 ui_scale = 1.0

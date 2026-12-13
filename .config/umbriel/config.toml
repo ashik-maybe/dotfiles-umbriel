@@ -1,6 +1,10 @@
 # Ultramarine Noctalia stack - Umbriel compositor.
 # GNOME-inspired UX (stacking + decorated windows), still unmistakably Noctalia.
 # Validate on the target with: umbriel config validate
+# Local choices vs packaged stock: click-to-focus, tiled edge resize,
+# touchpad tap/drag-lock timeout, 4-finger gesture remap, radius 15
+# borderless windows, Ultramarine-aligned keybinds, bottom-right
+# spread hot corner. Everything else is packaged stock.
 
 [include]
 files = [
