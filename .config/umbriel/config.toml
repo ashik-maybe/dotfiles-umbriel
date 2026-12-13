@@ -451,11 +451,10 @@ touchpad_scroll_factor = 2.0
 match.app_id = "^obs$"
 background_render = true
 
-# Firefox: workspace 1, fullscreen stays inside its window.
+# Firefox: fullscreen stays inside its window (opens on current workspace).
 
 [[window_rule]]
 match.app_id = "^firefox$"
-default_workspace = 1 # Firefox home workspace
 windowed_fullscreen = true
 
 # Video fullscreen stays inside its window (parity with dotfiles-niri).
