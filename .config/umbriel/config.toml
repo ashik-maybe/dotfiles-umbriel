@@ -350,11 +350,13 @@ hide_when_empty = true
 name = "monitor"
 spawn_when_empty = "gnome-terminal -- btop"
 hide_when_empty = true
+proportional_size = true
 
 [[scratchpad]]
 name = "files"
 spawn_when_empty = "luciole"
 hide_when_empty = true
+proportional_size = true
 sticky = true
 modal = false
 
