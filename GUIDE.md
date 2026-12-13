@@ -161,8 +161,8 @@ One source of truth: the Umbriel config.
 
 ## Design Tokens and Resources
 
-- **Tokens**: corner radius `12` (surfaces) / `8` (inset) / `0` (bar); spacing base `8` (`gap = 8`, bar padding/spacing aligned). Motion: `250 ms` / `easeout` default with spring curves for windows/workspaces/overview/border (`spring:1,900` / `1,800` / `1,1000`); window drag physics off. Elevation: windows shadowed (softness 4), shell bar/panels/dock flat (popup shadows off); type scale Inter 10 (title bars) / Inter 11 (UI); palette is Noctalia's built-in default.
-- **Hot corners**: top-left → overview (`overview-open`, 500 ms). Top-right → control center (`noctalia msg panel-toggle control-center`, 500 ms). Bottom corners disabled. Note: corners are inactive over fullscreen (`bubble`).
+- **Tokens**: corner radius `15` (surfaces) / `8` (inset) / `0` (bar); spacing base `8` (`gap = 8`, bar padding/spacing aligned). Motion: `250 ms` / `easeout` default with spring curves for windows/workspaces/overview/border (`spring:1,900` / `1,800` / `1,1000`); window drag physics off. Elevation: windows shadowed (softness 12, no border), shell bar/panels/dock flat (popup shadows off); type follows the system font (title bars `sans 10`); palette is Noctalia's built-in default — no colours are hardcoded in this repo.
+- **Hot corners**: top-left → overview (`overview-open`, 500 ms). Top-right → control center (`noctalia msg panel-toggle control-center`, 500 ms). Bottom corners disabled. Note: corners are inactive while the focused window on that output is fullscreen.
 - **Resize submap**: `Mod+R` enters resize mode. `H`/`J`/`K`/`L` or arrows resize by `±0.02` (fine, hold to repeat); `Shift+H`/`J`/`K`/`L` by `±0.1` (coarse). `Escape` or `Return` exits (resets submap).
 - **Idle timers**: lock after 600 s, screen off after 660 s (pinned in `[idle]`; lock-and-suspend is defined at 900 s but disabled).
 - **Background polling**: system monitor at 15 s CPU/memory/network, GPU group off, disk 30 s; calendar refresh 60 min; launcher currency-rate fetching off; plugin auto-update off.

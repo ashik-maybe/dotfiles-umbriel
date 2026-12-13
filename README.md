@@ -40,6 +40,20 @@ An Ultramarine Niri install reworked into a complete Noctalia desktop for Fedora
    in your system settings; the configs here follow the system font
    (`font_family = ""`, cursor theme `""`, size 32).
 
+## GNOME-ish, not GNOME
+
+Familiar by design: stacking windows with click-to-focus, decorated
+title bars, a flat top bar (32px, bold), Super-key overview and
+search, and an activities-style overview. Deliberately beyond
+GNOME: instant per-workspace layout switching (stacking ↔ scrolling
+↔ dwindle ↔ master), named scratchpads that spawn apps on demand,
+quarter-dropzones, a window spread overview, and Noctalia's panels,
+dock and widgets. Colours always come from Noctalia's palette —
+no GNOME hex values are hardcoded.
+
+If you clone outside `$HOME`, stow with an explicit target:
+`stow -t ~ .`
+
 ## Validate
 
 ```sh
