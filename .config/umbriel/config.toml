@@ -78,6 +78,10 @@ gap = 8
 center_focused = "on_overflow"
 center_on_overview_select = true
 
+[layout.dwindle]
+# New windows open on the pointer's side of the split.
+new_toward_cursor = true
+
 [layout.stacking]
 drop_zones = true
 
@@ -290,6 +294,8 @@ empty_above = false
 "Mod+MouseForward" = { action = "window-focus-next", repeat = false }
 "Mod+WheelUp" = { action = "workspace-previous", cooldown_ms = 150 }
 "Mod+WheelDown" = { action = "workspace-next", cooldown_ms = 150 }
+"Mod+Shift+WheelUp" = { action = "layout-scroll-left", cooldown_ms = 150 }
+"Mod+Shift+WheelDown" = { action = "layout-scroll-right", cooldown_ms = 150 }
 "Mod+Shift+T" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
 "Mod+Alt+1" = "workspace-set-layout stacking"
 "Mod+Alt+2" = "workspace-set-layout scrolling"
