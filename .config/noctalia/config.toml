@@ -126,14 +126,14 @@ order = ["default"]
 [bar.default]
 position = "top"
 thickness = 36 # local: 36px panel height (touchpad target comfort; was 32)
-capsule = true # feat/places: floating pill bar (stays visible: clock at a glance)
-radius = 18 # feat/places: half of 36px thickness = full pill ends (was 0 = boxy)
+capsule = false # feat/places: GNOME-style attached top bar (full-width, edge-flush)
+radius = 0
 concave_edge_corners = false
-margin_ends = 12
-margin_edge = 4 # feat/places: tighter top gap (more room for apps; was 8)
+margin_ends = 0
+margin_edge = 0
 padding = 8
 widget_spacing = 8
-background_opacity = 1.0 # feat/places: single solid pill bar (island groups abandoned)
+background_opacity = 1.0
 compositor_blur = false
 shadow = false
 font_family = ""
