@@ -35,7 +35,9 @@ EXACT = {
     "spawn noctalia msg screenshot-window": "Screenshot window",
     "spawn noctalia msg screenshot-fullscreen": "Screenshot screen",
     "spawn alacritty": "Open terminal",
+    "spawn gnome-terminal": "Open terminal",
     "spawn luciole": "Open files (Luciole)",
+    "spawn nautilus": "Open files",
     "spawn firefox": "Open browser",
     "overview-toggle": "Toggle overview",
     "overview-open": "Open overview",
@@ -59,6 +61,13 @@ EXACT = {
     "window-focus-down": "Focus window down",
     "window-focus-next": "Focus next window",
     "window-focus-previous": "Focus previous window",
+    "window-focus-or-output-left": "Focus window left (or left monitor)",
+    "window-focus-or-output-right": "Focus window right (or right monitor)",
+    "window-focus-or-workspace-up": "Focus window up / previous workspace",
+    "window-focus-or-workspace-down": "Focus window down / next workspace",
+    "window-toggle-pinned": "Pin / unpin window",
+    "layout-scroll-left": "Scroll layout left",
+    "layout-scroll-right": "Scroll layout right",
     "window-set-region left": "Snap window left",
     "window-set-region right": "Snap window right",
     "window-set-region top": "Snap window top",
@@ -101,6 +110,14 @@ def friendly(action: str) -> str:
         return f"Go to workspace {action.rsplit(' ', 1)[-1]}"
     if action.startswith("window-move-to-workspace --index "):
         return f"Move window to workspace {action.rsplit(' ', 1)[-1]}"
+    if action.startswith("scratchpad-toggle "):
+        return f"{action.rsplit(' ', 1)[-1].capitalize()} scratchpad"
+    if action.startswith("workspace-set-layout "):
+        parts = action.split()
+        if len(parts) > 2 and parts[1] == "toggle":
+            modes = " / ".join(part.capitalize() for part in parts[2:])
+            return f"Toggle workspace layout ({modes})"
+        return f"Workspace layout: {parts[-1].capitalize()}"
     if action.startswith("window-modify-"):
         parts = action.split()
         direction = parts[0].removeprefix("window-modify-").replace("-", " ")
