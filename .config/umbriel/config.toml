@@ -371,7 +371,7 @@ effect = "reveal"
 [animation.windows_out]
 style = "popin"
 scale = 0.96
-curve = "spring:1,900"
+curve = "spring:1,1200" # local: exit settles faster than enter
 
 [animation.workspaces]
 style = "slide"
