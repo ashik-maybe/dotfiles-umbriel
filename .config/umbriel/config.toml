@@ -390,6 +390,11 @@ match.app_id = "^firefox$"
 default_workspace = 1
 windowed_fullscreen = true
 
+# Video fullscreen stays inside its window (parity with dotfiles-niri).
+[[window_rule]]
+match.app_id = "^mpv$"
+windowed_fullscreen = true
+
 # Capture protection: secret managers never appear in screenshots/shares
 # (mirrors Ultramarine niri block-out-from for the same apps).
 [[window_rule]]
