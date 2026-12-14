@@ -161,7 +161,7 @@ max_speed = 1500.0
 [input.cursor]
 theme = ""
 size = 32
-follows_focus = true
+follows_focus = false # local: pointer stays put (was warping on every focus change, e.g. taskbar scroll)
 warp_on_open = false
 hardware_cursor = true
 hide_when_typing = true # local: cursor hides while typing (matches niri)
