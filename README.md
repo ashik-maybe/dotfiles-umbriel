@@ -6,7 +6,7 @@
 [![Luciole](https://img.shields.io/badge/Luciole-1.1.0-informational)](https://docs.noctalia.dev/luciole/)
 
 Dotfiles for an Umbriel + Noctalia desktop (with the Luciole file
-manager) on Fedora Workstation, deployed with GNU Stow. Scrolling-
+manager) on Fedora Workstation, deployed with GNU Stow. Stacking-
 first, mouse-first, and lean: the tracked files are the whole setup,
 with no hardcoded colours, outputs, or device specifics.
 
@@ -49,6 +49,8 @@ the `slides-to-pdf` Luciole script needs `libreoffice-core`.
 | `.config/umbriel/config.toml` | Compositor: layouts, keybinds, input, appearance |
 | `.config/noctalia/config.toml` | Shell: bar, launcher, taskbar, theme, wallpaper |
 | `.config/noctalia/hooks/battery-threshold.sh` | Battery-low warning hook (`[hooks]`) |
+| `.config/umbriel/scripts/adaptive-scale.py` | Login-time DPI-based display scaling (autostart) |
+| `.config/noctalia/scripts/keybinds.py` | Generates the `/help` keybind list from the live config |
 | `.config/luciole/config.toml` | File manager preferences |
 | `.local/share/luciole/scripts/` | Right-click context scripts for Luciole |
 
@@ -59,6 +61,15 @@ Notes:
 - Per-machine output/input values belong in
   `.config/umbriel/machines/local.toml` (gitignored; see the
   `.example` beside it), never in the tracked base config.
+- Display scaling is adaptive at login: `adaptive-scale.py` reads
+  each output's DPI (`umbriel outputs --json`) and applies a
+  GNOME-style scale bucket at runtime. Opt out with
+  `UMBRIEL_NO_ADAPTIVE=1`; re-run it after config-changing reloads
+  or monitor hotplug (`python3 -B ~/.config/umbriel/scripts/adaptive-scale.py`).
+- Terminals are picked automatically everywhere they are spawned
+  (scratchpads, `Mod+Return`): `$TERMINAL` wins, otherwise the
+  fastest installed of foot, alacritty, kitty, gnome-terminal,
+  ghostty — nothing to configure per machine.
 - GUI settings override these files (`settings.toml` in state dirs
   for Noctalia, beside the config for Luciole). Put durable settings
   in the tracked files.
@@ -80,11 +91,13 @@ bar and a wallpaper — nothing else is required.
   left-click focuses or launches, middle-click closes. The focused
   window carries the colored outline.
 - **Workspaces:** click a numbered pill at the top-left of the bar,
-  press `Mod+1`–`9`, scroll on the bar, or swipe three fingers.
+  press `Mod+1`–`9`, scroll on an empty stretch of bar, or swipe
+  three fingers.
 - **Scratchpads:** the icons at the far left toggle terminal, files,
   and monitor pockets; the camera icon takes a screenshot. Press
   `F4` for files (Luciole), `Mod+Shift+/` for the searchable
-  keybind list generated from your live config.
+  keybind list generated from your live config. The launcher also
+  understands `/term`, `/files`, `/shot`, `/lock`, and `/ssh`.
 
 ### Arranging windows
 
