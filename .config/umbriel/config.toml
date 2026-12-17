@@ -160,7 +160,7 @@ max_speed = 1500.0
 
 [input.cursor]
 theme = ""
-size = 32
+size = 24 # logical px; compositor output scale handles HiDPI sizing
 follows_focus = false # local: pointer stays put (was warping on every focus change, e.g. taskbar scroll)
 warp_on_open = false
 hardware_cursor = true
@@ -171,7 +171,7 @@ hide_on_touch = true
 # === Overview, hot corners, workspaces ===
 
 [environment]
-XCURSOR_SIZE = "32"
+XCURSOR_SIZE = "24"
 ELECTRON_OZONE_PLATFORM_HINT = "auto"
 
 [overview]
@@ -421,6 +421,7 @@ effect = "squash"
 name = "terminal"
 spawn_when_empty = "for t in \"${TERMINAL:-}\" foot alacritty kitty gnome-terminal ghostty; do [ -n \"$t\" ] && command -v \"$t\" >/dev/null 2>&1 && exec \"$t\"; done" # agnostic: $TERMINAL first, then fastest-available cascade
 hide_when_empty = true
+proportional_size = true
 
 [[scratchpad]]
 name = "monitor"
