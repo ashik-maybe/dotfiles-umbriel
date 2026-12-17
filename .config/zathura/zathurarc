@@ -15,7 +15,7 @@ set window-title-basename true
 set statusbar-basename true
 set statusbar-home-tilde true
 set guioptions s
-set font "JetBrainsMono Nerd Font Mono 11"
+set font "JetBrainsMono Nerd Font Mono 12"
 
 # ---------------------------------------------------------------------------
 # Beginner-friendly shortcuts (added on top of the vim-style defaults)
