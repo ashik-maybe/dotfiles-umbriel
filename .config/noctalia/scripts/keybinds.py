@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate launcher (/help) lines from the live Umbriel keybinds.
+"""Generate grouped keybind help lines from the live Umbriel config.
 
-Reads ~/.config/umbriel/config.toml, maps known actions to friendly
-descriptions, and prints "<chord>\t<description>" lines for Noctalia's
-dmenu provider. Unknown actions fall back to their raw string.
+Reads ~/.config/umbriel/config.toml and prints one ``<chords>\t<description>``
+line per unique action for Noctalia's ``/help`` launcher provider. Identical
+actions bound to multiple chords are merged into one entry.
 """
 
 import pathlib
@@ -11,199 +11,217 @@ import tomllib
 
 CONFIG = pathlib.Path.home() / ".config" / "umbriel" / "config.toml"
 
-# Exact action -> friendly description (checked before patterns).
+CATEGORY_ORDER = [
+    "Apps",
+    "Shell",
+    "Focus",
+    "Move",
+    "Workspaces",
+    "Monitors",
+    "Size",
+    "Window",
+    "Media",
+    "Screenshots",
+    "Session",
+]
+
+KEY_ALIASES = {
+    "Semicolon": ";",
+    "Comma": ",",
+    "Period": ".",
+    "Slash": "/",
+    "Backslash": "\\",
+    "BracketLeft": "[",
+    "BracketRight": "]",
+    "Minus": "-",
+    "Equal": "=",
+    "Page_Up": "PgUp",
+    "Page_Down": "PgDn",
+    "Escape": "Esc",
+    "grave": "`",
+    "WheelUp": "Wheel↑",
+    "WheelDown": "Wheel↓",
+    "WheelLeft": "Wheel←",
+    "WheelRight": "Wheel→",
+}
+
+XF86_HUMAN = {
+    "XF86AudioRaiseVolume": "Volume↑",
+    "XF86AudioLowerVolume": "Volume↓",
+    "XF86AudioMute": "Mute",
+    "XF86AudioMicMute": "Mic mute",
+    "XF86AudioPlay": "Play/Pause",
+    "XF86AudioNext": "Next track",
+    "XF86AudioPrev": "Previous track",
+    "XF86AudioStop": "Stop",
+    "XF86MonBrightnessUp": "Brightness↑",
+    "XF86MonBrightnessDown": "Brightness↓",
+}
+
+# action -> (category, friendly description)
 EXACT = {
-    # Panels & launcher
-    "spawn noctalia msg panel-toggle launcher": "Open app launcher",
-    "spawn noctalia msg panel-toggle launcher /help": "Keybind help (searchable)",
-    "spawn noctalia msg panel-toggle control-center": "Control Center",
-    "spawn noctalia msg settings-toggle": "Toggle Noctalia settings",
-    "spawn noctalia msg panel-toggle clipboard": "Clipboard history",
-    "spawn noctalia msg panel-toggle session": "Session menu",
-    "spawn noctalia msg dock-toggle": "Toggle dock",
-    "spawn noctalia msg window-switcher hold": "Switch windows",
-    "spawn noctalia msg window-switcher hold reverse": "Switch windows (reverse)",
-    "spawn pkill orca || exec orca": "Toggle screen reader (Orca)",
-    # Session & screenshots
-    "spawn noctalia msg session lock": "Lock screen",
-    "spawn noctalia msg screenshot-region": "Screenshot region",
-    "spawn noctalia msg screenshot-window": "Screenshot window",
-    "spawn noctalia msg screenshot-fullscreen": "Screenshot screen",
-    # Media, volume & brightness
-    "spawn noctalia msg volume-down": "Volume down",
-    "spawn noctalia msg volume-mute": "Mute audio",
-    "spawn noctalia msg volume-up": "Volume up",
-    "spawn noctalia msg mic-mute": "Mute microphone",
-    "spawn noctalia msg media next": "Next track",
-    "spawn noctalia msg media previous": "Previous track",
-    "spawn noctalia msg media stop": "Stop media",
-    "spawn noctalia msg media toggle": "Play/pause media",
-    "spawn noctalia msg brightness-down": "Brightness down",
-    "spawn noctalia msg brightness-up": "Brightness up",
     # Apps
-    "spawn alacritty": "Open terminal",
-    "spawn firefox": "Open browser",
-    "spawn gnome-terminal": "Open terminal",
-    "spawn luciole": "Open files (Luciole)",
-    # Overview, cheatsheet & submaps
-    "cheatsheet-toggle": "Toggle keybind cheatsheet (raw list)",
-    "overview-open": "Open overview",
-    "overview-toggle": "Toggle overview",
-    "overview-toggle spread": "Toggle window spread",
-    "submap reset": "Exit resize mode",
-    "submap resize": "Enter resize mode (HJKL/arrows, Esc exits)",
-    # System
-    "keyboard-layout-next": "Next keyboard layout",
-    "session-quit": "Quit session",
-    "shortcuts-inhibit-toggle": "Toggle shortcut passthrough (VM/games)",
-    "dpms-off": "Power off monitors",
-    # Windows: focus & cycle
-    "column-focus-first": "Focus first column",
-    "column-focus-last": "Focus last column",
-    "column-toggle-tabbed": "Toggle tabbed column",
-    "layout-scroll-left": "Scroll layout left",
-    "layout-scroll-right": "Scroll layout right",
-    "window-focus-down": "Focus window down",
-    "window-focus-last": "Toggle recent windows",
-    "window-focus-left": "Focus window left",
-    "window-focus-next": "Focus next window",
-    "window-focus-or-output-left": "Focus window left (or left monitor)",
-    "window-focus-or-output-right": "Focus window right (or right monitor)",
-    "window-focus-or-workspace-down": "Focus window down / next workspace",
-    "window-focus-or-workspace-up": "Focus window up / previous workspace",
-    "window-focus-previous": "Focus previous window",
-    "window-focus-right": "Focus window right",
-    "window-focus-switch-floating": "Switch focus between floating and tiled",
-    "window-focus-up": "Focus window up",
-    "zoom-in": "Zoom in (magnify at pointer)",
-    "zoom-out": "Zoom out (magnify at pointer)",
-    "zoom-reset": "Reset zoom (magnify at pointer)",
-    # Windows: state, sizing & snap regions
-    "column-center": "Center column",
-    "column-move-left": "Move column left",
-    "column-move-right": "Move column right",
-    "column-move-to-first": "Move column to first",
-    "column-move-to-last": "Move column to last",
-    "column-move-to-output-left": "Move column to left monitor",
-    "column-move-to-output-right": "Move column to right monitor",
-    "column-move-to-output-up": "Move column to monitor above",
-    "column-move-to-output-down": "Move column to monitor below",
-    "column-move-to-workspace-next": "Move column to next workspace",
-    "column-move-to-workspace-previous": "Move column to previous workspace",
-    "window-consume-from-right": "Pull next window into this column",
-    "window-consume-or-expel-left": "Merge into / split from left column",
-    "window-consume-or-expel-right": "Merge into / split from right column",
-    "window-clear-region": "Restore window size/position",
-    "window-close": "Close window",
-    "window-cycle-primary-extent": "Cycle column width presets",
-    "window-cycle-primary-extent-back": "Cycle column width presets (reverse)",
-    "window-cycle-secondary-extent": "Cycle window height presets",
-    "window-minimize": "Minimize window",
-    "window-move-down": "Move window down in column",
-    "window-move-up": "Move window up in column",
-    "window-restore-minimized": "Restore minimized window",
-    "window-set-secondary-extent 1.0": "Reset window height",
-    "window-set-region bottom": "Snap window bottom",
-    "window-set-region bottom_left": "Snap window bottom-left",
-    "window-set-region bottom_right": "Snap window bottom-right",
-    "window-set-region left": "Snap window left",
-    "window-set-region right": "Snap window right",
-    "window-set-region top": "Snap window top",
-    "window-set-region top_left": "Snap window top-left",
-    "window-set-region top_right": "Snap window top-right",
-    "window-toggle-floating": "Toggle floating",
-    "window-toggle-fullscreen": "Toggle fullscreen",
-    "window-toggle-maximize": "Maximize / restore column",
-    "window-toggle-maximize-to-edges": "Maximize to edges",
-    "window-toggle-pinned": "Pin / unpin window",
-    # Monitors & workspaces
-    "output-focus-left": "Focus monitor left",
-    "output-focus-right": "Focus monitor right",
-    "output-focus-up": "Focus monitor above",
-    "output-focus-down": "Focus monitor below",
-    "window-move-to-output-left": "Move window to left monitor",
-    "window-move-to-output-right": "Move window to right monitor",
-    "window-move-to-workspace-next": "Move window to next workspace",
-    "window-move-to-workspace-previous": "Move window to previous workspace",
-    "workspace-move-up": "Move workspace up",
-    "workspace-move-down": "Move workspace down",
-    "workspace-next": "Next workspace",
-    "workspace-previous": "Previous workspace",
-    "workspace-toggle-show-desktop": "Show desktop / restore windows",
+    "spawn alacritty": ("Apps", "Open terminal (Alacritty)"),
+    "spawn firefox": ("Apps", "Open browser (Firefox)"),
+    "spawn luciole": ("Apps", "Open files (Luciole)"),
+    # Shell / Noctalia panels
+    "spawn noctalia msg panel-toggle launcher": ("Shell", "Open app launcher"),
+    "spawn noctalia msg panel-toggle launcher /help": ("Shell", "Keybind help"),
+    "spawn noctalia msg panel-toggle control-center": ("Shell", "Open Control Center"),
+    "spawn noctalia msg settings-toggle": ("Shell", "Toggle Noctalia settings"),
+    "spawn noctalia msg panel-toggle clipboard": ("Shell", "Clipboard history"),
+    # Focus
+    "window-focus-left": ("Focus", "Focus left"),
+    "window-focus-right": ("Focus", "Focus right"),
+    "window-focus-up": ("Focus", "Focus up"),
+    "window-focus-down": ("Focus", "Focus down"),
+    "window-focus-next": ("Focus", "Focus next window"),
+    "window-focus-previous": ("Focus", "Focus previous window"),
+    "window-focus-switch-floating": ("Focus", "Switch floating / tiled focus"),
+    "column-focus-first": ("Focus", "Focus first column"),
+    "column-focus-last": ("Focus", "Focus last column"),
+    "column-toggle-tabbed": ("Focus", "Toggle tabbed column"),
+    "overview-toggle": ("Focus", "Toggle overview"),
+    # Move
+    "column-center": ("Move", "Center column"),
+    "column-move-left": ("Move", "Move column left"),
+    "column-move-right": ("Move", "Move column right"),
+    "column-move-to-first": ("Move", "Move column to first"),
+    "column-move-to-last": ("Move", "Move column to last"),
+    "column-move-to-workspace-previous": ("Move", "Move column to previous workspace"),
+    "column-move-to-workspace-next": ("Move", "Move column to next workspace"),
+    "window-move-up": ("Move", "Move window up in column"),
+    "window-move-down": ("Move", "Move window down in column"),
+    "window-consume-from-right": ("Move", "Pull next window into column"),
+    "window-consume-or-expel-left": ("Move", "Merge / split left column"),
+    "window-consume-or-expel-right": ("Move", "Merge / split right column"),
+    "window-toggle-floating": ("Move", "Toggle floating"),
+    # Workspaces
+    "workspace-previous": ("Workspaces", "Previous workspace"),
+    "workspace-next": ("Workspaces", "Next workspace"),
+    "workspace-move-up": ("Workspaces", "Move workspace up"),
+    "workspace-move-down": ("Workspaces", "Move workspace down"),
+    # Monitors
+    "output-focus-left": ("Monitors", "Focus left monitor"),
+    "output-focus-right": ("Monitors", "Focus right monitor"),
+    "output-focus-up": ("Monitors", "Focus monitor above"),
+    "output-focus-down": ("Monitors", "Focus monitor below"),
+    "column-move-to-output-left": ("Monitors", "Move column to left monitor"),
+    "column-move-to-output-right": ("Monitors", "Move column to right monitor"),
+    "column-move-to-output-up": ("Monitors", "Move column to monitor above"),
+    "column-move-to-output-down": ("Monitors", "Move column to monitor below"),
+    # Size
+    "window-cycle-primary-extent": ("Size", "Cycle column width presets"),
+    "window-cycle-primary-extent-back": (
+        "Size",
+        "Cycle column width presets (reverse)",
+    ),
+    "window-cycle-secondary-extent": ("Size", "Cycle window height presets"),
+    "window-set-primary-extent 1.0": ("Size", "Expand column to available width"),
+    "window-set-secondary-extent 1.0": ("Size", "Reset window height"),
+    "window-modify-primary-extent -0.1": ("Size", "Make column narrower"),
+    "window-modify-primary-extent +0.1": ("Size", "Make column wider"),
+    "window-modify-secondary-extent -0.1": ("Size", "Make window shorter"),
+    "window-modify-secondary-extent +0.1": ("Size", "Make window taller"),
+    "window-toggle-maximize": ("Size", "Maximize column"),
+    "window-toggle-maximize-to-edges": ("Size", "Maximize to edges"),
+    "window-toggle-fullscreen": ("Size", "Toggle fullscreen"),
+    "window-toggle-pinned": ("Size", "Pin / unpin window"),
+    # Window
+    "window-close": ("Window", "Close window"),
+    "window-minimize": ("Window", "Minimize window"),
+    "window-restore-minimized": ("Window", "Restore minimized window"),
+    # Media / audio / brightness
+    "spawn noctalia msg volume-up": ("Media", "Volume up"),
+    "spawn noctalia msg volume-down": ("Media", "Volume down"),
+    "spawn noctalia msg volume-mute": ("Media", "Mute audio"),
+    "spawn noctalia msg mic-mute": ("Media", "Mute microphone"),
+    "spawn noctalia msg media toggle": ("Media", "Play / pause"),
+    "spawn noctalia msg media stop": ("Media", "Stop media"),
+    "spawn noctalia msg media next": ("Media", "Next track"),
+    "spawn noctalia msg media previous": ("Media", "Previous track"),
+    "spawn noctalia msg brightness-up": ("Media", "Brightness up"),
+    "spawn noctalia msg brightness-down": ("Media", "Brightness down"),
+    # Screenshots
+    "spawn noctalia msg screenshot-region": ("Screenshots", "Screenshot region"),
+    "spawn noctalia msg screenshot-window": ("Screenshots", "Screenshot window"),
+    "spawn noctalia msg screenshot-fullscreen": ("Screenshots", "Screenshot screen"),
+    # Session / system
+    "spawn noctalia msg session lock": ("Session", "Lock screen"),
+    "spawn noctalia msg panel-toggle session": ("Session", "Session menu"),
+    "spawn pkill orca || exec orca": ("Session", "Toggle screen reader (Orca)"),
+    "shortcuts-inhibit-toggle": ("Session", "Toggle shortcut passthrough"),
+    "dpms-off": ("Session", "Power off monitors"),
+    "keyboard-layout-next": ("Session", "Next keyboard layout"),
+    "session-quit": ("Session", "Quit session"),
+    "cheatsheet-open": ("Session", "Open keybind cheatsheet"),
+    "cheatsheet-toggle": ("Session", "Toggle keybind cheatsheet"),
+    "overview-open": ("Focus", "Open overview"),
 }
-
-XF86 = {
-    "XF86AudioRaiseVolume": "Volume up key",
-    "XF86AudioLowerVolume": "Volume down key",
-    "XF86AudioMute": "Mute key",
-    "XF86AudioMicMute": "Microphone mute key",
-    "XF86AudioPlay": "Play/pause key",
-    "XF86AudioNext": "Next track key",
-    "XF86AudioPrev": "Previous track key",
-    "XF86AudioStop": "Stop key",
-    "XF86MonBrightnessUp": "Brightness up key",
-    "XF86MonBrightnessDown": "Brightness down key",
-}
-
-
-def friendly(action: str) -> str:
-    if action in EXACT:
-        return EXACT[action]
-    if action.startswith("spawn noctalia msg panel-toggle control-center"):
-        rest = action.rsplit(" ", 1)[-1]
-        if rest != "control-center":
-            return f"{rest.capitalize()} panel"
-        return "Control Center"
-    if action.startswith("workspace-switch --index "):
-        return f"Go to workspace {action.rsplit(' ', 1)[-1]}"
-    if action.startswith("column-move-to-workspace --index "):
-        return f"Move column to workspace {action.rsplit(' ', 1)[-1]}"
-    if action.startswith("window-move-to-workspace --index "):
-        return f"Move window to workspace {action.rsplit(' ', 1)[-1]}"
-    if action.startswith("window-modify-primary-extent "):
-        delta = action.rsplit(" ", 1)[-1]
-        return "Make column wider" if delta.startswith("+") else "Make column narrower"
-    if action.startswith("window-modify-secondary-extent "):
-        delta = action.rsplit(" ", 1)[-1]
-        return "Make window taller" if delta.startswith("+") else "Make window shorter"
-    if action.startswith("window-set-primary-extent "):
-        return "Expand column to available width"
-    if action.startswith("scratchpad-toggle "):
-        return f"{action.rsplit(' ', 1)[-1].capitalize()} scratchpad"
-    if action.startswith("workspace-set-layout "):
-        parts = action.split()
-        if len(parts) > 2 and parts[1] == "toggle":
-            modes = " / ".join(part.capitalize() for part in parts[2:])
-            return f"Toggle workspace layout ({modes})"
-        return f"Workspace layout: {parts[-1].capitalize()}"
-    if action.startswith("window-modify-"):
-        parts = action.split()
-        direction = parts[0].removeprefix("window-modify-").replace("-", " ")
-        amount = "coarse" if parts[-1] in ("-0.1", "+0.1", "0.1") else "fine"
-        return f"Resize window {direction} ({amount})"
-    if action.startswith("spawn "):
-        return "Open " + action.removeprefix("spawn ").strip()
-    return action
 
 
 def human_chord(chord: str) -> str:
     if chord.startswith("submap[resize],"):
-        return "Resize mode: " + chord.removeprefix("submap[resize],")
-    if chord in XF86:
-        return XF86[chord]
-    human = chord.replace("Mod", "Super")
-    human = human.replace("MouseMiddle", "Middle click")
-    human = human.replace("MouseBack", "Back button")
-    human = human.replace("MouseForward", "Forward button")
-    return human
+        return "Resize: " + chord.removeprefix("submap[resize],")
+    parts = chord.split("+")
+    out = []
+    for part in parts:
+        if part == "Mod":
+            out.append("Super")
+        elif part in XF86_HUMAN:
+            out.append(XF86_HUMAN[part])
+        else:
+            for name, short in KEY_ALIASES.items():
+                if part == name:
+                    part = short
+                    break
+            out.append(part)
+    return "+".join(out)
+
+
+def friendly(action: str) -> tuple[str, str]:
+    if action in EXACT:
+        return EXACT[action]
+    if action.startswith("workspace-switch --index "):
+        return "Workspaces", f"Go to workspace {action.rsplit(' ', 1)[-1]}"
+    if action.startswith("column-move-to-workspace --index "):
+        return "Workspaces", f"Move column to workspace {action.rsplit(' ', 1)[-1]}"
+    if action.startswith("window-move-to-workspace --index "):
+        return "Workspaces", f"Move window to workspace {action.rsplit(' ', 1)[-1]}"
+    if action.startswith("scratchpad-toggle "):
+        return "Shell", f"{action.rsplit(' ', 1)[-1].capitalize()} scratchpad"
+    if action.startswith("workspace-set-layout "):
+        return "Workspaces", "Change workspace layout"
+    if action.startswith("window-modify-"):
+        return "Size", action.replace("-", " ")
+    if action.startswith("spawn "):
+        return "Apps", "Open " + action.removeprefix("spawn ").strip()
+    return "Window", action
 
 
 def main() -> None:
     data = tomllib.loads(CONFIG.read_text())
     binds = data.get("keybinds", {})
+    by_action: dict[str, list[str]] = {}
     for chord, value in binds.items():
         action = value["action"] if isinstance(value, dict) else value
-        print(f"{human_chord(chord)}\t{friendly(action)}")
+        by_action.setdefault(action, []).append(chord)
+
+    rows: dict[str, list[str]] = {c: [] for c in CATEGORY_ORDER}
+    for action, chords in by_action.items():
+        category, desc = friendly(action)
+        title = " / ".join(dict.fromkeys(human_chord(c) for c in chords))
+        rows.setdefault(category, []).append(f"{title}\t{category} · {desc}")
+
+    for category in CATEGORY_ORDER:
+        for line in sorted(
+            rows.get(category, []), key=lambda s: s.split("\t", 1)[1].lower()
+        ):
+            print(line)
+    for category, lines in rows.items():
+        if category not in CATEGORY_ORDER:
+            for line in lines:
+                print(line)
 
 
 if __name__ == "__main__":
