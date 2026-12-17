@@ -121,7 +121,7 @@ drag_lock = "timeout" # local: drag ends shortly after lifting
 click_method = "clickfinger"
 scroll_method = "two_finger"
 disable_on_external_mouse = false # local: pad stays active alongside an external mouse
-accel_profile = "flat" # local: 1:1 pointer, no acceleration
+accel_profile = "adaptive" # local: natural touchpad acceleration (libinput default)
 sensitivity = 0.0
 scroll_factor = 1.0
 tap_button_map = "left_right_middle"
@@ -139,7 +139,7 @@ left = "none"
 right = "none"
 
 [input.mouse]
-accel_profile = "adaptive"
+accel_profile = "flat" # local: 1:1 mouse movement, no pointer acceleration
 sensitivity = 0.0
 
 [input.touch]
