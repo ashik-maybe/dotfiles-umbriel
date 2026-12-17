@@ -232,25 +232,33 @@ show_label = true # local: percentage next to glyph
 type = "custom_button"
 glyph = "terminal"
 tooltip = "Terminal scratchpad"
-command = "umbriel msg scratchpad-toggle terminal"
+
+[widget.pad-terminal.actions]
+left = "exec umbriel msg scratchpad-toggle terminal"
 
 [widget.pad-files]
 type = "custom_button"
 glyph = "folder"
 tooltip = "Files scratchpad"
-command = "umbriel msg scratchpad-toggle files"
+
+[widget.pad-files.actions]
+left = "exec umbriel msg scratchpad-toggle files"
 
 [widget.pad-monitor]
 type = "custom_button"
 glyph = "activity"
 tooltip = "Monitor scratchpad"
-command = "umbriel msg scratchpad-toggle monitor"
+
+[widget.pad-monitor.actions]
+left = "exec umbriel msg scratchpad-toggle monitor"
 
 [widget.shot]
 type = "custom_button"
 glyph = "camera"
 tooltip = "Screenshot region"
-command = "noctalia msg screenshot-region"
+
+[widget.shot.actions]
+left = "screenshot-region"
 
 [widget.launcher]
 glyph = "search"
