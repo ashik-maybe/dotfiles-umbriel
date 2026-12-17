@@ -12,3 +12,7 @@ output_path = "$XDG_CONFIG_HOME/lazygit/config.yml"
 [theme.templates.user.sioyek]
 input_path  = "templates/sioyek.config"
 output_path = "$XDG_CONFIG_HOME/sioyek/themes/noctalia.config"
+
+[theme.templates.user.mpv]
+input_path  = "templates/mpv.conf"
+output_path = "$XDG_CONFIG_HOME/mpv/noctalia.conf"
