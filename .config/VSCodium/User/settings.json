@@ -1,0 +1,157 @@
+// VSCodium — user settings.
+{
+  // 🚀 Performance and privacy
+  "window.titleBarStyle": "custom",
+  "window.restoreWindows": "folders",
+  "workbench.list.smoothScrolling": false,
+  "search.followSymlinks": false,
+  "search.smartCase": true,
+  "telemetry.telemetryLevel": "off",
+  "update.mode": "manual",
+  // 🎨 Theme
+  "window.autoDetectColorScheme": false,
+  "workbench.colorTheme": "NoctaliaTheme",
+  "editor.fontFamily": "'JetBrainsMono Nerd Font Mono', monospace",
+  "workbench.startupEditor": "none",
+  "workbench.sideBar.location": "left",
+  "workbench.activityBar.location": "top",
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "breadcrumbs.enabled": true,
+  "workbench.editor.enablePreview": true,
+  "workbench.editor.enablePreviewFromQuickOpen": true,
+  // ✍️ Editor
+  "editor.fontSize": 16,
+  "editor.lineHeight": 24,
+  "editor.fontLigatures": true,
+  "editor.cursorStyle": "line",
+  "editor.cursorBlinking": "blink",
+  "editor.renderWhitespace": "selection",
+  "editor.lineNumbers": "on",
+  "editor.minimap.enabled": false,
+  // 📏 Structure and scrolling
+  "editor.stickyScroll.enabled": true,
+  "editor.guides.indentation": true,
+  "editor.guides.bracketPairs": true,
+  "editor.guides.highlightActiveBracketPair": true,
+  "editor.bracketPairColorization.enabled": true,
+  "editor.occurrencesHighlight": "singleFile",
+  "editor.rulers": [
+    80,
+    120
+  ],
+  "editor.wordWrap": "on",
+  "editor.scrollBeyondLastLine": false,
+  "editor.mouseWheelZoom": false,
+  "editor.multiCursorModifier": "ctrlCmd",
+  // 💾 Save and formatting
+  "editor.autoIndent": "advanced",
+  "editor.autoClosingBrackets": "always",
+  "editor.autoClosingQuotes": "always",
+  "editor.autoSurround": "languageDefined",
+  "editor.linkedEditing": true,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": false,
+  "editor.formatOnType": false,
+  "editor.codeActionsOnSave": {
+    "source.organizeImports": "explicit",
+    "source.fixAll": "explicit"
+  },
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.eol": "\n",
+  "files.autoSave": "onFocusChange",
+  "files.autoSaveDelay": 1000,
+  // 🧠 IntelliSense and LSP
+  "python.defaultInterpreterPath": "python",
+  "python.venvFolders": [
+    "envs",
+    ".venv",
+    "venv"
+  ],
+  "python.venvPath": "${workspaceFolder}/.venv",
+  // Autocomplete and suggestions
+  "editor.quickSuggestions": {
+    "other": "on",
+    "comments": "on",
+    "strings": "on"
+  },
+  "editor.suggestSelection": "first",
+  "editor.suggest.preview": true,
+  "editor.suggest.showDeprecated": false,
+  "editor.suggest.shareSuggestSelections": true,
+  "editor.acceptSuggestionOnEnter": "on",
+  "editor.acceptSuggestionOnCommitCharacter": true,
+  "editor.tabCompletion": "on",
+  // Hover and inlay hints
+  "editor.hover.delay": 300,
+  "editor.hover.enabled": "on",
+  "editor.parameterHints.enabled": true,
+  "editor.inlayHints.enabled": "on",
+  // 📂 Explorer and search
+  "explorer.compactFolders": false,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/bower_components": true,
+    "**/dist": true,
+    "**/build": true,
+    "**/coverage": true,
+    "**/__pycache__": true,
+    "**/.venv": true,
+    "**/venv": true,
+    "**/target": true,
+    "**/vendor": true
+  },
+  // 🔀 Git
+  "git.decorations.enabled": true,
+  "git.autofetch": true,
+  "git.autorefresh": true,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false,
+  // 💻 Terminal
+  "terminal.integrated.fontFamily": "'JetBrainsMono Nerd Font Mono', monospace",
+  "terminal.integrated.fontSize": 14,
+  "terminal.integrated.cursorBlinking": true,
+  "terminal.integrated.scrollback": 20000,
+  "terminal.integrated.cwd": "${workspaceFolder}",
+  // 🧩 Extensions
+  "extensions.autoUpdate": "off",
+  "extensions.ignoreRecommendations": true,
+  // 🗄️ File exclusions
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/.git": true,
+    "**/build": true,
+    "**/dist": true,
+    "**/node_modules": true,
+    "**/__pycache__": true,
+    "**/.venv": true,
+    "**/venv": true,
+    "**/target": true,
+    "**/vendor": true
+  },
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/build/**": true,
+    "**/coverage/**": true,
+    "**/.venv/**": true,
+    "**/venv/**": true,
+    "**/__pycache__/**": true,
+    "**/.mypy_cache/**": true,
+    "**/.pytest_cache/**": true,
+    "**/.npm/**": true,
+    "**/.pnpm-store/**": true,
+    "**/.yarn/**": true,
+    "**/.yarn/cache/**": true,
+    "**/.yarn/unplugged/**": true,
+    "**/.bun/**": true,
+    "**/.cache/**": true,
+    "**/.turbo/**": true,
+    "**/target/**": true,
+    "**/vendor/**": true
+  }
+}
