@@ -46,7 +46,7 @@ layout = "full"
 app_grid = true # local: icon-grid app browsing for the mouse
 default_view = "all"
 search_position = "top"
-width = 760
+width = 760 # adaptive: clamp(560, 0.5 * logical_width, 1100); at 1536 logical width gives 760
 show_settings_button = false
 show_navigation_labels = true
 category_icons_only = false
@@ -131,17 +131,17 @@ layer = "top"
 follow_focused_output = true
 width = 380
 max_visible = 3
-offset_y = 42
+offset_y = 16 # notifications stay top_center with a small margin, deliberately opposite the bottom bar
 
 [osd]
 position = "top_center"
 hide_delay_ms = 1600
-offset_y = 42
+offset_y = 16 # OSD stays top_center with a small margin, deliberately opposite the bottom bar
 
 [control_center]
 sidebar = "compact"
 sidebar_section = "compact"
-width = 700
+width = 640 # adaptive: 0.42 * logical_width (~645 at 1536), clamped to a sane range
 hidden_tabs = ["screen-time"]
 
 [calendar]
