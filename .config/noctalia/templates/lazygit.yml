@@ -1,0 +1,121 @@
+# Rendered by Noctalia from noctalia/templates/lazygit.yml — do not edit.
+# Lazygit settings + Noctalia palette colours.
+
+gui:
+  # 3-line scroll margin keeps context around the selection.
+  scrollOffMargin: 3
+
+  # Show arrows and counts for branches diverged from their base.
+  showDivergenceFromBaseBranch: arrowAndNumber
+
+  # Nerd Fonts v3 icons available, file icons off.
+  nerdFontsVersion: "3"
+  showFileIcons: false
+
+  # Render changed files as a tree for easier navigation in nested projects.
+  showFileTree: true
+
+  # Show the git commands lazygit runs (educational + debuggable).
+  showCommandLog: true
+
+  # Hide the rotating tip banner.
+  showRandomTip: false
+
+  # Widen the side panel for long branch names.
+  sidePanelWidth: 0.333
+
+  # Short author names in compact views, longer in full views.
+  commitAuthorShortLength: 2
+  commitAuthorLongLength: 17
+
+  # Warn when a commit message exceeds the standard length.
+  commitLength:
+    show: true
+
+  # Theme: rendered from the Noctalia palette.
+  theme:
+    activeBorderColor:
+      - "{{colors.primary.default.hex}}"
+      - bold
+
+    inactiveBorderColor:
+      - "{{colors.secondary.default.hex}}"
+
+    searchingActiveBorderColor:
+      - "{{colors.tertiary.default.hex}}"
+      - bold
+
+    optionsTextColor:
+      - "{{colors.on_surface_variant.default.hex}}"
+
+    selectedLineBgColor:
+      - "{{colors.surface_container_high.default.hex}}"
+
+    inactiveViewSelectedLineBgColor:
+      - bold
+
+    cherryPickedCommitFgColor:
+      - "{{colors.on_surface_variant.default.hex}}"
+
+    cherryPickedCommitBgColor:
+      - "{{colors.tertiary.default.hex}}"
+
+    markedBaseCommitFgColor:
+      - "{{colors.tertiary.default.hex}}"
+
+    markedBaseCommitBgColor:
+      - "{{colors.error.default.hex}}"
+
+    unstagedChangesColor:
+      - "{{colors.error.default.hex}}"
+
+    defaultFgColor:
+      - "{{colors.on_surface.default.hex}}"
+
+    authorColors:
+      "*": "{{colors.tertiary.default.hex}}"
+
+git:
+  # Keep remote branch status fresh without manual fetch.
+  autoFetch: true
+  autoRefresh: true
+
+  # Branches that git workflows treat as primary.
+  mainBranches:
+    - main
+    - master
+    - develop
+
+  # Stage a file when its merge conflicts are resolved.
+  autoStageResolvedConflicts: true
+
+  # Commit history: topological order, graph always shown.
+  log:
+    order: topo-order
+    showGraph: always
+
+  # Include the diff in the commit-message editor.
+  commit:
+    verbose: true
+
+  # Copied commit hashes are truncated to 8 characters.
+  truncateCopiedCommitHashesTo: 8
+
+os:
+  # Open files in the context-aware editor wrapper.
+  edit: '~/.config/lazygit/edit.sh {{filename}}'
+  editAtLine: '~/.config/lazygit/edit.sh {{filename}} {{line}}'
+
+  # Syntax-highlighting pager. Uncomment after installing delta:
+  # pagers:
+  #   - pager: delta --dark --paging=never
+
+# No startup tutorial popups.
+disableStartupPopups: true
+
+# Quit instantly from the top level (no confirmation prompt).
+confirmOnQuit: false
+
+# Refresh status every 10 seconds.
+refresher:
+  refreshInterval: 10
