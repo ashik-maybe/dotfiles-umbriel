@@ -304,7 +304,7 @@ sync_color_scheme = true
 
 [theme.templates]
 enable_builtin_templates = true
-builtin_ids = ["alacritty", "btop", "gtk3", "gtk4", "umbriel", "luciole"] # local: gtk3/gtk4 so GTK apps follow the palette (were rendering blank gtk.css)
+builtin_ids = ["alacritty", "btop", "foot", "gtk3", "gtk4", "umbriel", "luciole"] # local: gtk3/gtk4 so GTK apps follow the palette (were rendering blank gtk.css)
 enable_community_templates = true
 community_ids = ["pywalfox"]
 
