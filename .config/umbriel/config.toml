@@ -437,11 +437,11 @@ sticky = true
 modal = false
 
 # === Window rules ===
-# Noctalia settings window: floating, large fixed size.
+# Noctalia settings window: floating, sized relative to the logical screen.
 [[window_rule]]
 match.app_id = "^dev.noctalia.Noctalia$"
 default_floating = true
-default_floating_size_px = { width = 1020, height = 900 }
+default_floating_size = { width = 0.66, height = 0.85 }
 
 # Picture-in-Picture: float small bottom-right, never steal focus.
 
