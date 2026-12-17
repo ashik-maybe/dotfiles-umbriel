@@ -58,7 +58,7 @@ def main() -> int:
             width_mm = phys.get("width_mm") or 0
             modes = out.get("modes") or []
             current = next((m for m in modes if m.get("current")), None)
-            name = out.get("config_name") or out.get("name")
+            name = out.get("name") or out.get("config_name")
             if not width_mm or not current or not name:
                 continue
             dpi = current["width"] / (width_mm / 25.4)
@@ -71,10 +71,18 @@ def main() -> int:
             if dry_run:
                 print(f"{label} (now {have}) [dry-run]")
             elif want != have:
-                subprocess.run(
+                res = subprocess.run(
                     ["umbriel", "config", "set", f"output.{name}.scale", str(want)],
-                    check=False,
+                    text=True,
+                    capture_output=True,
                 )
+                if res.returncode != 0:
+                    err = res.stderr.strip() or "unknown error"
+                    print(
+                        f"adaptive-scale: cannot set scale for {name} ({err}); skipping",
+                        file=sys.stderr,
+                    )
+                    continue
                 print(f"adaptive-scale: {label} (was {have})")
         except Exception:
             continue
