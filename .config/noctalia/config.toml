@@ -157,7 +157,7 @@ enabled = false
 order = ["default"]
 
 [bar.default]
-position = "top"
+position = "bottom" # bottom bar keeps the top-left overview hot corner clear
 thickness = 36 # local: 36px panel height (touchpad target comfort; was 32)
 capsule = false # feat/places: GNOME-style attached top bar (full-width, edge-flush)
 radius = 0
