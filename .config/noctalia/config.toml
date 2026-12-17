@@ -193,7 +193,7 @@ scroll_down = "workspace-next"
 # Widgets:
 
 [widget.clock]
-format = "{:%-I:%M %p}"
+format = "{:%b %-d  %-I:%M %p}"
 tooltip_format = "{:%A, %d %B %Y}" # day/month order, matches dotfiles-niri bar date
 
 [widget.clock.actions]
