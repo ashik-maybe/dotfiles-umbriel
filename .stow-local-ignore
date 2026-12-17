@@ -18,3 +18,9 @@
 # Python caches (scripts run from the stowed tree)
 ^\.ruff_cache$
 __pycache__
+
+# Fish runtime state / generated theme files (never link these from the repo)
+^/?\.config/fish/fish_variables$
+^/?\.config/fish/completions$
+^/?\.config/fish/conf\.d/noctalia\.fish$
+^/?\.config/(alacritty/themes/noctalia\.toml|btop/themes/noctalia\.theme|foot/themes/noctalia|ghostty/themes/noctalia|kitty/themes/noctalia\.conf|wezterm/colors/Noctalia\.toml|helix/themes/noctalia\.toml|tmux/themes/noctalia\.conf|zellij/themes/noctalia\.kdl|zed/themes/noctalia\.json|sioyek/themes/noctalia\.config|zathura/noctaliarc|bat/themes/noctalia\.tmTheme|mpv/noctalia\.conf|lazygit/config\.yml)$

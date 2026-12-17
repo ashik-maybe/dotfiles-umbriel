@@ -17,3 +17,25 @@ Thumbs.db
 .config/luciole/settings.toml
 .config/luciole/colors.toml
 
+# Fish runtime state (written inside the stowed fish dir)
+.config/fish/fish_variables
+.config/fish/completions/
+
+# Noctalia-generated app theme files (stowed dirs are symlinks into this repo)
+.config/fish/conf.d/noctalia.fish
+.config/alacritty/themes/noctalia.toml
+.config/btop/themes/noctalia.theme
+.config/foot/themes/noctalia
+.config/ghostty/themes/noctalia
+.config/kitty/themes/noctalia.conf
+.config/wezterm/colors/Noctalia.toml
+.config/helix/themes/noctalia.toml
+.config/tmux/themes/noctalia.conf
+.config/zellij/themes/noctalia.kdl
+.config/zed/themes/noctalia.json
+.config/sioyek/themes/noctalia.config
+.config/zathura/noctaliarc
+.config/bat/themes/noctalia.tmTheme
+.config/mpv/noctalia.conf
+.config/lazygit/config.yml
+
