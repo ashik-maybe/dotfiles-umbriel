@@ -92,10 +92,11 @@ Notes:
   GNOME-style scale bucket at runtime. Opt out with
   `UMBRIEL_NO_ADAPTIVE=1`; re-run it after config-changing reloads
   or monitor hotplug (`python3 -B ~/.config/umbriel/scripts/adaptive-scale.py`).
-- Terminals are picked automatically everywhere they are spawned
-  (scratchpads, `Mod+Return`): `$TERMINAL` wins, otherwise the
-  fastest installed of foot, alacritty, kitty, gnome-terminal,
-  ghostty — nothing to configure per machine.
+- Keybindings follow the Ultramarine Niri defaults mapped to Umbriel
+  (see `keybinds.py` / the cheatsheet on `Mod+/`). `Mod+T` opens
+  Alacritty, `Mod+B` Firefox, `Mod+E` Luciole, and `Alt+Tab` cycles
+  windows natively. Scratchpads still pick the first installed of
+  `$TERMINAL`, foot, alacritty, kitty, gnome-terminal, ghostty.
 - GUI settings override these files (`settings.toml` in state dirs
   for Noctalia, beside the config for Luciole). Put durable settings
   in the tracked files.
@@ -120,19 +121,21 @@ bar and a wallpaper — nothing else is required.
   press `Mod+1`–`9`, scroll on an empty stretch of bar, or swipe
   three fingers.
 - **Scratchpads:** the icons at the far left toggle terminal, files,
-  and monitor pockets; the camera icon takes a screenshot. Press
-  `F4` for files (Luciole), `Mod+Shift+/` for the searchable
-  keybind list generated from your live config. The launcher also
-  understands `/term`, `/files`, `/shot`, `/lock`, and `/ssh`.
+  and monitor pockets; the camera icon takes a screenshot.
+  `Mod+E` opens Luciole, and `Mod+/` (or `Mod+Shift+/`) opens the
+  searchable keybind list generated from your live config. The
+  launcher also understands `/term`, `/files`, `/shot`, `/lock`,
+  and `/ssh`.
 
 ### Arranging windows
 
-- Drag a window by its header to a screen edge or corner to snap it
-  into halves or quarters; the top edge maximizes. Middle-click a
-  tab slot to close that tab.
-- The default layout is stacking (free windows + snap zones).
-  `Mod+Shift+T` toggles the current workspace to scrolling columns;
-  `Mod+Alt+1`–`4` picks stacking, scrolling, dwindle, or master.
+- Ultramarine Niri defaults apply: `Mod+arrows`/`HJKL` focus,
+  `Mod+Ctrl+arrows` moves columns/windows, `Mod+R` cycles column
+  widths, `Mod+F` maximizes the column, `Mod+M` maximizes to edges,
+  `Mod+Shift+F` fullscreens, and `Mod+W` toggles column tabs.
+- The default layout is stacking (free windows + snap zones);
+  workspace layouts stay configurable in `umbriel/config.toml` and
+  the Noctalia controls.
 
 ### Tweaking safely
 
