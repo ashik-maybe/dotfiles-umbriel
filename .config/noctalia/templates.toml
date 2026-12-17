@@ -8,3 +8,7 @@ output_path = "$XDG_CONFIG_HOME/fish/conf.d/noctalia.fish"
 [theme.templates.user.lazygit]
 input_path  = "templates/lazygit.yml"
 output_path = "$XDG_CONFIG_HOME/lazygit/config.yml"
+
+[theme.templates.user.sioyek]
+input_path  = "templates/sioyek.config"
+output_path = "$XDG_CONFIG_HOME/sioyek/themes/noctalia.config"
