@@ -179,6 +179,9 @@ background_blur = false
 workspace_wallpaper = false
 shortcuts = true
 titles = true
+zoom = 0.6 # fraction of output: clamp(900 / logical_width, 0.5, 0.75); ~0.6 at 1536 logical width
+close_buttons = true
+right_button_pan = false
 
 [hot_corners.top_left]
 enabled = true
@@ -207,8 +210,8 @@ empty_above = false
 "Mod+Shift+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
 "Alt+Tab" = { action = "window-focus-next", repeat = true }
 "Alt+Shift+Tab" = { action = "window-focus-previous", repeat = true }
-"Mod+Slash" = { action = "cheatsheet-toggle", repeat = false }
-"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
+"Mod+Slash" = { action = "spawn noctalia msg panel-toggle launcher /help", repeat = false }
+"Mod+Shift+Slash" = { action = "spawn noctalia msg panel-toggle launcher /help", repeat = false }
 
 # Overview
 "Mod+O" = { action = "overview-toggle", repeat = false }
