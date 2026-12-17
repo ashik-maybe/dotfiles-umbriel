@@ -6,9 +6,11 @@
 [![Luciole](https://img.shields.io/badge/Luciole-1.1.0-informational)](https://docs.noctalia.dev/luciole/)
 
 Dotfiles for an Umbriel + Noctalia desktop (with the Luciole file
-manager) on Fedora Workstation, deployed with GNU Stow. Stacking-
-first, mouse-first, and lean: the tracked files are the whole setup,
-with no hardcoded colours, outputs, or device specifics.
+manager) plus the portable CLI stack — fish, terminals, editors,
+multiplexers, viewers — on Fedora Workstation, deployed with GNU Stow.
+Stacking-first, mouse-first, and lean: the tracked files are the whole
+setup, with no hardcoded colours, outputs, or device specifics. Every
+app's colours are rendered by Noctalia from the active palette.
 
 ## Machine-readable summary
 
@@ -19,7 +21,8 @@ versions:  umbriel 1.0.0, noctalia v5.7.0, luciole 1.1.0 (Terra)
 validate:  umbriel config validate
            noctalia config validate ~/.config/noctalia/config.toml
            luciole config validate ~/.config/luciole/config.toml
-shell:     Noctalia (bar, launcher, notifications, lock screen)
+shell:     fish (login shell) + Noctalia (bar, launcher, notifications, lock screen)
+themes:    Noctalia templates render every app's colour scheme (gitignored outputs)
 ```
 
 ## Installation
@@ -27,11 +30,13 @@ shell:     Noctalia (bar, launcher, notifications, lock screen)
 ```sh
 sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release terra-gpg-keys
 sudo dnf install luciole noctalia umbriel
-sudo dnf install -y xdg-desktop-portal-umbriel git stow
+sudo dnf install -y xdg-desktop-portal-umbriel git stow fish
+chsh -s "$(command -v fish)"
 git clone https://github.com/ashik-maybe/dotfiles-umbriel.git ~/dotfiles-umbriel
 cd ~/dotfiles-umbriel
 stow -n -v .   # dry run
 stow .
+fc-cache -f    # pick up the bundled JetBrains Mono Nerd Font
 ```
 
 On Ultramarine, Terra is preconfigured and Noctalia is preinstalled;
@@ -39,25 +44,46 @@ skip the Terra command and install the remaining packages as above.
 Log out and select the **Umbriel** session at your existing display
 manager — this repo configures no greeter (`noctalia-greeter` is
 optional). If stow reports conflicts, move the reported stock files
-aside (e.g. to `*.stock-bak`) and stow again. Optional dependency:
-the `slides-to-pdf` Luciole script needs `libreoffice-core`.
+aside (e.g. to `*.stock-bak`) and stow again.
+
+Optional tools whose configs are included (install what you use):
+`alacritty`, `foot`, `ghostty`, `kitty`, `wezterm`, `tmux`, `zellij`,
+`zed`, `vscodium`, `helix`, `lazygit`, `btop`, `bottom`, `bat`, `fzf`,
+`mpv`, `sioyek`, `zathura`. VSCodium needs the `noctalia.noctaliatheme`
+extension installed once from the marketplace; the Noctalia template
+writes its theme file. Community templates are fetched from
+`api.noctalia.dev` on first enable, so first login needs network.
+`slides-to-pdf` (Luciole) needs `libreoffice-core`.
 
 ## Configuration
 
 | File | Purpose |
 |---|---|
 | `.config/umbriel/config.toml` | Compositor: layouts, keybinds, input, appearance |
-| `.config/noctalia/config.toml` | Shell: bar, launcher, taskbar, theme, wallpaper |
+| `.config/noctalia/config.toml` | Shell: bar, launcher, taskbar, theme, wallpaper, template IDs |
+| `.config/noctalia/templates.toml` | User templates (fish, lazygit, sioyek, mpv) |
+| `.config/noctalia/templates/` | Template sources rendered with the active palette |
 | `.config/noctalia/hooks/battery-threshold.sh` | Battery-low warning hook (`[hooks]`) |
 | `.config/umbriel/scripts/adaptive-scale.py` | Login-time DPI-based display scaling (autostart) |
 | `.config/noctalia/scripts/keybinds.py` | Generates the `/help` keybind list from the live config |
 | `.config/luciole/config.toml` | File manager preferences |
 | `.local/share/luciole/scripts/` | Right-click context scripts for Luciole |
+| `.config/fish/`, `.fonts/` | Login shell, abbreviations/functions, JetBrains Mono Nerd Font |
+| `.config/{alacritty,foot,ghostty,kitty,wezterm}/` | Terminals — each includes its Noctalia-rendered theme |
+| `.config/{tmux,zellij,lazygit}/` | Multiplexers / git TUI — Noctalia-themed |
+| `.config/{helix,zed,VSCodium}/` | Editors — Noctalia-themed |
+| `.config/{mpv,sioyek,zathura,bat,bottom}/` | Media, PDF, pager and system-monitor configs |
 
 Notes:
 
 - Colours come from Noctalia's palette templates, which render into
-  Umbriel and Luciole. No colour values are hardcoded in this repo.
+  Umbriel, Luciole, terminals, tmux/zellij, editors and viewers. No
+  colour values are hardcoded in this repo; generated theme files are
+  gitignored. Re-render at any time with `noctalia msg templates-apply`
+  (Noctalia also applies them on theme changes).
+- Custom user templates cover fish prompt colours, lazygit, sioyek and
+  mpv subtitle colours; their sources live under
+  `.config/noctalia/templates/` and outputs are generated at runtime.
 - Per-machine output/input values belong in
   `.config/umbriel/machines/local.toml` (gitignored; see the
   `.example` beside it), never in the tracked base config.
@@ -125,9 +151,13 @@ ignored, that file is why; put durable settings in the tracked files.
 umbriel config validate
 noctalia config validate ~/.config/noctalia/config.toml
 luciole config validate ~/.config/luciole/config.toml
+fish -n ~/.config/fish/config.fish
+noctalia msg templates-apply   # regenerate every app theme
 ```
 
-Expected: all pass. Skip any component you have not installed.
+Expected: validation passes and every generated theme file exists (see
+`.gitignore` for the full list). Skip any component you have not
+installed.
 
 ## Updating and uninstalling
 
