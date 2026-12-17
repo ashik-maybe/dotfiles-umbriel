@@ -139,7 +139,7 @@ left = "none"
 right = "none"
 
 [input.mouse]
-accel_profile = "flat" # local: 1:1 mouse movement, no pointer acceleration
+accel_profile = "adaptive" # local: prefer mouse acceleration
 sensitivity = 0.0
 
 [input.touch]
