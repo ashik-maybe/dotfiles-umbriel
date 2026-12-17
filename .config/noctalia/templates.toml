@@ -1,0 +1,6 @@
+# Dotfile-managed Noctalia user templates.
+# Rendered outputs are generated artifacts (gitignored, never tracked).
+
+[theme.templates.user.fish]
+input_path  = "templates/fish.fish"
+output_path = "$XDG_CONFIG_HOME/fish/conf.d/noctalia.fish"

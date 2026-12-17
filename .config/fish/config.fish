@@ -39,14 +39,8 @@ if status is-interactive
     set -g __fish_git_prompt_char_diverged "⥄"            # Local and remote split
     set -g __fish_git_prompt_char_stateseparator " "      # Space between indicators
 
-    # Colors: branch in bold yellow, dirtiness in bold red.
-    set -g __fish_git_prompt_color_branch yellow --bold
-    set -g __fish_git_prompt_color_cleanstate green
-    set -g __fish_git_prompt_color_dirtystate red --bold
-    set -g __fish_git_prompt_color_stagedstate cyan
-    set -g __fish_git_prompt_color_untrackedfiles cyan
-    set -g __fish_git_prompt_color_stashstate white --bold
-    set -g __fish_git_prompt_color_upstream cyan
+    # Colors: supplied by the Noctalia fish user template
+    # (~/.config/fish/conf.d/noctalia.fish).
 
     # Prompt: directory, git state, slow commands, then status symbol.
     # Slow commands show duration after 2 seconds. Red # marks root shells.
@@ -58,18 +52,18 @@ if status is-interactive
             echo -n (fish_git_prompt)
             if test -n "$cmd_duration" -a "$cmd_duration" -gt 2000
                 set -l secs (math --scale=1 "$cmd_duration / 1000")
-                set_color brblack
+                set_color $fish_color_comment
                 echo -n " ["$secs"s]"
                 set_color normal
             end
             if fish_is_root_user
-                set_color red --bold
+                set_color $fish_color_error --bold
                 echo -n " # "
             else if test $last_status -eq 0
-                set_color green --bold
+                set_color $fish_color_prompt_ok --bold
                 echo -n " ❯ "
             else
-                set_color red --bold
+                set_color $fish_color_error --bold
                 echo -n " ❯ "
             end
             set_color normal
