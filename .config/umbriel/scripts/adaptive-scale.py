@@ -27,11 +27,11 @@ def bucket(dpi: float) -> float:
     """GNOME-ish scale buckets by panel DPI."""
     if dpi <= 110:
         return 1.0
-    if dpi <= 140:
-        return 1.25
     if dpi <= 180:
-        return 1.5
+        return 1.25
     if dpi <= 220:
+        return 1.5
+    if dpi <= 260:
         return 1.75
     return 2.0
 
