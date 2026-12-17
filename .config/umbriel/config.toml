@@ -129,14 +129,14 @@ tap_button_map = "left_right_middle"
 [input.touchpad.gestures.three_finger]
 up = "workspaces"
 down = "workspaces"
-left = "workspaces"
-right = "workspaces"
+left = "none"
+right = "none" # Umbriel has no horizontal scroll-columns gesture action
 
 [input.touchpad.gestures.four_finger]
 up = "overview"
 down = "overview"
-left = "overview_spread"
-right = "overview_spread"
+left = "none"
+right = "none"
 
 [input.mouse]
 accel_profile = "adaptive"
@@ -183,21 +183,7 @@ titles = true
 [hot_corners.top_left]
 enabled = true
 delay_ms = 500
-action = "overview-open"
-
-[hot_corners.top_right]
-enabled = true
-delay_ms = 500
-action = "spawn noctalia msg panel-toggle control-center"
-
-[hot_corners.bottom_left]
-enabled = true
-delay_ms = 500
-action = "spawn noctalia msg panel-toggle launcher"
-
-[hot_corners.bottom_right]
-enabled = true
-action = "overview-toggle spread"
+action = "overview-toggle"
 
 [workspaces]
 back_and_forth = true
