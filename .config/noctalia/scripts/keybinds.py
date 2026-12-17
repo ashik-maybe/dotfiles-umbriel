@@ -16,11 +16,14 @@ EXACT = {
     # Panels & launcher
     "spawn noctalia msg panel-toggle launcher": "Open app launcher",
     "spawn noctalia msg panel-toggle launcher /help": "Keybind help (searchable)",
+    "spawn noctalia msg panel-toggle control-center": "Control Center",
+    "spawn noctalia msg settings-toggle": "Toggle Noctalia settings",
     "spawn noctalia msg panel-toggle clipboard": "Clipboard history",
     "spawn noctalia msg panel-toggle session": "Session menu",
     "spawn noctalia msg dock-toggle": "Toggle dock",
     "spawn noctalia msg window-switcher hold": "Switch windows",
     "spawn noctalia msg window-switcher hold reverse": "Switch windows (reverse)",
+    "spawn pkill orca || exec orca": "Toggle screen reader (Orca)",
     # Session & screenshots
     "spawn noctalia msg session lock": "Lock screen",
     "spawn noctalia msg screenshot-region": "Screenshot region",
@@ -53,7 +56,10 @@ EXACT = {
     "keyboard-layout-next": "Next keyboard layout",
     "session-quit": "Quit session",
     "shortcuts-inhibit-toggle": "Toggle shortcut passthrough (VM/games)",
+    "dpms-off": "Power off monitors",
     # Windows: focus & cycle
+    "column-focus-first": "Focus first column",
+    "column-focus-last": "Focus last column",
     "column-toggle-tabbed": "Toggle tabbed column",
     "layout-scroll-left": "Scroll layout left",
     "layout-scroll-right": "Scroll layout right",
@@ -67,15 +73,36 @@ EXACT = {
     "window-focus-or-workspace-up": "Focus window up / previous workspace",
     "window-focus-previous": "Focus previous window",
     "window-focus-right": "Focus window right",
+    "window-focus-switch-floating": "Switch focus between floating and tiled",
     "window-focus-up": "Focus window up",
     "zoom-in": "Zoom in (magnify at pointer)",
     "zoom-out": "Zoom out (magnify at pointer)",
     "zoom-reset": "Reset zoom (magnify at pointer)",
     # Windows: state, sizing & snap regions
+    "column-center": "Center column",
+    "column-move-left": "Move column left",
+    "column-move-right": "Move column right",
+    "column-move-to-first": "Move column to first",
+    "column-move-to-last": "Move column to last",
+    "column-move-to-output-left": "Move column to left monitor",
+    "column-move-to-output-right": "Move column to right monitor",
+    "column-move-to-output-up": "Move column to monitor above",
+    "column-move-to-output-down": "Move column to monitor below",
+    "column-move-to-workspace-next": "Move column to next workspace",
+    "column-move-to-workspace-previous": "Move column to previous workspace",
+    "window-consume-from-right": "Pull next window into this column",
+    "window-consume-or-expel-left": "Merge into / split from left column",
+    "window-consume-or-expel-right": "Merge into / split from right column",
     "window-clear-region": "Restore window size/position",
     "window-close": "Close window",
+    "window-cycle-primary-extent": "Cycle column width presets",
+    "window-cycle-primary-extent-back": "Cycle column width presets (reverse)",
+    "window-cycle-secondary-extent": "Cycle window height presets",
     "window-minimize": "Minimize window",
+    "window-move-down": "Move window down in column",
+    "window-move-up": "Move window up in column",
     "window-restore-minimized": "Restore minimized window",
+    "window-set-secondary-extent 1.0": "Reset window height",
     "window-set-region bottom": "Snap window bottom",
     "window-set-region bottom_left": "Snap window bottom-left",
     "window-set-region bottom_right": "Snap window bottom-right",
@@ -84,15 +111,22 @@ EXACT = {
     "window-set-region top": "Snap window top",
     "window-set-region top_left": "Snap window top-left",
     "window-set-region top_right": "Snap window top-right",
+    "window-toggle-floating": "Toggle floating",
     "window-toggle-fullscreen": "Toggle fullscreen",
-    "window-toggle-maximize": "Maximize / restore window",
+    "window-toggle-maximize": "Maximize / restore column",
     "window-toggle-maximize-to-edges": "Maximize to edges",
     "window-toggle-pinned": "Pin / unpin window",
-    # Workspaces & outputs
+    # Monitors & workspaces
+    "output-focus-left": "Focus monitor left",
+    "output-focus-right": "Focus monitor right",
+    "output-focus-up": "Focus monitor above",
+    "output-focus-down": "Focus monitor below",
     "window-move-to-output-left": "Move window to left monitor",
     "window-move-to-output-right": "Move window to right monitor",
     "window-move-to-workspace-next": "Move window to next workspace",
     "window-move-to-workspace-previous": "Move window to previous workspace",
+    "workspace-move-up": "Move workspace up",
+    "workspace-move-down": "Move workspace down",
     "workspace-next": "Next workspace",
     "workspace-previous": "Previous workspace",
     "workspace-toggle-show-desktop": "Show desktop / restore windows",
@@ -122,8 +156,18 @@ def friendly(action: str) -> str:
         return "Control Center"
     if action.startswith("workspace-switch --index "):
         return f"Go to workspace {action.rsplit(' ', 1)[-1]}"
+    if action.startswith("column-move-to-workspace --index "):
+        return f"Move column to workspace {action.rsplit(' ', 1)[-1]}"
     if action.startswith("window-move-to-workspace --index "):
         return f"Move window to workspace {action.rsplit(' ', 1)[-1]}"
+    if action.startswith("window-modify-primary-extent "):
+        delta = action.rsplit(" ", 1)[-1]
+        return "Make column wider" if delta.startswith("+") else "Make column narrower"
+    if action.startswith("window-modify-secondary-extent "):
+        delta = action.rsplit(" ", 1)[-1]
+        return "Make window taller" if delta.startswith("+") else "Make window shorter"
+    if action.startswith("window-set-primary-extent "):
+        return "Expand column to available width"
     if action.startswith("scratchpad-toggle "):
         return f"{action.rsplit(' ', 1)[-1].capitalize()} scratchpad"
     if action.startswith("workspace-set-layout "):
