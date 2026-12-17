@@ -52,7 +52,7 @@ offset_y = 3
 [appearance.title_bar]
 mode = "negotiated" # local: bar only where an app requests server-side decorations (drag handle/buttons for headerbar-less apps); CSD apps keep their own
 height = 28
-font = "sans 10"
+font = "sans 11"
 title_align = "left"
 button_position = "right"
 buttons = ["minimize", "maximize", "close"]
